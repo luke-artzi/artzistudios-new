@@ -9,7 +9,7 @@
 <meta property="og:title" content="Lucas Luz — Portfólio">
 <meta property="og:description" content="Design, vídeo, arte 3D e jogos. Ideias que viram campanha, filme e mundo jogável.">
 <meta property="og:url" content="https://port.artzistudios.com/">
-<meta property="og:image" content="https://magia.games/assets/mca-capa.webp">
+<meta property="og:image" content="https://port.artzistudios.com/assets/og.jpg">
 <meta name="theme-color" content="#07020F">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307020F'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23C77DFF'%3Ell%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,19 +84,20 @@ h1,h2,h3{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.03em;
 /* hero */
 .hero{padding:84px 0 0}
 .hero-card{position:relative;min-height:min(86vh,760px);border-radius:0 0 var(--r) var(--r);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
-.hero-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
-.hero-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(7,2,15,.92) 0%,rgba(42,10,74,.7) 42%,rgba(106,43,176,.25) 75%,rgba(7,2,15,.1) 100%),linear-gradient(0deg,rgba(7,2,15,.95),transparent 45%)}
-.hero-in{padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end}
+.hero-card{background:radial-gradient(circle at 78% 28%,#3B1475 0%,#170734 45%,#0B0318 75%)}
+.hero-card .me{position:absolute;right:0;top:0;width:min(54%,640px);height:100%;object-fit:cover;object-position:50% 38%;z-index:-2;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%);mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.hero-card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(7,2,15,.9),transparent 38%),linear-gradient(90deg,rgba(106,43,176,.18),transparent 60%)}
+.hero-in{padding:clamp(24px,4vw,56px);display:grid;grid-template-columns:minmax(0,640px);gap:26px;align-items:end}
 .hero h1{font-size:clamp(52px,9vw,140px);font-weight:700;letter-spacing:-.055em;line-height:.9}
 .hero h1 .it{font-size:.92em;color:var(--violet)}
 .hello{font:500 clamp(18px,1.6vw,22px) var(--sans);margin-bottom:14px;display:block}
-.hero-side{display:flex;flex-direction:column;gap:18px;max-width:380px;justify-self:end}
+.hero-side{display:flex;flex-direction:column;gap:16px;max-width:480px}
 .hero-side h2{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .hero-side p{color:var(--lilac);font-size:16px}
 .disc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:22px clamp(24px,4vw,56px) 30px;border-top:1px solid rgba(233,220,247,.14);list-style:none;margin:0}
 .disc li{font:500 15px var(--sans)}
 .disc li span{display:block;font:600 12px var(--sans);color:var(--violet);margin-bottom:2px}
-@media (max-width:860px){.hero-in{grid-template-columns:1fr}.hero-side{justify-self:start}.disc{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr}.hero-card .me{width:62%}.disc{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}}
 @media (max-width:520px){.disc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* trust strip */
@@ -239,8 +240,9 @@ h1,h2,h3{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.03em;
   .split{margin-bottom:36px;gap:20px}
   .hero{padding-top:76px}
   .hero-card{min-height:auto;border-radius:0 0 22px 22px}
-  .hero-card::before{background:linear-gradient(0deg,rgba(7,2,15,.97) 30%,rgba(42,10,74,.55) 70%,rgba(7,2,15,.35))}
-  .hero-in{padding:120px 20px 24px;gap:22px}
+  .hero-card .me{width:100%;height:62%;object-position:50% 40%;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+  .hero-card::before{background:none}
+  .hero-in{padding:min(56vh,440px) 20px 24px;gap:22px}
   .hero-side{max-width:none}
   .hero-side .cta{align-self:stretch!important;justify-content:space-between}
   .disc{padding:18px 20px 22px}
@@ -295,7 +297,7 @@ h1,h2,h3{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:-.03em;
 <section class="hero" id="topo">
   <div class="wrap">
     <div class="hero-card">
-      <img src="https://magia.games/assets/mca-capa.webp" alt="" width="1674" height="940" fetchpriority="high">
+      <img class="me" src="assets/lucas-luz.jpg" alt="Foto de Lucas Luz de boné vermelho, óculos e colete vermelho" width="1200" height="1600" fetchpriority="high">
       <div class="hero-in">
         <div>
           <span class="pill" style="margin-bottom:22px"><i aria-hidden="true"></i>Disponível para freelas e parcerias</span>
