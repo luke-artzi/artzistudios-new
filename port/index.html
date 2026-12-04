@@ -4,276 +4,527 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucas Luz — Portfólio | Designer, Videomaker, Artista 3D e Game Dev</title>
-<meta name="description" content="Portfólio de Lucas Luz (Luke Artzi): design, vídeo, arte 3D, jogos e web em Florianópolis.">
+<meta name="description" content="Portfólio de Lucas Luz (Luke Artzi): design, vídeo, arte 3D, jogos e web. Florianópolis, SC.">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Lucas Luz — Portfólio">
 <meta property="og:description" content="Design, vídeo, arte 3D e jogos. Ideias que viram campanha, filme e mundo jogável.">
 <meta property="og:url" content="https://port.artzistudios.com/">
-<meta name="theme-color" content="#0E0E0E">
+<meta property="og:image" content="https://artzistudios.com/assets/village.jpg">
+<meta name="theme-color" content="#07020F">
+<link rel="icon" href="https://artzistudios.com/assets/logoT.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#0E0E0E}
-a{color:#F2F0EA}a:hover{color:#FF6A2B}
+:root{
+  --bg:#07020F;--bg2:#0E0520;--panel:#150830;--panel2:#1C0B3D;--line:rgba(199,125,255,.16);--line2:rgba(199,125,255,.32);
+  --violet:#C77DFF;--violet2:#9D4EDD;--lilac:#E9DCF7;--muted:#ADA0C2;--paper:#F3ECE0;
+  --display:'Montserrat',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--hand:'Caveat',cursive;
+  --max:1240px;--r:18px;--ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:#fff;font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--display);letter-spacing:-.02em;line-height:1.05}
+::selection{background:var(--violet);color:var(--bg)}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:16px;top:-60px;z-index:200;background:var(--violet);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--violet)}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor}
+.title{font-weight:700;font-size:clamp(36px,5vw,68px);letter-spacing:-.03em}
+.title em{font-style:normal;font-weight:300;background:linear-gradient(90deg,var(--lilac),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:620px}
+.hand{font-family:var(--hand);color:var(--violet);font-size:26px;line-height:1}
+.sec{padding:112px 0}
+.sec-head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:48px}
+.sec-head>div{display:flex;flex-direction:column;gap:16px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--violet);color:var(--bg)}
+.btn-primary:hover{background:var(--lilac)}
+.btn-ghost{border-color:var(--line2);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:var(--violet);color:var(--violet)}
+.btn svg{width:18px;height:18px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(7,2,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.scrolled{border-bottom-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.02em}
+.brand img{width:34px;height:34px;object-fit:contain}
+.brand span{color:var(--violet)}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{padding:10px 14px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--muted);transition:color .2s,background .2s}
+.nav a:hover,.nav a.active{color:#fff;background:rgba(199,125,255,.1)}
+.nav .btn{margin-left:8px;min-height:44px;padding:0 20px;color:var(--bg)}
+.nav .btn:hover{color:var(--bg);background:var(--lilac)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px}
+@media (max-width:860px){
+  .menu-btn{display:inline-flex}
+  .nav{position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;gap:4px;padding:16px 24px 28px;background:var(--bg2);border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.25s var(--ease)}
+  .nav.open{transform:none;opacity:1;visibility:visible}
+  .nav a{padding:14px 16px;font-size:17px}
+  .nav .btn{margin:8px 0 0}
+}
+
+/* hero */
+.hero{position:relative;padding:72px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:760px;height:760px;background:radial-gradient(closest-side,rgba(157,78,221,.28),transparent);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:28px;position:relative}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line2);border-radius:999px;font-size:14px;color:var(--lilac);background:rgba(21,8,48,.6)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#5BE49B;box-shadow:0 0 0 4px rgba(91,228,155,.18)}
+.hero h1{font-weight:800;font-size:clamp(44px,6.6vw,92px);letter-spacing:-.04em;line-height:.98}
+.hero h1 em{font-style:normal;font-weight:300;background:linear-gradient(90deg,var(--lilac),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(17px,1.5vw,20px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.roles li{font-size:13px;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 12px;border-radius:8px;background:rgba(199,125,255,.07)}
+.collage{position:relative;aspect-ratio:1/1.05}
+.collage figure{position:absolute;margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{inset:0 18% 30% 0}
+.collage .c2{inset:42% 0 4% 34%}
+.collage .c3{width:38%;aspect-ratio:1;left:4%;bottom:0;background:radial-gradient(circle at 50% 40%,#2A1060,#120628)}
+.collage .c3 img{object-fit:contain;padding:8%}
+.collage .note{position:absolute;right:2%;top:2%;transform:rotate(6deg)}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.collage{max-width:520px;width:100%;margin:0 auto}}
+
+/* stats */
+.stats{border-block:1px solid var(--line);background:var(--bg2)}
+.stats ul{list-style:none;margin:0;padding:36px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.stats b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(40px,4vw,56px);letter-spacing:-.03em;line-height:1}
+.stats b span{color:var(--violet)}
+.stats small{color:var(--muted);font-size:15px}
+@media (max-width:720px){.stats ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.about p+p{margin-top:18px}
+.about .body{color:var(--muted);font-size:18px}
+.about .body strong{color:#fff;font-weight:600}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:28px}}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);font:600 14px var(--display);cursor:pointer;transition:.2s}
+.chip:hover{color:#fff;border-color:var(--violet)}
+.chip[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:var(--bg)}
+
+/* work grid */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--line);text-decoration:none;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--line2);box-shadow:0 24px 50px -24px rgba(157,78,221,.55)}
+.card .media{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2A1060,#120628)}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card .media img.contain{object-fit:contain;padding:6%}
+.card .media img.top{object-position:50% 20%}
+.card:hover .media img{transform:scale(1.05)}
+.card .info{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font:600 11px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--violet)}
+.card h3{font-size:22px;font-weight:700}
+.card p{color:var(--muted);font-size:15.5px;line-height:1.6}
+.card .go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:8px;font:600 14px var(--display);color:var(--lilac)}
+.card .go svg{width:16px;height:16px;transition:transform .25s}
+.card:hover .go svg{transform:translate(3px,-3px)}
+.card.feature{grid-column:span 2}
+.card.feature .media{aspect-ratio:16/8.6}
+.card.feature h3{font-size:30px}
+.card[hidden]{display:none}
+.prompter-vis{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 10%;font:700 clamp(16px,1.6vw,22px)/1.25 var(--display);color:rgba(233,220,247,.28)}
+.prompter-vis .on{color:#fff}
+.prompter-vis .on mark{background:none;color:var(--violet)}
+.prompter-vis::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:44px;transform:translateY(-50%);border-block:1px solid var(--line2)}
+.empty{display:none;color:var(--muted);padding:24px 0}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.card.feature{grid-column:auto}.card.feature .media{aspect-ratio:16/10}.card.feature h3{font-size:24px}}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.shot{position:relative;display:block;border-radius:14px;overflow:hidden;aspect-ratio:1.28/1;background:var(--panel);border:1px solid var(--line)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .4s}
+.shot figcaption{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(7,2,15,.92));font:600 14px var(--display);display:flex;justify-content:space-between;gap:8px;align-items:flex-end}
+.shot figcaption small{font:500 11px var(--body);color:var(--violet);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.shot:hover img{transform:scale(1.06)}
+@media (hover:hover){.shot figcaption{opacity:0;transform:translateY(8px);transition:.3s var(--ease)}.shot:hover figcaption,.shot:focus-visible figcaption{opacity:1;transform:none}}
+@media (max-width:1000px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+/* services */
+.services{background:var(--paper);color:#14072E}
+.services .kicker{color:var(--violet2)}
+.services .title em{background:linear-gradient(90deg,#6A2BB0,#9D4EDD);-webkit-background-clip:text;background-clip:text}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid #14072E}
+.svc li{list-style:none;padding:30px 28px 30px 0;border-bottom:1px solid #D5C8E6;display:flex;flex-direction:column;gap:10px}
+.svc .n{font:600 13px var(--display);color:#6A2BB0}
+.svc h3{font-size:22px}
+.svc p{color:#3A2550;font-size:16px}
+.svc ul{margin:0;padding:0}
+@media (max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.svc{grid-template-columns:1fr}}
+
+/* experience */
+.xp{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.xp li{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.xp h3{font-size:22px}
+.xp .role{color:var(--muted);grid-column:1}
+.xp time{font:600 13px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--violet);grid-row:1;grid-column:2;align-self:center}
+.xp .now{display:inline-flex;align-items:center;gap:8px}
+.xp .now::before{content:"";width:7px;height:7px;border-radius:50%;background:#5BE49B}
+
+/* clients */
+.clients{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.clients li{padding:12px 20px;border:1px solid var(--line2);border-radius:999px;font:500 16px var(--display);color:var(--lilac)}
+
+/* contact */
+.contact{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--bg),#14072E)}
+.contact::before{content:"";position:absolute;left:50%;bottom:-420px;width:900px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(157,78,221,.35),transparent);pointer-events:none}
+.contact .wrap{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px}
+.contact .title{font-size:clamp(40px,6.4vw,92px)}
+.mail{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.mail a{font:600 clamp(20px,2.6vw,32px) var(--display);text-decoration:none;border-bottom:2px solid var(--violet);padding-bottom:2px;overflow-wrap:anywhere}
+.mail a:hover{color:var(--violet)}
+.copy{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--lilac);font:600 14px var(--display);cursor:pointer}
+.copy:hover{border-color:var(--violet)}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
+.socials a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(199,125,255,.08);text-decoration:none;font-size:15px;color:var(--lilac);transition:.2s}
+.socials a:hover{background:rgba(199,125,255,.18);color:#fff}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:var(--lilac)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--lilac);color:var(--bg);padding:12px 20px;border-radius:12px;font:600 14px var(--display);opacity:0;pointer-events:none;transition:.3s;z-index:300}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="background: #0E0E0E; color: #F2F0EA; font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#topo" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; text-decoration: none; letter-spacing: -0.02em">LUCAS LUZ<span style="color: #FF6A2B">.</span></a>
-<nav style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
-<a href="#sobre" style="text-decoration: none">Sobre</a>
-<a href="#projetos" style="text-decoration: none">Projetos</a>
-<a href="#servicos" style="text-decoration: none">Serviços</a>
-<a href="#experiencia" style="text-decoration: none">Experiência</a>
-<a href="#contato" style="text-decoration: none">Contato</a>
-</nav>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Lucas Luz — início"><img src="https://artzistudios.com/assets/logoT.webp" alt="" width="34" height="34">LUCAS LUZ<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#arte3d">Arte 3D</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a class="btn btn-primary" href="#contato">Vamos conversar</a>
+    </nav>
+  </div>
 </header>
 
-<section id="topo" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 72px; display: flex; flex-direction: column; gap: 32px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #A8A49A">DESIGNER · VIDEOMAKER · ARTISTA 3D · GAME DEV — FLORIANÓPOLIS, SC</div>
-<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(64px, 12vw, 184px); line-height: 0.9; letter-spacing: -0.045em">Ideias que viram campanha, filme <span style="color: #FF6A2B">e mundo jogável.</span></h1>
-<p style="margin: 0; max-width: 640px; font-size: 20px; line-height: 1.55; color: #C9C5BB">Sou o Lucas Luz, o Luke Artzi. Há mais de 10 anos crio identidades visuais, vídeos e campanhas — e há 2 construo jogos e aplicações web. Hoje lidero marketing e comunicação na Rádio Magia 107.3 FM e toco meu próprio estúdio, a Artzi Studios.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 8px">
-<a href="#projetos" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #FF6A2B; color: #0E0E0E; font-weight: 600; font-size: 16px; text-decoration: none">Ver projetos</a>
-<a href="mailto:lucasluz.artzi@gmail.com" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 999px; border: 1px solid #4A4842; font-weight: 600; font-size: 16px; text-decoration: none">Fale comigo</a>
-</div>
+<main id="conteudo">
+<section class="hero" id="topo">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="badge"><i aria-hidden="true"></i>Disponível para freelas e parcerias</span>
+      <h1>Ideias que viram campanha, filme <em>e mundo jogável.</em></h1>
+      <p class="lead">Sou o Lucas Luz, o Luke Artzi: designer, videomaker, artista 3D e game dev em Florianópolis. Há mais de 10 anos transformo marcas em histórias que as pessoas querem ver — e jogar.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="#trabalhos">Ver trabalhos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn btn-ghost" href="#contato">Pedir orçamento</a>
+      </div>
+      <ul class="roles" aria-label="Áreas">
+        <li>Design</li><li>Vídeo</li><li>3D</li><li>Jogos</li><li>Web</li>
+      </ul>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <figure class="c1"><img src="https://artzistudios.com/assets/village.jpg" alt="" width="1200" height="750" fetchpriority="high"></figure>
+      <figure class="c2"><img src="https://magia.games/assets/mca-capa-sm.webp" alt="" width="840" height="472"></figure>
+      <figure class="c3"><img src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w600" alt="" width="600" height="600"></figure>
+      <span class="hand note">feito por mim ✦</span>
+    </div>
+  </div>
 </section>
 
-<section style="border-top: 1px solid #26251F; border-bottom: 1px solid #26251F">
-<div style="max-width: 1280px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between">
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; letter-spacing: -0.03em">10+</div><div style="color: #A8A49A; font-size: 15px">anos em design</div></div>
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; letter-spacing: -0.03em">10+</div><div style="color: #A8A49A; font-size: 15px">anos em vídeo</div></div>
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; letter-spacing: -0.03em">2</div><div style="color: #A8A49A; font-size: 15px">anos criando jogos</div></div>
-<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; letter-spacing: -0.03em; color: #FF6A2B">1</div><div style="color: #A8A49A; font-size: 15px">estúdio próprio de games</div></div>
-</div>
+<section class="stats" aria-label="Números">
+  <div class="wrap">
+    <ul>
+      <li><b>10<span>+</span></b><small>anos em design</small></li>
+      <li><b>10<span>+</span></b><small>anos em vídeo</small></li>
+      <li><b>30<span>+</span></b><small>projetos no Behance</small></li>
+      <li><b>6<span>+</span></b><small>jogos lançados ou em produção</small></li>
+    </ul>
+  </div>
 </section>
 
-<section id="sobre" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 280px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #A8A49A">01 — SOBRE</div>
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.1; letter-spacing: -0.03em">Penso como diretor criativo e executo como quem coloca a mão na massa: da ideia ao roteiro, do layout ao código.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #C9C5BB">Passei pela Rádio Jovem Pan Florianópolis e por uma empresa de cosméticos antes de chegar à Rádio Magia, onde cuido de campanhas, direção criativa, roteiros, identidade visual, ações promocionais e projetos comerciais. Em paralelo, desenvolvo jogos e aplicações web — e faço gestão de tráfego pago em Meta e Google para clientes.</p>
-</div>
+<section class="sec" id="trabalhos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker">Trabalhos selecionados</span>
+        <h2 class="title">Projetos que <em>saíram do papel</em></h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar trabalhos">
+        <button class="chip" type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="chip" type="button" data-f="jogos" aria-pressed="false">Jogos</button>
+        <button class="chip" type="button" data-f="3d" aria-pressed="false">3D</button>
+        <button class="chip" type="button" data-f="design" aria-pressed="false">Design</button>
+        <button class="chip" type="button" data-f="web" aria-pressed="false">Web</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite">
+      <a class="card feature rv" data-cat="jogos 3d" href="https://artzistudios.com" target="_blank" rel="noopener">
+        <div class="media"><img src="https://artzistudios.com/assets/village.jpg" alt="Vila do jogo Beyond the Beginning com casas, árvores e personagens" width="1200" height="750" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">Jogo 3D · Artzi Studios · Godot</span>
+          <h3>Beyond the Beginning</h3>
+          <p>Jogo de exploração em mundo aberto que desenvolvo sozinho: vila viva, mapa, inventário, natureza em stop motion e chuva com física realista. Lançamento previsto para o verão de 2027.</p>
+          <span class="go">Conhecer o jogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="card rv" data-cat="jogos" href="https://magia.games" target="_blank" rel="noopener">
+        <div class="media"><img src="https://magia.games/assets/mca-capa-sm.webp" alt="Capa do MCA VI com os personagens Leza e Clovis" width="840" height="472" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">Jogo 3D · Mundo aberto</span>
+          <h3>MCA VI — Magia City Adventures</h3>
+          <p>Jogo satírico de mundo aberto em Florianópolis, com carros, missões e ranking mensal valendo prêmio.</p>
+          <span class="go">Jogar no navegador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="card rv" data-cat="jogos" href="https://magia.games" target="_blank" rel="noopener">
+        <div class="media"><img src="https://magia.games/assets/hero/magiacraft-sm.webp" alt="Base lunar em blocos com um portal roxo, a Terra e Marte no céu" width="680" height="425" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">Jogo sandbox 3D</span>
+          <h3>MAGIACRAFT</h3>
+          <p>Sandbox com Lua, Marte e portais, e a campanha "A Missão Perdida" estrelada pelos locutores da rádio.</p>
+          <span class="go">Jogar no navegador <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="card rv" data-cat="jogos web" href="https://magia.games" target="_blank" rel="noopener">
+        <div class="media"><img src="https://magia.games/assets/hero/cafemagia-sm.webp" alt="Cafeteria 3D do jogo Café! Magia com a equipe trabalhando" width="680" height="425" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">Plataforma de jogos · Web</span>
+          <h3>Magia Games</h3>
+          <p>O console da Rádio Magia 107.3: biblioteca de jogos com contas, ranking mensal e prêmios para os ouvintes.</p>
+          <span class="go">Visitar magia.games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <div class="card rv" data-cat="3d">
+        <div class="media"><img class="contain" src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w900" alt="Render 3D da garrafa de 750 ml da SôZé Cachaça" width="900" height="900" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">3D · Render de produto</span>
+          <h3>SôZé Cachaça</h3>
+          <p>Modelagem e renders das garrafas de 500 e 750 ml e da caixa, prontos para e-commerce e campanhas.</p>
+        </div>
+      </div>
+      <div class="card rv" data-cat="3d">
+        <div class="media"><img class="contain" src="https://lh3.googleusercontent.com/d/1HrtyGPCtSx_2L_xYZHJHvrlF4smLy2D2=w900" alt="Render 3D do saco de 5 kg do composto orgânico Natudubo" width="900" height="900" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">3D · Embalagem</span>
+          <h3>Natudubo Composto</h3>
+          <p>Renders das embalagens de 2 e 5 kg com fundo transparente, para usar em qualquer peça.</p>
+        </div>
+      </div>
+      <div class="card rv" data-cat="design 3d">
+        <div class="media"><img class="top" src="https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w900" alt="Arte digital da collab de Stranger Things com personagens e criatura" width="900" height="1273" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">Ilustração · Arte digital</span>
+          <h3>Stranger Things Collab</h3>
+          <p>Série de artes em collab com cenários, personagens e criaturas, adaptadas para o Instagram.</p>
+        </div>
+      </div>
+      <a class="card rv" data-cat="design" href="https://www.behance.net/gallery/172617703/Royalmark-Logo" target="_blank" rel="noopener">
+        <div class="media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/a53e6c172617703.Y3JvcCwxMDgwLDg0NCwwLDExNw.png" alt="Apresentação do logo Royalmark" width="808" height="632" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">Identidade visual</span>
+          <h3>Royalmark</h3>
+          <p>Criação do logo da marca.</p>
+          <span class="go">Ver no Behance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="card rv" data-cat="design" href="https://www.behance.net/gallery/172609653/Jovem-Pan-Floripa" target="_blank" rel="noopener">
+        <div class="media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/a7bc50172609653.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Peças criadas para a Jovem Pan Floripa" width="808" height="632" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">Design · Rádio</span>
+          <h3>Jovem Pan Floripa</h3>
+          <p>Peças criadas nos 2 anos em que trabalhei na rádio.</p>
+          <span class="go">Ver no Behance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="card rv" data-cat="3d" href="https://www.behance.net/gallery/147914553/Food-Park-Concept" target="_blank" rel="noopener">
+        <div class="media"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/7fb5f7147914553.Y3JvcCwyNzMzLDIxMzcsMCwxMw.png" alt="Render 3D do conceito de um food park" width="808" height="632" loading="lazy"></div>
+        <div class="info">
+          <span class="tag">3D · Conceito de espaço</span>
+          <h3>Food Park Concept</h3>
+          <p>Visualização 3D de um food park, do layout à iluminação.</p>
+          <span class="go">Ver no Behance <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+      <a class="card rv" data-cat="web" href="https://artzistudios.com/prompter" target="_blank" rel="noopener">
+        <div class="media" aria-hidden="true">
+          <div class="prompter-vis"><span>Boa noite, Florianópolis!</span><span class="on">Hoje a <mark>Magia</mark> tem novidade</span><span>pra você que está ouvindo…</span></div>
+        </div>
+        <div class="info">
+          <span class="tag">Web app · Ferramenta</span>
+          <h3>Prompter</h3>
+          <p>Teleprompter inteligente que escuta sua fala e avança o roteiro sozinho. Gratuito e sem login.</p>
+          <span class="go">Testar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+    </div>
+    <p class="empty" id="empty">Nenhum trabalho nessa categoria ainda.</p>
+  </div>
 </section>
 
-<section id="projetos" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 112px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #A8A49A">02 — PROJETOS SELECIONADOS</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">Trabalhos</h2>
-</div>
-</div>
-
-<a href="https://artzistudios.com" style="text-decoration: none; display: flex; flex-wrap: wrap; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="flex: 999 1 560px; min-width: 0; min-height: 420px; background: #FF6A2B; display: flex; align-items: flex-end; padding: 32px; box-sizing: border-box">
-<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 6vw, 88px); line-height: 0.92; letter-spacing: -0.04em; color: #0E0E0E">Beyond the Beginning</div>
-</div>
-<div style="flex: 1 1 320px; padding: 36px; display: flex; flex-direction: column; gap: 16px; justify-content: space-between; box-sizing: border-box">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">JOGO 3D · ARTZI STUDIOS · GODOT</div>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9C5BB">Jogo de exploração em mundo aberto que desenvolvo sozinho: vila viva, mapa, inventário e coleta, natureza em stop motion e chuva com física realista. Inspirações em Zelda, Horizon e Spider-Verse.</p>
-</div>
-<div style="font-size: 15px; font-weight: 600">Lançamento previsto: verão de 2027 →</div>
-</div>
-</a>
-
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<a href="https://magia.games" style="flex: 1 1 360px; text-decoration: none; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[CAPA DO PROJETO]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">PLATAFORMA DE JOGOS · WEB</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Magia Games</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Biblioteca de jogos da Rádio Magia em magia.games: contas, ranking mensal e prêmios para o 1º colocado de cada jogo.</p>
-</div>
-</a>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[CAPA DO PROJETO]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">JOGO 3D · MUNDO ABERTO</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">MCA VI — Magia City Adventures</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Jogo satírico de mundo aberto ambientado em Florianópolis, com missões e economia própria, jogável no Magia Games.</p>
-</div>
-</div>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[CAPA DO PROJETO]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">JOGO SANDBOX 3D</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">MAGIACRAFT</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Sandbox com Lua, Marte e portais, e a campanha "A Missão Perdida" estrelada pelos locutores da rádio.</p>
-</div>
-</div>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[CAPA DO PROJETO]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">VÍDEO · HUMOR</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Tarja Preta</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Série de vídeos de humor da Rádio Magia: formato, roteiro, direção e edição.</p>
-</div>
-</div>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[CAPA DO PROJETO]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">MOTION · IDENTIDADE</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Vinhetas Magia anos 90</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Station idents em 2D no espírito da MTV dos anos 90 para a Rádio Magia 107.3 FM.</p>
-</div>
-</div>
-<a href="https://artzistudios.com/prompter" style="flex: 1 1 360px; text-decoration: none; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[CAPA DO PROJETO]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">WEB APP · FERRAMENTA</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Prompter</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Teleprompter inteligente que escuta sua fala e avança o roteiro sozinho. Gratuito, sem login.</p>
-</div>
-</a>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[RENDER DA GARRAFA]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">3D · RENDER DE PRODUTO</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">SôZé Cachaça</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Modelagem e renders 3D das garrafas de 500 ml e 750 ml e da caixa, prontos para e-commerce, rótulos e campanhas.</p>
-</div>
-</div>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[RENDER DA EMBALAGEM]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">3D · EMBALAGEM</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Natudubo Composto</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Renders 3D dos sacos de composto orgânico de 2 kg e 5 kg, com fundo transparente para uso em qualquer peça.</p>
-</div>
-</div>
-<div style="flex: 1 1 360px; display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #181816; border: 1px solid #26251F">
-<div style="height: 240px; background: #23221E; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #77746B">[ARTE DA COLLAB]</div>
-<div style="padding: 28px; display: flex; flex-direction: column; gap: 10px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">ILUSTRAÇÃO · ARTE DIGITAL</div>
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; letter-spacing: -0.02em">Stranger Things Collab</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C9C5BB">Série de artes digitais em collab inspiradas no universo da série, com cenários, personagens e criaturas, adaptadas também para o Instagram.</p>
-</div>
-</div>
-</div>
+<section class="sec" id="arte3d" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker">Arte 3D · Behance</span>
+        <h2 class="title">Cenas, personagens <em>e animações</em></h2>
+      </div>
+      <a class="btn btn-ghost" href="https://www.behance.net/lukrtzi" target="_blank" rel="noopener">Ver tudo no Behance
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+    </div>
+    <div class="gallery">
+      <a class="shot rv" href="https://www.behance.net/gallery/100820887/THE-LOST-HUMAN" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/049156100820887.5f1113e54dc9c.png" alt="The Lost Human, arte 3D autoral" loading="lazy" width="808" height="632"><figcaption>The Lost Human <small>Autoral</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/111310217/Mystery-Monolith" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png" alt="Mystery Monolith, arte 3D autoral" loading="lazy" width="808" height="632"><figcaption>Mystery Monolith <small>Autoral</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/126788863/MECHA" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/ea7320126788863.6134db987eb5b.jpg" alt="M.E.C.H.A., arte 3D autoral" loading="lazy" width="808" height="632"><figcaption>M.E.C.H.A. <small>Autoral</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/126788953/Porsche-Animation" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/85d972126788953.6134dbf31f833.png" alt="Porsche Animation, animação 3D" loading="lazy" width="808" height="632"><figcaption>Porsche Animation <small>Animação</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/127744385/Darth-Vader-Star-Wars-Blender-Animation" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png" alt="Darth Vader, animação feita no Blender" loading="lazy" width="808" height="632"><figcaption>Darth Vader <small>Blender</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/126788975/Spiderverse-is-Real" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png" alt="Spiderverse is Real, fan art 3D" loading="lazy" width="808" height="632"><figcaption>Spiderverse is Real <small>Fan art</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/147402053/Optimus-Prime-Fanart" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png" alt="Optimus Prime, fan art 3D" loading="lazy" width="808" height="632"><figcaption>Optimus Prime <small>Fan art</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/140128707/MAGNETO-3D-ART" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/b7417c140128707.Y3JvcCwxODIzLDE0MjYsMTAwMiwxMDQ3.png" alt="Magneto, fan art 3D" loading="lazy" width="808" height="632"><figcaption>Magneto <small>Fan art</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/144326141/Star-Wars-Droids-Miniature-Art" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png" alt="Droids em miniatura, arte 3D" loading="lazy" width="808" height="632"><figcaption>Droids em miniatura <small>Fan art</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/126788869/X-Men-Room" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/287a02126788869.6134dba3b62c5.png" alt="X-Men Room, cenário 3D" loading="lazy" width="808" height="632"><figcaption>X-Men Room <small>Cenário</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/131187379/Cowboy-Bebop-Poster-Art" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/2df069131187379.Y3JvcCwxMTk2LDkzNSw2NDIsMA.png" alt="Pôster 3D inspirado em Cowboy Bebop" loading="lazy" width="808" height="632"><figcaption>Cowboy Bebop <small>Pôster</small></figcaption></figure></a>
+      <a class="shot rv" href="https://www.behance.net/gallery/126788959/Back-to-the-Future" target="_blank" rel="noopener"><figure style="margin:0;height:100%"><img src="https://mir-s3-cdn-cf.behance.net/projects/404/acc9c7126788959.Y3JvcCwyNzYxLDIxNjAsNTY3LDA.png" alt="Fan art 3D de De Volta para o Futuro" loading="lazy" width="808" height="632"><figcaption>Back to the Future <small>Fan art</small></figcaption></figure></a>
+    </div>
+  </div>
 </section>
 
-<section id="arte3d" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 112px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #A8A49A">ARTE 3D · BEHANCE</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Cenas, personagens e animações em 3D</h2>
-</div>
-<a href="https://www.behance.net/lukrtzi" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid #4A4842; font-weight: 600; font-size: 15px; text-decoration: none">Ver tudo no Behance →</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 380px; padding: 32px; border-radius: 20px; background: #181816; border: 1px solid #26251F; display: flex; flex-direction: column; gap: 20px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">AUTORAIS</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">The Lost Human</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">M.E.C.H.A.</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Mystery Monolith</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Food Park Concept</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Porsche Animation</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">31 Days / 31 Arts</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Royalmark — Logo</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Jovem Pan Floripa</span>
-</div>
-</div>
-<div style="flex: 1 1 380px; padding: 32px; border-radius: 20px; background: #181816; border: 1px solid #26251F; display: flex; flex-direction: column; gap: 20px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #FF6A2B">FAN ART 3D · CULTURA POP</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Darth Vader — animação no Blender</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Optimus Prime</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Spiderverse is Real</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Magneto</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Cowboy Bebop — pôster</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Star Wars Droids — miniatura</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">X-Men Room</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Back to the Future</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Daft Punk</span>
-<span style="padding: 10px 16px; border-radius: 10px; background: #23221E; font-size: 16px">Daredevil: Born Again</span>
-</div>
-</div>
-</div>
+<section class="sec services" id="servicos">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="kicker">Serviços</span>
+        <h2 class="title">Como posso <em>ajudar</em></h2>
+      </div>
+      <p style="max-width:420px;color:#3A2550">Do conceito à entrega, com direção criativa de quem já fez campanha, vídeo, jogo e site.</p>
+    </div>
+    <ul class="svc">
+      <li><span class="n">01</span><h3>Design &amp; identidade</h3><p>Logos, identidades visuais, peças para redes e campanhas.</p></li>
+      <li><span class="n">02</span><h3>Vídeo &amp; motion</h3><p>Roteiro, captação, edição, vinhetas e séries para redes.</p></li>
+      <li><span class="n">03</span><h3>3D &amp; render de produto</h3><p>Embalagens, produtos e cenas fotorrealistas no Blender.</p></li>
+      <li><span class="n">04</span><h3>Jogos &amp; minigames</h3><p>Jogos 3D no Godot e minigames de marca sob encomenda.</p></li>
+      <li><span class="n">05</span><h3>Sites &amp; web apps</h3><p>Landing pages, sistemas e ferramentas em TypeScript.</p></li>
+      <li><span class="n">06</span><h3>Tráfego pago</h3><p>Gestão de campanhas no Meta Ads e no Google Ads.</p></li>
+    </ul>
+  </div>
 </section>
 
-<section id="clientes" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 112px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(32px, 4vw, 52px); letter-spacing: -0.03em; line-height: 1">Marcas que já passaram por aqui</h2>
-<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: #A8A49A">Identidades visuais, logos, embalagens, peças e vídeos para empresas de Santa Catarina e além.</p>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Rádio Magia 107.3 FM</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Jovem Pan Florianópolis</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">SôZé Cachaça</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Natudubo</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">OiPhone</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">F8 Produtora</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">John Barber Shop</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">João Farma</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Mercado KIKA</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Academia gfitness</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Alô Portões</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Real Embalagens</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">HBR Móveis</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Mapa Catarinense</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">RoyalMark</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">SMachine</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Supreme</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">MATTES</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Studio Sempre Bella</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Summer Bag</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">MK Dígitro</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">PET Informática UFSC</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Pacheco</span>
-<span style="padding: 14px 22px; border: 1px solid #33322C; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Falcão</span>
-</div>
+<section class="sec" id="sobre">
+  <div class="wrap">
+    <div class="about">
+      <div class="rv" style="display:flex;flex-direction:column;gap:16px">
+        <span class="kicker">Sobre</span>
+        <h2 class="title">Criativo de <em>ponta a ponta</em></h2>
+        <span class="hand">movido a café, pixels e ideias impossíveis</span>
+      </div>
+      <div class="body rv">
+        <p>Penso como diretor criativo e executo como quem coloca a mão na massa: da ideia ao roteiro, do layout ao código.</p>
+        <p>Hoje lidero <strong>marketing e comunicação na Rádio Magia 107.3 FM</strong> — campanhas, direção criativa, roteiros, identidade visual e projetos comerciais — e toco meu próprio estúdio de games, a <strong>Artzi Studios</strong>.</p>
+        <p>Antes, foram 2 anos na Jovem Pan Florianópolis e 2 anos e meio como designer e videomaker numa empresa de cosméticos.</p>
+      </div>
+    </div>
+
+    <ol class="xp rv" style="margin-top:64px" aria-label="Experiência">
+      <li><h3>Artzi Studios</h3><span class="role">Fundador e desenvolvedor de jogos</span><time class="now">Atual</time></li>
+      <li><h3>Rádio Magia 107.3 FM</h3><span class="role">Marketing, comunicação e direção criativa</span><time class="now">Atual</time></li>
+      <li><h3>Rádio Jovem Pan Florianópolis</h3><span class="role">Design</span><time>2 anos</time></li>
+      <li><h3>Empresa de cosméticos</h3><span class="role">Designer e videomaker</span><time>2 anos e meio</time></li>
+    </ol>
+
+    <div class="rv" style="margin-top:72px;display:flex;flex-direction:column;gap:24px">
+      <h3 style="font-size:24px">Marcas que já passaram por aqui</h3>
+      <ul class="clients">
+        <li>Rádio Magia 107.3</li><li>Jovem Pan Floripa</li><li>SôZé Cachaça</li><li>Natudubo</li><li>Royalmark</li><li>OiPhone</li><li>F8 Produtora</li><li>John Barber Shop</li><li>João Farma</li><li>Mercado KIKA</li><li>Academia gfitness</li><li>Alô Portões</li><li>Real Embalagens</li><li>HBR Móveis</li><li>Mapa Catarinense</li><li>SMachine</li><li>MATTES</li><li>Studio Sempre Bella</li><li>MK Dígitro</li><li>PET Informática UFSC</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section id="servicos" style="background: #F2F0EA; color: #0E0E0E">
-<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 12px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #5A574F">03 — SERVIÇOS</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.04em; line-height: 1">O que eu faço</h2>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 0; border-top: 2px solid #0E0E0E">
-<div style="flex: 1 1 380px; padding: 28px 24px 28px 0; border-bottom: 1px solid #C9C5BB; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Design &amp; identidade visual</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44423C">Marcas, peças para redes, campanhas e materiais impressos.</p></div>
-<div style="flex: 1 1 380px; padding: 28px 24px 28px 0; border-bottom: 1px solid #C9C5BB; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Vídeo &amp; direção criativa</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44423C">Roteiro, captação, edição, motion e vinhetas.</p></div>
-<div style="flex: 1 1 380px; padding: 28px 24px 28px 0; border-bottom: 1px solid #C9C5BB; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Jogos &amp; minigames</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44423C">Jogos 3D no Godot e minigames de marca sob encomenda.</p></div>
-<div style="flex: 1 1 380px; padding: 28px 24px 28px 0; border-bottom: 1px solid #C9C5BB; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Sites &amp; web apps</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44423C">Landing pages, sistemas e ferramentas em TypeScript.</p></div>
-<div style="flex: 1 1 380px; padding: 28px 24px 28px 0; border-bottom: 1px solid #C9C5BB; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Tráfego pago</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44423C">Gestão de campanhas no Meta Ads e Google Ads.</p></div>
-<div style="flex: 1 1 380px; padding: 28px 24px 28px 0; border-bottom: 1px solid #C9C5BB; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Ativações &amp; projetos comerciais</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44423C">Ações promocionais e propostas para patrocinadores.</p></div>
-<div style="flex: 1 1 380px; padding: 28px 24px 28px 0; border-bottom: 1px solid #C9C5BB; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">3D &amp; render de produto</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #44423C">Modelagem de embalagens e renders fotorrealistas.</p></div>
-</div>
-</div>
+<section class="sec contact" id="contato">
+  <div class="wrap">
+    <span class="kicker">Contato</span>
+    <h2 class="title">Tem um projeto? <em>Bora tirar do papel.</em></h2>
+    <p class="lead">Conte a ideia, o prazo e o orçamento.</p>
+    <div class="mail">
+      <a href="mailto:lucasluz.artzi@gmail.com?subject=Projeto%20via%20portf%C3%B3lio">lucasluz.artzi@gmail.com</a>
+      <button class="copy" type="button" id="copyBtn">Copiar e-mail</button>
+    </div>
+    <ul class="socials">
+      <li><a href="https://www.instagram.com/lukeartzi/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://www.behance.net/lukrtzi" target="_blank" rel="noopener">Behance</a></li>
+      <li><a href="https://www.linkedin.com/in/lukeartzi" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://artzistudios.com" target="_blank" rel="noopener">Artzi Studios</a></li>
+      <li><a href="https://magia.games" target="_blank" rel="noopener">Magia Games</a></li>
+    </ul>
+  </div>
 </section>
+</main>
 
-<section id="experiencia" style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 48px">
-<div style="flex: 1 1 280px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #A8A49A">04 — EXPERIÊNCIA</div>
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 28px 0; border-top: 1px solid #26251F"><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Artzi Studios</h3><div style="color: #C9C5BB; font-size: 16px">Fundador e desenvolvedor de jogos</div></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8A49A">ATUAL</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 28px 0; border-top: 1px solid #26251F"><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Rádio Magia 107.3 FM</h3><div style="color: #C9C5BB; font-size: 16px">Marketing, comunicação e direção criativa</div></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8A49A">ATUAL</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 28px 0; border-top: 1px solid #26251F"><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">Rádio Jovem Pan Florianópolis</h3><div style="color: #C9C5BB; font-size: 16px">[CARGO]</div></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8A49A">2 ANOS</div></div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 28px 0; border-top: 1px solid #26251F; border-bottom: 1px solid #26251F"><div style="display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">[NOME DA EMPRESA] — Cosméticos</h3><div style="color: #C9C5BB; font-size: 16px">Designer e videomaker</div></div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A8A49A">2 ANOS E MEIO</div></div>
-</div>
-</section>
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Lucas Luz · Luke Artzi · Florianópolis, SC</span>
+    <span>Parte da <a href="https://artzistudios.com">Artzi Studios</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<section id="contato" style="border-top: 1px solid #26251F">
-<div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px 56px; display: flex; flex-direction: column; gap: 40px">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.12em; color: #A8A49A">05 — CONTATO</div>
-<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(48px, 8vw, 128px); line-height: 0.92; letter-spacing: -0.045em">Tem um projeto? <span style="color: #FF6A2B">Bora tirar do papel.</span></h2>
-<a href="mailto:lucasluz.artzi@gmail.com" style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 3vw, 36px); font-weight: 500; overflow-wrap: anywhere">lucasluz.artzi@gmail.com</a>
-<div style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 16px">
-<a href="https://www.instagram.com/lukeartzi/">Instagram @lukeartzi</a>
-<a href="https://www.behance.net/lukrtzi">Behance</a>
-<a href="https://www.linkedin.com/in/lukeartzi">LinkedIn</a>
-<a href="https://instagram.com/artzi.studios">@artzi.studios</a>
-<a href="https://artzistudios.com">artzistudios.com</a>
-<a href="https://magia.games">magia.games</a>
-<a href="https://www.99freelas.com.br">99Freelas</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 48px; border-top: 1px solid #26251F; font-size: 14px; color: #A8A49A"><span>© 2026 Lucas Luz · Luke Artzi · MEI</span><span>Feito em Florianópolis</span></div>
-</div>
-</section>
+<script>
+(()=>{
+  const hdr=document.getElementById('hdr');
+  const onScroll=()=>hdr.classList.toggle('scrolled',scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-</div>
+  const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  const setMenu=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Fechar menu':'Abrir menu');};
+  btn.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+
+  const chips=[...document.querySelectorAll('.chip')],cards=[...document.querySelectorAll('#grid .card')],empty=document.getElementById('empty');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    const f=c.dataset.f;chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+    let n=0;cards.forEach(card=>{const show=f==='todos'||card.dataset.cat.split(' ').includes(f);card.hidden=!show;if(show){n++;card.classList.add('in');}});
+    empty.style.display=n?'none':'block';
+  }));
+
+  const links=[...nav.querySelectorAll('a[href^="#"]')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['trabalhos','arte3d','servicos','sobre','contato'].forEach(id=>{const s=document.getElementById(id);if(s)io.observe(s);});
+
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>rv.observe(el));
+
+  const toast=document.getElementById('toast');
+  document.getElementById('copyBtn').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('lucasluz.artzi@gmail.com');toast.textContent='E-mail copiado!';}
+    catch(e){toast.textContent='lucasluz.artzi@gmail.com';}
+    toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);
+  });
+
+  document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
 </body>
 </html>
