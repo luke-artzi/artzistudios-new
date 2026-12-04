@@ -526,7 +526,7 @@ const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyon
 
   /* hero spotlight */
   const hero=$('#inicio'),cover=$('#cover'),sh=$('#s-hero');
-  let tx=.72,ty=.42,px=tx,py=ty,auto=!fine,last=0;
+  let tx=.72,ty=.42,px=tx,py=ty,auto=true,last=-9999;
   hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;auto=false;last=performance.now();});
   hero.addEventListener('mouseleave',()=>{auto=true;});
   hero.addEventListener('touchmove',e=>{const t=e.touches[0],r=hero.getBoundingClientRect();tx=(t.clientX-r.left)/r.width;ty=(t.clientY-r.top)/r.height;last=performance.now();},{passive:true});
