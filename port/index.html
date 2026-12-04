@@ -83,14 +83,14 @@ h1,h2,h3{margin:0;font-family:var(--sans);letter-spacing:-.03em;line-height:1}
 .photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 42%;border-radius:50%;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .5s var(--ease)}
 .me-card:hover .photo img{filter:none;transform:scale(1.03)}
 .photo .hint{position:absolute;right:-18px;top:6%;z-index:2;background:#fff;color:var(--purple);padding:4px 10px;border-radius:10px;font-size:19px;transform:rotate(8deg);box-shadow:var(--shadow)}
-.me-card h1{font:500 clamp(40px,4.2vw,58px)/.98 var(--sans);letter-spacing:-.04em}
+.me-card h1{font:500 clamp(38px,3.8vw,54px)/.98 var(--sans);letter-spacing:-.04em}
 .me-card h1 b{font-weight:800;display:block}
 .me-card .roles{font:600 15px var(--body);color:var(--lilac)}
 .me-mail{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1.5px dashed rgba(255,255,255,.6);padding-bottom:8px}
 .me-mail a{font:500 15px var(--body);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .me-mail button{flex:0 0 auto;background:none;border:0;color:#fff;cursor:pointer;width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
 .me-mail button:hover{background:rgba(255,255,255,.15)}
-.badge{position:absolute;right:18px;bottom:66px;width:96px;height:96px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.badge{position:absolute;right:18px;top:18px;width:96px;height:96px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
 .badge span{width:22px;height:22px;border-radius:50%;background:#fff}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -132,7 +132,7 @@ h1,h2,h3{margin:0;font-family:var(--sans);letter-spacing:-.03em;line-height:1}
   .t-feature,.t-awards{grid-column:1/-1}
   .t-stats,.t-clients{grid-column:span 1}
   .big-title{flex-direction:column}.big-title h2::after{display:none}
-  .badge{width:78px;height:78px;bottom:70px}
+  .badge{width:76px;height:76px}
 }
 
 /* deck */
@@ -228,7 +228,7 @@ figure{margin:0}
 .piece img{width:100%;aspect-ratio:1;object-fit:cover;pointer-events:none}
 .piece figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 17px var(--hand);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 .piece.dragging{cursor:grabbing;box-shadow:0 30px 50px -16px rgba(20,7,46,.6)}
-.sticky{position:absolute;padding:12px 14px;width:150px;font:600 19px/1.15 var(--hand);box-shadow:0 10px 20px -10px rgba(20,7,46,.4);pointer-events:none}
+.sticky{position:absolute;z-index:60;padding:12px 14px;width:150px;font:600 19px/1.15 var(--hand);box-shadow:0 10px 20px -10px rgba(20,7,46,.4);pointer-events:none}
 .board .tip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:600 13px var(--body);color:var(--muted);background:#fff;padding:6px 12px;border-radius:999px;pointer-events:none;white-space:nowrap}
 @media (max-width:760px){
   .board{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px}
