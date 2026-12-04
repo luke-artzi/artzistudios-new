@@ -516,6 +516,7 @@ const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyon
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   /* cursor */
+  if(!fine){const pk=$('.peek');if(pk)pk.textContent='toca na foto ↗';const h=$('.hint');if(h)h.lastChild.textContent='arraste o dedo pelo fundo… tem coisa escondida 👀';$$('.w .lbl i').forEach(i=>i.dataset.t=1);}
   const cur=$('#cursor');
   if(fine){
     let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
