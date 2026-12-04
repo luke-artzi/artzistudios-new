@@ -82,9 +82,9 @@ mark.hl{background:linear-gradient(transparent 58%,var(--lilac) 58%);color:inher
 .cover{position:absolute;inset:0;z-index:-2;background:#fff;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 34px;
   -webkit-mask-image:radial-gradient(circle var(--r,170px) at var(--x,70%) var(--y,40%),transparent 0,transparent 55%,#000 100%);mask-image:radial-gradient(circle var(--r,170px) at var(--x,70%) var(--y,40%),transparent 0,transparent 55%,#000 100%);pointer-events:none}
 .hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:48px;align-items:center}
-.hero-copy{display:flex;flex-direction:column;gap:24px;background:rgba(255,255,255,.82);backdrop-filter:blur(2px);border-radius:24px;padding:8px 8px 8px 0}
+.hero-copy{display:flex;flex-direction:column;gap:24px;background:rgba(255,255,255,.93);backdrop-filter:blur(3px);border-radius:24px;padding:12px 12px 12px 0}
 .avail{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font:600 14px var(--body);box-shadow:3px 3px 0 var(--ink)}
-.avail i{width:9px;height:9px;border-radius:50%;background:#2FCB7A;box-shadow:0 0 0 0 rgba(47,203,122,.5);animation:pulse 1.8s infinite}
+.avail i{width:9px;height:9px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 0 rgba(47,203,122,.5);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(47,203,122,0)}100%{box-shadow:0 0 0 0 rgba(47,203,122,0)}}
 .hero h1{font:800 clamp(40px,5.8vw,82px)/.98 var(--sans);letter-spacing:-.05em}
 .hero h1 .rot{display:inline-block;color:var(--purple);position:relative;min-width:4ch}
@@ -206,7 +206,7 @@ mark.hl{background:linear-gradient(transparent 58%,var(--lilac) 58%);color:inher
   -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x;
   mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/14px 51% repeat-x}
 .st:hover{transform:rotate(0) scale(1.1)}
-.s1{background:var(--violet);color:#fff}.s2{background:var(--lilac)}.s3{background:var(--pink);color:#fff}.s4{background:var(--mint)}.s5{background:var(--purple);color:#fff}.s6{background:var(--sun)}
+.s1{background:var(--violet);color:#fff}.s2{background:var(--lilac)}.s3{background:var(--pink);color:var(--ink)}.s4{background:var(--mint)}.s5{background:var(--purple);color:#fff}.s6{background:var(--sun)}
 .tl{list-style:none;margin:0;padding:0;border-left:2px dashed var(--violet2);display:flex;flex-direction:column;gap:14px}
 .tl li{position:relative;padding-left:20px}
 .tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--violet);border:2px solid #fff}
