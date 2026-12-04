@@ -42,7 +42,7 @@ h1,h2,h3{margin:0;font-family:var(--display);letter-spacing:-.02em;line-height:1
 .hand{font-family:var(--hand);color:var(--violet);font-size:26px;line-height:1}
 .sec{padding:112px 0}
 .sec-head{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:48px}
-.sec-head>div{display:flex;flex-direction:column;gap:16px}
+.sec-head>div:first-child{display:flex;flex-direction:column;gap:16px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s,color .25s}
@@ -214,7 +214,7 @@ footer a{color:var(--lilac)}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="brand" href="#topo" aria-label="Lucas Luz — início"><img src="https://artzistudios.com/assets/logoT.webp" alt="" width="34" height="34">LUCAS LUZ<span>.</span></a>
+    <a class="brand" href="#topo" aria-label="Lucas Luz — início"><img src="https://artzistudios.com/assets/logoT.webp" alt="" width="34" height="34"><span style="color:#fff">LUCAS LUZ<span>.</span></span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
