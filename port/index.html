@@ -270,6 +270,38 @@ figure{margin:0}
 footer{border-top:1.5px solid var(--line);background:#fff;padding:26px 0;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
+
+/* apoiar */
+.sup-fab{position:fixed;right:18px;bottom:18px;z-index:150;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px 0 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 14px var(--sans);cursor:pointer;box-shadow:4px 4px 0 var(--violet);transition:transform .2s,box-shadow .2s}
+.sup-fab:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:6px 6px 0 var(--violet)}
+.sup-fab .cup{font-size:20px;display:inline-block;animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}95%{transform:rotate(12deg)}}
+.sup-back{position:fixed;inset:0;z-index:160;background:rgba(20,7,46,.35);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.25s}
+.sup-back.open{opacity:1;visibility:visible}
+.sup{position:fixed;right:18px;bottom:80px;z-index:170;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--violet);padding:22px;opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:bottom right;transition:.3s var(--ease)}
+.sup.open{opacity:1;visibility:visible;transform:none}
+.sup h2{font:800 24px var(--sans);letter-spacing:-.03em}
+.sup .lead{color:var(--muted);font-size:14.5px;margin:6px 0 16px}
+.sup .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:10px;border:0;background:var(--lav);cursor:pointer;font-size:18px;color:var(--ink)}
+.sup .x:hover{background:var(--lilac)}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt{min-height:44px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;font:700 15px var(--sans);cursor:pointer;transition:.15s}
+.amt:hover{background:var(--lav)}
+.amt[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.custom{margin-top:10px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:12px;padding:0 12px;min-height:46px}
+.custom span{font:700 15px var(--sans);color:var(--muted)}
+.custom input{flex:1;min-width:0;border:0;outline:0;font:600 16px var(--body);color:var(--ink);background:none}
+.custom:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px var(--lilac)}
+.qrbox{margin-top:16px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:var(--lav);border-radius:16px;padding:12px}
+.qr{width:120px;height:120px;background:#fff;border-radius:10px;padding:6px;display:grid;place-items:center}
+.qr img,.qr svg{width:100%;height:100%}
+.qrbox b{display:block;font:800 22px var(--sans)}
+.qrbox small{color:var(--muted);font-size:13px;line-height:1.35;display:block}
+.sup .btn{width:100%;justify-content:center;margin-top:14px}
+.sup .key{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center}
+.sup .thanks{margin-top:8px;text-align:center;font:600 20px var(--hand);color:var(--purple)}
+@media (max-width:560px){.sup-fab{right:12px;bottom:12px;min-height:46px;padding:0 14px 0 12px;font-size:13px}.sup{right:12px;bottom:68px}}
+
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font:600 14px var(--body);opacity:0;pointer-events:none;transition:.3s;z-index:300;box-shadow:4px 4px 0 var(--violet)}
@@ -614,6 +646,56 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);
   }));
   document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+
+<button class="sup-fab" type="button" id="supBtn" aria-haspopup="dialog" aria-controls="sup" aria-expanded="false"><span class="cup" aria-hidden="true">☕</span>Apoiar o artista</button>
+<div class="sup-back" id="supBack"></div>
+<div class="sup" id="sup" role="dialog" aria-modal="true" aria-labelledby="supT">
+  <button class="x" type="button" id="supX" aria-label="Fechar">✕</button>
+  <h2 id="supT">Apoie o artista ✦</h2>
+  <p class="lead">Curtiu meu trabalho? Qualquer valor ajuda a manter os projetos e o jogo saindo do papel.</p>
+  <div class="amts" role="group" aria-label="Valores sugeridos">
+    <button class="amt" type="button" data-v="5" aria-pressed="false">R$5</button>
+    <button class="amt" type="button" data-v="10" aria-pressed="true">R$10</button>
+    <button class="amt" type="button" data-v="25" aria-pressed="false">R$25</button>
+    <button class="amt" type="button" data-v="50" aria-pressed="false">R$50</button>
+  </div>
+  <label class="custom"><span>R$</span><input id="supVal" inputmode="decimal" placeholder="Outro valor" aria-label="Digite qualquer valor"></label>
+  <div class="qrbox">
+    <div class="qr" id="qr" aria-label="QR Code Pix" role="img"></div>
+    <div><b id="supShow">R$ 10,00</b><small>Escaneie no app do seu banco ou copie o código abaixo.</small></div>
+  </div>
+  <button class="btn purple" type="button" id="supCopy">Copiar Pix copia e cola</button>
+  <p class="key">Chave Pix (celular): (48) 99950-0572 · Lucas Luz</p>
+  <p class="thanks">valeu demais! 💜</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+(()=>{
+  const KEY='+5548999500572',NAME='LUCAS LUZ',CITY='FLORIANOPOLIS';
+  const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+  const crc=str=>{let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}return c.toString(16).toUpperCase().padStart(4,'0');};
+  const payload=v=>{let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',KEY))+f('52','0000')+f('53','986');if(v>0)p+=f('54',v.toFixed(2));p+=f('58','BR')+f('59',NAME)+f('60',CITY)+f('62',f('05','***'))+'6304';return p+crc(p);};
+  const $=id=>document.getElementById(id);
+  const btn=$('supBtn'),box=$('sup'),back=$('supBack'),val=$('supVal'),amts=[...document.querySelectorAll('.amt')];
+  let v=10,last=null;
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const render=()=>{
+    $('supShow').textContent=v>0?brl(v):'Valor livre';
+    const el=$('qr');
+    if(window.qrcode){const q=qrcode(0,'M');q.addData(payload(v));q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});}
+    else{el.textContent='QR carregando…';}
+  };
+  const open=o=>{box.classList.toggle('open',o);back.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){last=document.activeElement;render();setTimeout(()=>amts[1].focus(),60);}else if(last)last.focus();};
+  btn.addEventListener('click',()=>open(!box.classList.contains('open')));
+  $('supX').addEventListener('click',()=>open(false));
+  back.addEventListener('click',()=>open(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))open(false);});
+  amts.forEach(a=>a.addEventListener('click',()=>{amts.forEach(x=>x.setAttribute('aria-pressed',x===a));v=+a.dataset.v;val.value='';render();}));
+  val.addEventListener('input',()=>{const n=parseFloat(val.value.replace(/[^\d,\.]/g,'').replace(/\./g,'').replace(',','.'));amts.forEach(x=>x.setAttribute('aria-pressed','false'));v=isFinite(n)&&n>0?Math.round(n*100)/100:0;render();});
+  $('supCopy').addEventListener('click',async()=>{const t=$('toast');try{await navigator.clipboard.writeText(payload(v));t.textContent='Pix copiado! Cole no app do banco 💜';}catch(e){t.textContent='Não deu para copiar — use o QR Code';}t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);});
+  addEventListener('load',()=>{if(box.classList.contains('open'))render();});
 })();
 </script>
 </body>
