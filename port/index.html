@@ -342,6 +342,24 @@ canvas#confetti{position:fixed;inset:0;z-index:450;pointer-events:none}
 .sec-head h2.pix,.about-txt h2.pix{min-height:1em}
 @media (prefers-reduced-motion:reduce){#intro{display:none}.wd{opacity:1;transform:none}}
 
+
+/* prêmio */
+.prize{position:fixed;inset:0;z-index:470;display:grid;place-items:center;padding:16px;background:rgba(20,7,46,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+.prize.open{opacity:1;visibility:visible}
+.pbox{position:relative;width:min(440px,100%);background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--sun);padding:30px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;transform:scale(.85) rotate(-3deg);transition:transform .5s var(--ease)}
+.prize.open .pbox{transform:none}
+.pbox .big{font:800 64px/1 var(--sans);letter-spacing:-.05em;color:var(--purple)}
+.pbox h2{font-size:28px}
+.pbox p{color:var(--muted);font-size:15px}
+.code{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border:2px dashed var(--violet);border-radius:14px;background:var(--lav)}
+.code b{font:700 20px var(--mono);letter-spacing:.14em}
+.code button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--ink);color:#fff;font:600 13px var(--body);cursor:pointer}
+.pbox .x2{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+.pbox small{font-size:12px;color:var(--muted)}
+.unlocked{display:none;margin-top:4px;padding:8px 14px;border-radius:12px;background:var(--sun);color:var(--ink);font:700 14px var(--body)}
+body.won .unlocked{display:inline-block}
+body.won .hunt{background:var(--mint)}
+
 .rv{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media (max-width:760px){.sec{padding:80px 0}}
@@ -500,6 +518,7 @@ canvas#confetti{position:fixed;inset:0;z-index:450;pointer-events:none}
       <span class="note">você chegou até o final 🎉</span>
       <h2 class="pix">Bora criar algo juntos?</h2>
       <p>Escolha o que você precisa e eu já te respondo com uma ideia.</p>
+      <span class="unlocked">🎁 Desconto de 5% liberado: código ACHEI5</span>
       <div class="pick" role="group" aria-label="Tipo de projeto">
         <button type="button" aria-pressed="false">Identidade visual</button><button type="button" aria-pressed="false">Vídeo</button><button type="button" aria-pressed="false">Render 3D</button><button type="button" aria-pressed="false">Jogo / minigame</button><button type="button" aria-pressed="false">Site</button><button type="button" aria-pressed="false">Tráfego pago</button>
       </div>
@@ -516,7 +535,7 @@ canvas#confetti{position:fixed;inset:0;z-index:450;pointer-events:none}
 
 <footer><div class="wrap"><span>© <span id="y">2026</span> Lucas Luz · Luke Artzi · Florianópolis, SC</span><a href="#inicio" style="font-weight:600;text-decoration:none">Voltar ao topo ↑</a></div></footer>
 
-<button class="hunt" type="button" id="hunt" aria-describedby="huntTip"><span>✦ <span id="huntN">0</span>/5 <span class="hw">segredos</span></span><span class="tip" id="huntTip" role="tooltip">Tem 5 estrelinhas escondidas pelo site. Algumas só aparecem quando você passa o mouse ou clica nas coisas. Acha todas?</span></button>
+<button class="hunt" type="button" id="hunt" aria-describedby="huntTip"><span>✦ <span id="huntN">0</span>/5 <span class="hw">segredos</span></span><span class="tip" id="huntTip" role="tooltip">Tem 5 estrelinhas douradas escondidas pelo site. Ache todas e ganhe 5% de desconto no seu primeiro projeto! 🎁</span></button>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mT">
@@ -531,6 +550,15 @@ canvas#confetti{position:fixed;inset:0;z-index:450;pointer-events:none}
     </div>
   </div>
 </div>
+<div class="prize" id="prize" aria-hidden="true"><div class="pbox" role="dialog" aria-modal="true" aria-labelledby="prT">
+<button class="x2" type="button" id="prX" aria-label="Fechar">✕</button>
+<span class="big">5% OFF</span>
+<h2 id="prT">Você achou os 5 segredos! 🎉</h2>
+<p>Como prêmio, você ganhou <b>5% de desconto no seu primeiro projeto</b> comigo. É só mencionar o código ao pedir o orçamento.</p>
+<div class="code"><b id="prCode">ACHEI5</b><button type="button" id="prCopy">Copiar</button></div>
+<a class="btn purple" id="prMail" href="#">Pedir orçamento com desconto</a>
+<small>Válido para o primeiro projeto de cada cliente.</small>
+</div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -611,7 +639,16 @@ const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyon
   /* segredos */
   const found=new Set();let done=false;
   $$('.secret').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=b.dataset.secret;if(found.has(n))return;found.add(n);b.classList.add('found');b.textContent='✓';$('#huntN').textContent=found.size;
-    if(found.size===5){toast('Você achou os 5 segredos! 🎉 Agora você conhece meu trabalho de verdade.',4200);burst();}else toast(`Segredo ${found.size}/5 encontrado! ✦ Continua procurando…`);}));
+    try{localStorage.setItem('ll-secrets',JSON.stringify([...found]));}catch(_){}
+    if(found.size===5)win(true);else toast(`Segredo ${found.size}/5 encontrado! ✦ Faltam ${5-found.size} para ganhar 5% de desconto 🎁`);}));
+  const CODE='ACHEI5',prize=$('#prize');
+  const mailWith=(extra)=>'mailto:lucasluz.artzi@gmail.com?subject='+encodeURIComponent('Projeto via portfólio — código '+CODE)+'&body='+encodeURIComponent('Oi, Lucas! Achei os 5 segredos do seu portfólio e quero usar o código '+CODE+' (5% de desconto no primeiro projeto).\n\nProjeto: '+(extra||'')+'\nPrazo:\nOrçamento:\n');
+  const closePrize=()=>{prize.classList.remove('open');prize.setAttribute('aria-hidden','true');};
+  function win(show){document.body.classList.add('won');$('#prMail').href=mailWith();$('#mailBtn').href=mailWith();window.__won=true;if(show){prize.classList.add('open');prize.setAttribute('aria-hidden','false');burst(200);setTimeout(()=>$('#prCopy').focus(),60);}}
+  $('#prX').addEventListener('click',closePrize);prize.addEventListener('click',e=>{if(e.target===prize)closePrize();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&prize.classList.contains('open'))closePrize();});
+  $('#prCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CODE);toast('Código copiado! 🎁');}catch(_){toast('Seu código: '+CODE);}});
+  try{const sv=JSON.parse(localStorage.getItem('ll-secrets')||'[]');sv.forEach(n=>{const b=document.querySelector(`.secret[data-secret="${n}"]`);if(b){found.add(n);b.classList.add('found');b.textContent='✓';b.hidden=false;}});$('#huntN').textContent=found.size;if(found.size===5)win(false);}catch(_){}
   $('#hunt').addEventListener('click',()=>toast('Dica: explore o fundo do topo, minha foto, a polaroid do Sobre, o playground (no celular, toque em Bagunçar) e o final da página 😉',4200));
 
   /* chegou ao final */
@@ -623,7 +660,7 @@ const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyon
   /* escolha de projeto -> e-mail */
   const picks=$$('.pick button'),mail=$('#mailBtn');
   picks.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');const sel=picks.filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.textContent);
-    const subj='Projeto via portfólio'+(sel.length?': '+sel.join(', '):'');const body='Oi, Lucas! Vi seu portfólio e quero conversar sobre '+(sel.length?sel.join(', ').toLowerCase():'um projeto')+'.\n\nIdeia:\nPrazo:\nOrçamento:\n';
+    const subj='Projeto via portfólio'+(sel.length?': '+sel.join(', '):'')+(window.__won?' — código ACHEI5':'');const body='Oi, Lucas! Vi seu portfólio e quero conversar sobre '+(sel.length?sel.join(', ').toLowerCase():'um projeto')+'.'+(window.__won?' Achei os 5 segredos e quero usar o código ACHEI5 (5% de desconto).':'')+'\n\nIdeia:\nPrazo:\nOrçamento:\n';
     mail.href='mailto:lucasluz.artzi@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);}));
 
   /* confete */
