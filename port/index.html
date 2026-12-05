@@ -124,6 +124,7 @@ mark.hl{background:linear-gradient(transparent 58%,var(--lilac) 58%);color:inher
 /* WORKS */
 .works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
 .w{grid-column:span 4;position:relative;border-radius:22px;overflow:hidden;cursor:pointer;background:var(--lav);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);aspect-ratio:4/4.4;text-align:left;padding:0;font:inherit;color:inherit;transform-style:preserve-3d;transition:box-shadow .3s,transform .2s ease-out}
+.w.rv.in{transition:box-shadow .3s,transform .2s ease-out,opacity .8s}
 .w.big{grid-column:span 8;aspect-ratio:auto}
 .w.half{grid-column:span 6;aspect-ratio:16/11}
 .w:hover{box-shadow:9px 9px 0 var(--violet)}
@@ -171,6 +172,7 @@ mark.hl{background:linear-gradient(transparent 58%,var(--lilac) 58%);color:inher
 .facts{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14.5px;margin:0}
 .facts dt{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--purple);padding-top:3px}
 .facts dd{margin:0}
+#mL[hidden]{display:none}
 .minfo .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 .mnav{display:flex;gap:8px}
 .mnav button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
@@ -266,6 +268,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 /* secrets */
 .secret{position:absolute;z-index:4;width:34px;height:34px;border-radius:50%;border:0;background:var(--sun);color:var(--ink);font-size:18px;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,224,138,.8);animation:glow 1.6s infinite;padding:0}
 @keyframes glow{70%{box-shadow:0 0 0 12px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
+.secret[hidden]{display:none}
 .secret.found{background:var(--mint);animation:none;pointer-events:none}
 .hidden-s{opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
 .w:hover .hidden-s,.me:hover .hidden-s,.me.show .hidden-s,.flip:hover .hidden-s,.flip.on .hidden-s,.board .hidden-s,.final:hover .hidden-s,.hidden-s:focus-visible{opacity:1;transform:none}
@@ -274,7 +277,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .hunt{position:fixed;left:18px;bottom:18px;z-index:150;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--sun);font:700 13px var(--sans);box-shadow:3px 3px 0 var(--ink);cursor:help}
 .hunt .tip{position:absolute;left:0;bottom:56px;width:230px;padding:10px 12px;border-radius:12px;background:var(--ink);color:#fff;font:500 13px var(--body);opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}
 .hunt:hover .tip,.hunt:focus .tip{opacity:1;transform:none}
-@media (max-width:560px){.hunt{left:12px;bottom:12px;min-height:42px;padding:0 12px;font-size:12px}}
+@media (max-width:560px){.hunt{left:12px;bottom:12px;min-height:42px;padding:0 12px;font-size:12px}.hunt .hw{display:none}}
+.hunt,.sup-fab{transition:opacity .3s,transform .3s}
+body.at-end .hunt,body.at-end .sup-fab{opacity:0;transform:translateY(20px);pointer-events:none}
 canvas#confetti{position:fixed;inset:0;z-index:450;pointer-events:none}
 
 .toast{position:fixed;left:50%;top:80px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font:600 14px var(--body);opacity:0;pointer-events:none;transition:.3s;z-index:460;box-shadow:4px 4px 0 var(--violet);text-align:center;max-width:calc(100vw - 32px)}
@@ -511,7 +516,7 @@ canvas#confetti{position:fixed;inset:0;z-index:450;pointer-events:none}
 
 <footer><div class="wrap"><span>© <span id="y">2026</span> Lucas Luz · Luke Artzi · Florianópolis, SC</span><a href="#inicio" style="font-weight:600;text-decoration:none">Voltar ao topo ↑</a></div></footer>
 
-<button class="hunt" type="button" id="hunt" aria-describedby="huntTip">✦ <span id="huntN">0</span>/5 segredos<span class="tip" id="huntTip" role="tooltip">Tem 5 estrelinhas escondidas pelo site. Algumas só aparecem quando você passa o mouse ou clica nas coisas. Acha todas?</span></button>
+<button class="hunt" type="button" id="hunt" aria-describedby="huntTip"><span>✦ <span id="huntN">0</span>/5 <span class="hw">segredos</span></span><span class="tip" id="huntTip" role="tooltip">Tem 5 estrelinhas escondidas pelo site. Algumas só aparecem quando você passa o mouse ou clica nas coisas. Acha todas?</span></button>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mT">
@@ -600,17 +605,18 @@ const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyon
     p.addEventListener('pointermove',e=>{if(!p.classList.contains('dragging'))return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;p.style.left=Math.max(-40,Math.min(board.clientWidth-p.offsetWidth+40,ox+dx))+'px';p.style.top=Math.max(-40,Math.min(board.clientHeight-p.offsetHeight+40,oy+dy))+'px';});
     const end=()=>p.classList.remove('dragging');p.addEventListener('pointerup',end);p.addEventListener('pointercancel',end);
     p.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}});});
-  addEventListener('load',scatter);scatter();$('#shuffle').addEventListener('click',scatter);mob.addEventListener('change',scatter);
-  if(mob.matches){const c=board.querySelector('.secret');c.style.cssText='position:relative;justify-self:center;grid-column:1/-1;left:auto;top:auto';}
+  addEventListener('load',scatter);scatter();$('#shuffle').addEventListener('click',()=>{if(mob.matches){const sc=board.querySelector('.secret');pieces.sort(()=>Math.random()-.5).forEach(p=>board.appendChild(p));sc.hidden=false;board.prepend(sc);}else scatter();});mob.addEventListener('change',scatter);
+  if(mob.matches){const c=board.querySelector('.secret');c.style.cssText='position:relative;justify-self:center;grid-column:1/-1;left:auto;top:auto';if(!c.classList.contains('found'))c.hidden=true;}
 
   /* segredos */
   const found=new Set();let done=false;
   $$('.secret').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const n=b.dataset.secret;if(found.has(n))return;found.add(n);b.classList.add('found');b.textContent='✓';$('#huntN').textContent=found.size;
     if(found.size===5){toast('Você achou os 5 segredos! 🎉 Agora você conhece meu trabalho de verdade.',4200);burst();}else toast(`Segredo ${found.size}/5 encontrado! ✦ Continua procurando…`);}));
-  $('#hunt').addEventListener('click',()=>toast('Dica: passe o mouse no fundo do topo, na minha foto, vire a polaroid, mexa no playground e chegue ao final 😉',4200));
+  $('#hunt').addEventListener('click',()=>toast('Dica: explore o fundo do topo, minha foto, a polaroid do Sobre, o playground (no celular, toque em Bagunçar) e o final da página 😉',4200));
 
   /* chegou ao final */
   const fin=$('#final');
+  new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('at-end',e.isIntersecting)),{threshold:.35}).observe(fin);
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done){done=true;burst(90);}}),{threshold:.6}).observe(fin);
   fin.addEventListener('mousemove',e=>{const r=fin.getBoundingClientRect();fin.style.setProperty('--fx',((e.clientX-r.left)/r.width*100)+'%');fin.style.setProperty('--fy',((e.clientY-r.top)/r.height*100)+'%');});
 
@@ -707,7 +713,7 @@ const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyon
   if(!reduce){const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scramble(e.target);so.unobserve(e.target);}}),{threshold:.6});$$('h2.pix').forEach(h=>{if(!h.closest('.final'))so.observe(h);});}
 
   /* onda no título final */
-  const fh=$('.final h2');if(fh&&!reduce){fh.innerHTML=fh.textContent.split('').map((c,i)=>c===' '?' ':`<span class="wv" style="--i:${i}">${c}</span>`).join('');}
+  const fh=$('.final h2');if(fh&&!reduce){const tx=fh.textContent;fh.setAttribute('aria-label',tx);let i=0;fh.innerHTML=tx.split(' ').map(w=>`<span style="display:inline-block;white-space:nowrap" aria-hidden="true">${w.split('').map(c=>`<span class="wv" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');}
 
   /* números contando */
   const cnt=el=>{const m=el.textContent.match(/(\d+)(.*)/);if(!m)return;const to=+m[1],suf=m[2];let v=0;const st=performance.now();const tk=t=>{const p=Math.min(1,(t-st)/1200);v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=v+suf;if(p<1)requestAnimationFrame(tk);};requestAnimationFrame(tk);};
