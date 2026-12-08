@@ -213,6 +213,14 @@ mark.hl{background:linear-gradient(transparent 58%,var(--lilac) 58%);color:inher
 .tl li{position:relative;padding-left:20px}
 .tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--violet);border:2px solid #fff}
 .tl b{font:700 16px var(--sans)}
+.cv{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;padding:16px;border:2px solid var(--ink);border-radius:18px;background:var(--lav);box-shadow:5px 5px 0 var(--violet);transition:transform .2s,box-shadow .2s}
+.cv:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--violet)}
+.cv-ic{font-size:30px;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff;border:1.5px solid var(--ink)}
+.cv>div:nth-child(2){flex:1 1 180px;display:flex;flex-direction:column}
+.cv b{font:800 18px var(--sans)}
+.cv small{color:var(--muted);font-size:13.5px}
+.cv-btns{display:flex;gap:10px}
+.cv .btn{min-height:44px;padding:0 16px}
 .tl span{color:var(--muted);font-size:14.5px}
 @media (max-width:900px){.about{grid-template-columns:1fr;gap:36px}.flip{width:min(80%,320px)}}
 
@@ -384,6 +392,7 @@ body.won .hunt{background:var(--mint)}
       <a href="#trabalhos">Trabalhos</a>
       <a href="#playground">Playground</a>
       <a href="#sobre">Sobre</a>
+      <a href="assets/curriculo-lucas-luz.pdf" target="_blank" rel="noopener">Currículo</a>
       <a href="#servicos">Serviços</a>
     </nav>
     <a class="btn purple" href="#contato"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="t">Pedir orçamento</span></a>
@@ -462,10 +471,11 @@ body.won .hunt{background:var(--mint)}
         <div class="face back">
           <h3>curiosidades ✦</h3>
           <ul>
-            <li>Comecei no design e no vídeo há mais de 10 anos</li>
+            <li>Comecei no design e no vídeo em 2015</li>
+            <li>Falo crioulo haitiano em nível profissional</li>
             <li>Faço jogos sozinho no Godot desde 2024</li>
             <li>Já criei jogos com os locutores da rádio como personagens</li>
-            <li>Fã de cultura pop: Star Wars, Spider-Verse e Zelda</li>
+            <li>3º lugar no Mundo SENAI</li>
           </ul>
         </div>
       </div>
@@ -478,11 +488,16 @@ body.won .hunt{background:var(--mint)}
         <span class="st s1" style="--r:-3deg">Design &amp; identidade</span><span class="st s4" style="--r:2deg">Vídeo &amp; motion</span><span class="st s3" style="--r:-2deg">Arte 3D</span><span class="st s2" style="--r:3deg">Game dev</span><span class="st s6" style="--r:-1deg">Web apps</span><span class="st s5" style="--r:2deg">Tráfego pago</span>
       </div>
       <ol class="tl">
-        <li><b>Rádio Magia 107.3 FM</b> · <span>marketing, comunicação e direção criativa (atual)</span></li>
-        <li><b>Artzi Studios</b> · <span>meu estúdio de jogos (atual)</span></li>
-        <li><b>Jovem Pan Florianópolis</b> · <span>design, 2 anos</span></li>
-        <li><b>Empresa de cosméticos</b> · <span>designer e videomaker, 2 anos e meio</span></li>
+        <li><b>Magia 107.3 FM</b> · <span>designer de conteúdo digital (jun/2026 – atual)</span></li>
+        <li><b>Luke Artzi / Artzi Studios</b> · <span>diretor de arte, editor de vídeo e game dev (2015 – atual)</span></li>
+        <li><b>American Burrs Nails</b> · <span>designer gráfico pleno (2024 – 2026)</span></li>
+        <li><b>Jovem Pan Floripa 101,7</b> · <span>designer gráfico (2021 – 2023)</span></li>
       </ol>
+      <div class="cv">
+        <span class="cv-ic" aria-hidden="true">📄</span>
+        <div><b>Currículo completo</b><small>PDF · 2 páginas · experiências, formação e prêmios</small></div>
+        <div class="cv-btns"><a class="btn light" href="assets/curriculo-lucas-luz.pdf" target="_blank" rel="noopener" data-cursor="Ver">Ver</a><a class="btn purple" href="assets/curriculo-lucas-luz.pdf" download="Curriculo - Lucas Luz.pdf" data-cursor="Baixar">Baixar</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -527,7 +542,7 @@ body.won .hunt{background:var(--mint)}
         <a class="btn purple" id="mailBtn" href="mailto:lucasluz.artzi@gmail.com?subject=Projeto%20via%20portf%C3%B3lio">Mandar mensagem</a>
         <button class="btn light copy" type="button">Copiar e-mail</button>
       </div>
-      <div class="links"><a href="https://www.instagram.com/lukeartzi/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/lukrtzi" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/lukeartzi" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="links"><a href="https://www.instagram.com/lukeartzi/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/lukrtzi" target="_blank" rel="noopener">Behance</a><a href="https://www.linkedin.com/in/lukeartzi" target="_blank" rel="noopener">LinkedIn</a><a href="assets/curriculo-lucas-luz.pdf" target="_blank" rel="noopener">Currículo (PDF)</a></div>
     </div>
   </div>
 </section>
