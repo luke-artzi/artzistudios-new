@@ -1007,7 +1007,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
     if(st.group==='type'){const byC={};Object.keys(byG).forEach(g=>{const c=byG[g][0].cat;(byC[c]=byC[c]||[]).push(g);});
       blocks=Object.keys(byC).sort(()=>r()-.5).map(c=>{const ps=byC[c].sort(()=>r()-.5).map(proj);const n=build(ps,1.6);n.sz=ps.reduce((s,x)=>s+x.sz,0);return n;});}
     else blocks=Object.keys(byG).sort(()=>r()-.5).map(proj);
-    const root=build(blocks,1.5);const Hh=Math.sqrt(l.length)*260;rects=[];place(root,0,0,Hh,rects);W=root.a*Hh+root.b+GAP;H=Hh+GAP;
+    const root=build(blocks,1.5);const Hh=Math.sqrt(l.length)*165;rects=[];place(root,0,0,Hh,rects);W=root.a*Hh+root.b+GAP;H=Hh+GAP;
     wd.innerHTML='';live.clear();
     const n=l.length,fil=st.cat!=='all';cnt.textContent=fil?`${n} peças`:'';cnt.classList.toggle('on',fil&&open);}
   /* desenha só o que está na tela (o mosaico se repete sem fim) */
