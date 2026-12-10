@@ -1087,7 +1087,7 @@ const start=async()=>{
   const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
   m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(1.55/size.y);piv.position.y=-.08;sc.add(piv);
   m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;}});
-  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.75?5.4:4.2;cam.updateProjectionMatrix();};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?5.3:4.2;cam.updateProjectionMatrix();};
   fit();addEventListener('resize',fit);
   let vis=true,mx=0,my=0,tx=0,ty=0,raf=0,last=0;
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);},{threshold:0}).observe(cv);
