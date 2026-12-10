@@ -554,6 +554,30 @@ body.ingrid .pal{z-index:530}
   .ctrl button{width:36px;height:36px}
   .ctrl svg{width:15px;height:15px}
 }
+/* filtros inteligentes */
+.filters{position:relative}
+.filters .fx{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--ink);box-shadow:0 8px 18px -8px rgba(20,7,46,.7);pointer-events:none;z-index:0;opacity:0;transition:transform .5s cubic-bezier(.3,1.35,.4,1),width .5s cubic-bezier(.3,1.35,.4,1),height .3s,opacity .3s}
+.filters.ready .fx{opacity:1}
+.filters button{position:relative;z-index:1}
+.filters.ready button[aria-pressed="true"]{background:transparent;color:#fff}
+.filters button{transition:color .25s,background .2s,transform .2s}
+.filters button:active{transform:scale(.93)}
+.filters button i{transition:color .25s}
+.fres{font:600 12px var(--body);color:var(--muted);margin:-4px 0 0;padding:0 16px;min-height:16px;transition:opacity .3s}
+.fres b{color:var(--ink)}
+.grid .t{transition:opacity .35s,filter .35s,transform .35s}
+.grid.peek .t:not(.peekon){opacity:.25;filter:grayscale(.7)}
+.fdock{position:fixed;left:50%;bottom:14px;z-index:250;display:flex;gap:2px;padding:4px;border-radius:999px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;background:rgba(235,233,240,.75);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 10px 30px -10px rgba(20,7,46,.4);transform:translate(-50%,140%);transition:transform .45s cubic-bezier(.3,1.3,.4,1)}
+.fdock::-webkit-scrollbar{display:none}
+.fdock.on{transform:translate(-50%,0)}
+.fdock button{flex:0 0 auto;border:0;border-radius:999px;padding:9px 13px;background:transparent;font:600 13px var(--body);color:var(--ink);cursor:pointer;white-space:nowrap}
+.fdock button[aria-pressed="true"]{background:#111;color:#fff}
+body.in3d .fdock,body.ingrid .fdock,body.det .fdock{display:none}
+@media (max-width:700px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 30px),transparent)}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;scroll-snap-align:center}
+}
 body.in3d{overflow:hidden}
 body.in3d .ctrl{z-index:420}
 body.in3d .pal{z-index:530}
@@ -594,7 +618,7 @@ body.in3d .pal{z-index:530}
       <button type="button" data-open-search><span>Buscar no portfólio ↗</span><span>atalho: /</span></button>
       <button type="button" id="supRow"><span>Apoiar o artista ↗</span><span>Pix, qualquer valor</span></button>
     </nav>
-    <div class="card filters" role="group" aria-label="Filtrar trabalhos" id="filters">
+    <div class="card filters" role="group" aria-label="Filtrar trabalhos" id="filters"><span class="fx" aria-hidden="true"></span>
       <button type="button" data-f="all" aria-pressed="true">Tudo</button>
       <button type="button" data-f="jogos" aria-pressed="false">Jogos <i>4</i></button>
       <button type="button" data-f="video" aria-pressed="false">Vídeo <i>34</i></button>
@@ -603,6 +627,7 @@ body.in3d .pal{z-index:530}
       <button type="button" data-f="foto" aria-pressed="false">Foto <i>3</i></button>
       <button type="button" data-f="web" aria-pressed="false">Web <i>2</i></button>
     </div>
+    <p class="fres" id="fres" aria-live="polite"></p>
     <a class="cta" id="ctaMail" href="mailto:lucasluz.artzi@gmail.com?subject=Projeto%20via%20portf%C3%B3lio" data-cursor="Oi!">Pedir orçamento <i aria-hidden="true">→</i></a>
     
   </aside>
@@ -1041,6 +1066,47 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
     C.x=T.x=W/2;C.y=T.y=H/2;const z=mob?.42:.55;C.z=z*.8;T.z=z;zs.value=z2s(z);idle=0;last=0;lastKey='';cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
     cnt.classList.toggle('on',st.cat!=='all');};
   window.closeGrid=()=>{if(!open)return;open=false;gv.classList.remove('open');gv.setAttribute('aria-hidden','true');dock.hidden=true;zb.hidden=true;tip.classList.remove('on');panel.classList.remove('open');cnt.classList.remove('on');document.body.classList.remove('ingrid');cancelAnimationFrame(raf);};
+})();
+</script>
+<script>
+(()=>{
+  /* filtros: indicador que desliza, ordem por quantidade, prévia ao passar o mouse, resumo, link com filtro e barra flutuante no celular */
+  const box=document.getElementById('filters');if(!box)return;
+  const fx=box.querySelector('.fx'),res=document.getElementById('fres'),grid=document.getElementById('grid');
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const NAMES={all:'trabalhos em destaque',jogos:'jogos',video:'vídeos','3d':'trabalhos em 3D',design:'trabalhos de design',foto:'ensaios de fotografia',web:'projetos web'};
+  let btns=[...box.querySelectorAll('button')];
+  /* mais itens primeiro (Tudo sempre no começo); some o que estiver vazio */
+  const num=b=>+((b.querySelector('i')||{}).textContent||0);
+  btns.filter(b=>b.dataset.f!=='all').sort((a,b)=>num(b)-num(a)).forEach(b=>{if(!num(b))b.hidden=true;box.appendChild(b);});
+  btns=[...box.querySelectorAll('button')];
+  const move=()=>{const b=box.querySelector('button[aria-pressed="true"]');if(!b)return;fx.style.width=b.offsetWidth+'px';fx.style.height=b.offsetHeight+'px';fx.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+    if(box.scrollWidth>box.clientWidth){const t=b.offsetLeft-(box.clientWidth-b.offsetWidth)/2;box.scrollTo({left:t,behavior:reduce?'auto':'smooth'});}};
+  const count=f=>[...grid.querySelectorAll('.t')].filter(t=>!t.classList.contains('hide')).length;
+  const say=f=>{const n=count(f);res.innerHTML=f==='all'?`<b>${n}</b> trabalhos em destaque · escolha uma área`:`<b>${n}</b> ${NAMES[f]||'trabalhos'}`;};
+  const orig=window.applyF;
+  window.applyF=f=>{orig(f);requestAnimationFrame(()=>{move();say(f);sync(f);});try{const u=new URL(location);if(!location.hash.startsWith('#projeto/')){if(f==='all')u.hash='';else u.hash='f='+f;history.replaceState(history.state,'',u);}}catch(e){}};
+  btns.forEach(b=>{const nb=b.cloneNode(true);b.replaceWith(nb);});btns=[...box.querySelectorAll('button')];
+  btns.forEach(b=>b.addEventListener('click',()=>window.applyF(b.dataset.f)));
+  /* setas do teclado entre as opções */
+  box.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const v=btns.filter(b=>!b.hidden),i=v.indexOf(document.activeElement);if(i<0)return;e.preventDefault();const n=v[(i+(e.key==='ArrowRight'?1:-1)+v.length)%v.length];n.focus();n.click();});
+  /* prévia: ao passar o mouse, destaca o que entra no filtro */
+  if(fine)btns.forEach(b=>{b.addEventListener('mouseenter',()=>{const f=b.dataset.f;if(f==='all'||b.getAttribute('aria-pressed')==='true')return;grid.classList.add('peek');grid.querySelectorAll('.t').forEach(t=>t.classList.toggle('peekon',(t.dataset.cat||'').split(' ').includes(f)));});
+    b.addEventListener('mouseleave',()=>grid.classList.remove('peek'));});
+  /* barra flutuante no celular quando a lista de filtros sai da tela */
+  const dock=document.createElement('div');dock.className='fdock';dock.setAttribute('role','group');dock.setAttribute('aria-label','Filtros');
+  btns.filter(b=>!b.hidden).forEach(b=>{const d=document.createElement('button');d.type='button';d.dataset.f=b.dataset.f;d.textContent=b.childNodes[0].textContent.trim();d.addEventListener('click',()=>window.applyF(d.dataset.f));dock.appendChild(d);});
+  document.body.appendChild(dock);
+  const sync=f=>dock.querySelectorAll('button').forEach(d=>{d.setAttribute('aria-pressed',d.dataset.f===f);if(d.dataset.f===f&&dock.classList.contains('on'))d.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});
+  let boxIn=true,gridIn=false;const upd=()=>dock.classList.toggle('on',innerWidth<=900&&!boxIn&&gridIn);
+  new IntersectionObserver(e=>{boxIn=e[0].isIntersecting;upd();}).observe(box);
+  new IntersectionObserver(e=>{gridIn=e[0].isIntersecting;upd();},{rootMargin:'0px 0px -30% 0px'}).observe(grid);
+  addEventListener('resize',()=>{move();upd();});
+  /* abre já filtrado se o link tiver #f=... */
+  const m=location.hash.match(/^#f=([\w]+)$/);const start=m&&btns.some(b=>b.dataset.f===m[1]&&!b.hidden)?m[1]:'all';
+  if(start!=='all')window.applyF(start);else{move();say('all');sync('all');}
+  requestAnimationFrame(()=>{move();box.classList.add('ready');});
+  document.fonts&&document.fonts.ready.then(move);
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
