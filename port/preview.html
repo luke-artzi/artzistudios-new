@@ -791,7 +791,7 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   const CATN={jogos:'Jogos',video:'Vídeo','3d':'3D',design:'Design',web:'Web'};
   const all=[];
   Object.entries(PROJECTS).forEach(([id,p])=>p.imgs.filter(s=>!s.startsWith('data:')).forEach((src,n)=>all.push({g:id,cat:PCAT[id]||'design',t:p.title,k:p.kicker,src,fit:p.fit==='contain',ratio:p.fit==='contain'?1:(n%3===1?1.2:1.6),go:()=>{setMode('grid');window.openProject(id);}})));
-  VIDEOS.forEach(([id,t,c],i)=>{const ig=id.startsWith('ig:');all.push({g:ig?'reels':'videos',cat:'video',vid:1,ig,t,k:(ig?'Reels':'Vídeo')+(c&&c!=='Reels'?' · '+c:''),src:ig?null:L(id,480),ratio:.5625,go:()=>window.openVideo(i)});});
+  VIDEOS.forEach(([id,t,c],i)=>{const ig=id.startsWith('ig:');all.push({g:ig?'reels':'videos',cat:'video',vid:1,ig,dark:i===0,t,k:(ig?'Reels':'Vídeo')+(c&&c!=='Reels'?' · '+c:''),src:ig?null:L(id,480),ratio:.5625,go:()=>window.openVideo(i)});});
   BEHANCE.forEach(([t,h,i])=>{const cat=/royal|jovem|logo|marca|identidade/i.test(t)?'design':'3d';all.push({g:'behance',cat,t,k:'Behance · '+CATN[cat],src:i.replace('/808/','/404/'),ratio:1.28,go:()=>window.open(h,'_blank','noopener')});});
   all.forEach((it,i)=>it.i=i);
   /* aleatório determinístico */
@@ -799,7 +799,7 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   const rng=s=>()=>{s=s+1831565813>>>0;let e=s;e=Math.imul(e^e>>>15,e|1);e^=e+Math.imul(e^e>>>7,e|61);return ((e^e>>>14)>>>0)/4294967296;};
   /* estado: agrupamento e filtros */
   let group='project',media='all',cat='all',salt=1,list=[],chunks=new Map();
-  function rebuildList(){let l=all.filter(it=>(media==='all'||(media==='vid')===!!it.vid)&&(cat==='all'||it.cat===cat));
+  function rebuildList(){const vidOn=media==='vid'||cat==='video';let l=all.filter(it=>(media==='all'||(media==='vid')===!!it.vid)&&(cat==='all'||it.cat===cat)&&(!it.ig||vidOn)&&!it.dark);
     const ord=[...new Set(all.map(it=>it.g))];
     if(group==='type')l.sort((a,b)=>a.cat.localeCompare(b.cat)||ord.indexOf(a.g)-ord.indexOf(b.g)||a.i-b.i);
     list=l;chunks=new Map();
