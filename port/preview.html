@@ -556,6 +556,8 @@ body.ingrid .pal{z-index:530}
   .ctrl svg{width:15px;height:15px}
 }
 /* filtros inteligentes */
+.grid .t.hide,.list .li.hide{display:none!important}
+.grid .t[data-vid="0"]{order:99}
 .layout>*,.side,.filters{min-width:0;max-width:100%}
 .filters{position:relative}
 .filters .fx{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--ink);box-shadow:0 8px 18px -8px rgba(20,7,46,.7);pointer-events:none;z-index:0;opacity:0;transition:transform .5s cubic-bezier(.3,1.35,.4,1),width .5s cubic-bezier(.3,1.35,.4,1),height .3s,opacity .3s}
