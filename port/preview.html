@@ -153,8 +153,16 @@ body.listv .list{display:flex}
 
 /* detalhe do projeto */
 .detail{display:none}
-body.det .grid,body.det .list,body.det .more-row{display:none!important}
-body.det .detail{display:block}
+body.det{overflow:hidden}
+body.det .detail{display:block;position:fixed;inset:0;z-index:525;overflow-y:auto;overscroll-behavior:contain;padding:28px 20px 40px;background:rgba(246,244,250,.8);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);animation:popBg .3s ease}
+.dwrap{position:relative;max-width:1080px;margin:0 auto;background:#fff;border-radius:24px;padding:34px 34px 28px;box-shadow:0 40px 100px -40px rgba(20,7,46,.45),0 10px 30px -18px rgba(20,7,46,.25);animation:popIn .5s cubic-bezier(.16,1,.3,1)}
+.dclose{position:sticky;top:0;float:right;margin:-14px -14px 0 0;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:rgba(235,233,240,.85);backdrop-filter:blur(12px);display:grid;place-items:center;cursor:pointer;color:var(--ink);box-shadow:0 8px 24px -12px rgba(20,7,46,.3)}
+.dclose:hover{background:#111;color:#fff}.dclose svg{width:18px;height:18px}
+.dwrap.be .bimg{margin:0;border-radius:16px;overflow:hidden;background:var(--grey)}
+.dwrap.be .bimg img{width:100%;display:block}
+@keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes popBg{from{opacity:0}to{opacity:1}}
+@media (max-width:700px){body.det .detail{padding:12px 10px 24px}.dwrap{padding:22px 16px 18px;border-radius:18px}.dclose{margin:-8px -6px 0 0}}
 .dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:8px 4px 22px}
 .dhead h2{font:800 clamp(34px,3.6vw,54px)/1 var(--head)}
 .dhead .k{display:block;margin-bottom:10px;color:var(--purple)}
@@ -616,20 +624,25 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   window.setMode=setMode;
   Object.entries(modeBtns).forEach(([k,b])=>b.addEventListener('click',()=>setMode(k)));
   /* detalhe do projeto */
-  const ids=Object.keys(PROJECTS),det=$('#detail');let scrollBack=0;
+  const ids=Object.keys(PROJECTS),det=$('#detail');let scrollBack=0;document.body.appendChild(det);det.setAttribute('aria-live','off');
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function openDetail(id,push=true){const p=PROJECTS[id];if(!p)return;if(!document.body.classList.contains('det'))scrollBack=scrollY;
     const i=ids.indexOf(id),prev=ids[(i-1+ids.length)%ids.length],next=ids[(i+1)%ids.length];
-    det.innerHTML=`<div class="dhead"><div><span class="k mono">${esc(p.kicker)}</span><h2>${esc(p.title)}</h2></div><div><p>${esc(p.desc)}</p><dl class="facts">${p.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="dacts"><button type="button" class="dbtn" data-back>← Voltar</button>${p.link?`<a class="dbtn pri" href="${p.link}" target="_blank" rel="noopener">${esc(p.linkText||'Ver projeto ↗')}</a>`:''}</div></div></div>
+    det.innerHTML=`<div class="dwrap" role="dialog" aria-modal="true" aria-label="${esc(p.title)}"><button type="button" class="dclose" data-back aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dhead"><div><span class="k mono">${esc(p.kicker)}</span><h2>${esc(p.title)}</h2></div><div><p>${esc(p.desc)}</p><dl class="facts">${p.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="dacts">${p.link?`<a class="dbtn pri" href="${p.link}" target="_blank" rel="noopener">${esc(p.linkText||'Ver projeto ↗')}</a>`:''}</div></div></div>
       <div class="dimgs">${p.imgs.map((s,k)=>`<figure><img src="${s}" alt="${esc(p.title)} — imagem ${k+1}" class="${p.fit||''}" loading="${k?'lazy':'eager'}"></figure>`).join('')}</div>
-      <div class="dnav"><button type="button" class="dbtn" data-p="${prev}">← ${esc(PROJECTS[prev].title)}</button><button type="button" class="dbtn" data-p="${next}">${esc(PROJECTS[next].title)} →</button></div>`;
+      <div class="dnav"><button type="button" class="dbtn" data-p="${prev}">← ${esc(PROJECTS[prev].title)}</button><button type="button" class="dbtn" data-p="${next}">${esc(PROJECTS[next].title)} →</button></div></div>`;
     document.body.classList.add('det');if(push)history.pushState({p:id},'','#projeto/'+id);
-    $('#feed').scrollIntoView({behavior:'auto'});window.scrollBy(0,-16);
+    det.scrollTop=0;
     det.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>closeDetail()));
     det.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.p)));
     document.dispatchEvent(new CustomEvent('detail',{detail:id}));
     setTimeout(()=>det.querySelector('h2').focus&&det.querySelector('[data-back]').focus({preventScroll:true}),50);}
-  function closeDetail(silent){document.body.classList.remove('det');det.innerHTML='';if(location.hash.startsWith('#projeto/'))history.pushState({},'',location.pathname+location.search);if(!silent)scrollTo({top:scrollBack,behavior:'auto'});}
+  det.addEventListener('click',e=>{if(e.target===det)closeDetail();});
+  window.openBehance=href=>{const b=BEHANCE.find(x=>x[1]===href);if(!b){window.open(href,'_blank','noopener');return;}const [t,h,img]=b;
+    det.innerHTML=`<div class="dwrap be" role="dialog" aria-modal="true" aria-label="${esc(t)}"><button type="button" class="dclose" data-back aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dhead"><div><span class="k mono">Arte 3D · Behance</span><h2>${esc(t)}</h2></div><div><p>Projeto de arte 3D publicado no meu Behance.</p><div class="dacts"><a class="dbtn" href="${h}" target="_blank" rel="noopener" data-out>Ver galeria completa no Behance ↗</a></div></div></div><figure class="bimg"><img src="${img}" alt="${esc(t)}"></figure></div>`;
+    document.body.classList.add('det');det.scrollTop=0;det.querySelectorAll('[data-back]').forEach(x=>x.addEventListener('click',()=>closeDetail()));setTimeout(()=>det.querySelector('[data-back]').focus({preventScroll:true}),50);};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href*="behance.net/gallery/"]');if(!a||a.hasAttribute('data-out')||e.ctrlKey||e.metaKey)return;e.preventDefault();e.stopPropagation();openBehance(a.href);},true);
+  function closeDetail(silent){document.body.classList.remove('det');det.innerHTML='';if(location.hash.startsWith('#projeto/'))history.pushState({},'',location.pathname+location.search);}
   window.openProject=id=>openDetail(id);
   addEventListener('popstate',()=>{const m=location.hash.match(/^#projeto\/(.+)$/);if(m)openDetail(m[1],false);else if(document.body.classList.contains('det'))closeDetail();});
   {const m=location.hash.match(/^#projeto\/(.+)$/);if(m)setTimeout(()=>openDetail(m[1],false),50);}
@@ -656,7 +669,7 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   const items=[];
   Object.entries(PROJECTS).forEach(([id,p])=>items.push({g:'Projetos',t:p.title,d:p.kicker,img:p.imgs[0]&&!p.imgs[0].startsWith('data:')?p.imgs[0]:null,ic:'⭐',k:(p.title+' '+p.kicker+' '+p.desc),go:()=>openDetail(id)}));
   VIDEOS.forEach(([id,t,c],i)=>items.push({g:'Vídeos',t,d:'Vídeo · '+c,img:id.startsWith('ig:')?'https://www.instagram.com/p/'+id.slice(3)+'/media/?size=t':'https://lh3.googleusercontent.com/d/'+id+'=w200',ic:'📸',k:t+' video vídeo reels instagram '+c+' ab nails',go:()=>vopen(i)}));
-  BEHANCE.forEach(([t,h,i])=>items.push({g:'Arte 3D (Behance)',t,d:'Abre no Behance',img:i.replace('/808/','/202/'),k:t+' 3d arte behance fan art blender',go:()=>window.open(h,'_blank','noopener')}));
+  BEHANCE.forEach(([t,h,i])=>items.push({g:'Arte 3D (Behance)',t,d:'Abre no Behance',img:i.replace('/808/','/202/'),k:t+' 3d arte behance fan art blender',go:()=>window.openBehance(h)}));
   [['Currículo (PDF)','Experiências, formação e prêmios','📄','curriculo cv pdf',()=>window.open('assets/curriculo-lucas-luz.pdf','_blank','noopener')],['Pedir orçamento','Mande um e-mail','💬','contato orçamento email',()=>$('#ctaMail').click()],['Apoiar o artista (Pix)','Qualquer valor','☕','pix apoio doar',()=>document.getElementById('supBtn').click()]].forEach(([t,d,ic,k,go])=>items.push({g:'Atalhos',t,d,ic,k:t+' '+k,go}));
   const pal=$('#pal'),inp=$('#palIn'),list=$('#palList');let shown=[],sel=0,plast=null;
   const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
@@ -803,9 +816,9 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
   const PCAT={beyond:'jogos',mca:'jogos',craft:'jogos',games:'jogos',soze:'3d',natu:'3d',st:'design',royal:'design',jp:'design',prompter:'web'};
   const CATN={jogos:'Jogos',video:'Vídeo','3d':'3D',design:'Design',web:'Web'};
   const all=[];
-  Object.entries(PROJECTS).forEach(([id,p])=>p.imgs.filter(s=>!s.startsWith('data:')).forEach((src,n)=>all.push({g:id,cat:PCAT[id]||'design',t:p.title,k:p.kicker,src,fit:p.fit==='contain',ratio:p.fit==='contain'?1:(n%3===1?1.2:1.6),go:()=>{setMode('grid');window.openProject(id);}})));
+  Object.entries(PROJECTS).forEach(([id,p])=>p.imgs.filter(s=>!s.startsWith('data:')).forEach((src,n)=>all.push({g:id,cat:PCAT[id]||'design',t:p.title,k:p.kicker,src,fit:p.fit==='contain',ratio:p.fit==='contain'?1:(n%3===1?1.2:1.6),go:()=>window.openProject(id)})));
   VIDEOS.forEach(([id,t,c],i)=>{const ig=id.startsWith('ig:');all.push({g:ig?'reels':'videos',cat:'video',vid:1,ig,dark:i===0,t,k:(ig?'Reels':'Vídeo')+(c&&c!=='Reels'?' · '+c:''),src:ig?IGC(id.slice(3)):L(id,480),ratio:.5625,go:()=>window.openVideo(i)});});
-  BEHANCE.forEach(([t,h,i])=>{const cat=/royal|jovem|logo|marca|identidade/i.test(t)?'design':'3d';all.push({g:'behance',cat,t,k:'Behance · '+CATN[cat],src:i.replace('/808/','/404/'),ratio:1.28,go:()=>window.open(h,'_blank','noopener')});});
+  BEHANCE.forEach(([t,h,i])=>{const cat=/royal|jovem|logo|marca|identidade/i.test(t)?'design':'3d';all.push({g:'behance',cat,t,k:'Behance · '+CATN[cat],src:i.replace('/808/','/404/'),ratio:1.28,go:()=>window.openBehance(h)});});
   all.forEach((it,i)=>it.i=i);
   /* aleatório determinístico */
   const hash=(a,b,c,s)=>{let h=Math.imul(a|0,73856093)^Math.imul(b|0,19349663)^Math.imul(c|0,83492791)^s;h=Math.imul(h^h>>>16,2146121005);h=Math.imul(h^h>>>15,2221713035);return (h^h>>>16)>>>0;};
@@ -868,7 +881,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
     cull();raf=requestAnimationFrame(frame);}
   /* clique: a peça cresce e abre */
   function pick(el,it){stopTour();sp.classList.add('picking');el.classList.add('pick');tip.classList.remove('on');
-    setTimeout(()=>{sp.classList.remove('picking');el.classList.remove('pick');close3D();setTimeout(it.go,60);},420);}
+    setTimeout(()=>{sp.classList.remove('picking');el.classList.remove('pick');it.go();},380);}
   /* arrastar = andar; rolar/pinça = voar para frente e para trás */
   let dragging=false,moved=false,sx=0,sy=0,lx=0,ly=0,lt=0;const pts=new Map(),keys=new Set();let pinch=0,mid=null;
   const PAN=1.9;
@@ -900,7 +913,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
     stopTour();idleT=reduce?0:1800;intro=reduce?null:{t:performance.now(),from:C.z-1600,to:C.z};last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);setTimeout(()=>help.classList.add('fade'),6000);};
   window.close3D=()=>{if(!open)return;open=false;sp.classList.remove('open');sp.setAttribute('aria-hidden','true');ui.hidden=true;help.hidden=true;tip.classList.remove('on');closePanel();cnt.classList.remove('on');document.body.classList.remove('in3d');cancelAnimationFrame(raf);
     ['vList','v3d'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed','false'));document.getElementById('vGrid').setAttribute('aria-pressed',!document.body.classList.contains('listv'));if(document.body.classList.contains('listv'))document.getElementById('vList').setAttribute('aria-pressed','true');};
-  addEventListener('keydown',e=>{if(!open||document.querySelector('.pal.open')||document.querySelector('.vmodal.open'))return;
+  addEventListener('keydown',e=>{if(!open||document.querySelector('.pal.open')||document.querySelector('.vmodal.open')||document.body.classList.contains('det'))return;
     if(e.key==='Escape'){if(panel.classList.contains('open'))closePanel();else setMode('grid');return;}
     const k=e.key.toLowerCase();if(['w','a','s','d','q','e','arrowleft','arrowright','arrowup','arrowdown'].includes(k)){e.preventDefault();stopTour();keys.add(k);help.classList.add('fade');}});
   addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());idleT=0;});addEventListener('blur',()=>keys.clear());
