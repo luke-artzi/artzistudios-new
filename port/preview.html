@@ -829,7 +829,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
   const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
   const sp=$('#space'),cam=$('#cam'),tip=$('#spTip'),ui=$('#spUi'),help=$('#spHelp'),panel=$('#spPanel'),cnt=$('#spCount');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=innerWidth<700;
-  const F=1000,NEAR=-700,FAR=mob?1900:2300,CH=mob?{x:800,y:1000,z:950}:{x:1500,y:1150,z:1250},PER=mob?7:9,SC=mob?.72:1;
+  const F=1000,NEAR=-720,FAR=mob?2300:2800,CH=mob?{x:700,y:900,z:850}:{x:1250,y:950,z:1050},PER=mob?10:15,SC=mob?.72:1;
   const L=(i,w)=>`https://lh3.googleusercontent.com/d/${i}=w${w}`,IGC=window.IGC;
   const PCAT={beyond:'jogos',mca:'jogos',craft:'jogos',games:'jogos',soze:'3d',natu:'3d',st:'design',royal:'design',jp:'design',prompter:'web'};
   const CATN={jogos:'Jogos',video:'Vídeo','3d':'3D',design:'Design',web:'Web',foto:'Foto'};
@@ -855,7 +855,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
     /* janela de peças vizinhas na lista (agrupa por projeto) e deslocada por bloco para não repetir ao lado */
     const start=(((cx*3+cy*7+cz*13)*per+hash(0,cy,cz,salt)%n)%n+n)%n,pick=[];for(let k=0;k<per;k++)pick.push(list[(start+k)%n]);
     const pts=[];
-    pick.forEach(it=>{let best=null,bd=-1;for(let t=0;t<10;t++){const q={x:r()*CH.x,y:r()*CH.y,z:r()*CH.z};let m=1e12;pts.forEach(p=>{const d=(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2;if(d<m)m=d;});if(m>bd){bd=m;best=q;}if(m>=380*380)break;}pts.push(best);
+    pick.forEach(it=>{let best=null,bd=-1;for(let t=0;t<10;t++){const q={x:r()*CH.x,y:r()*CH.y,z:r()*CH.z};let m=1e12;pts.forEach(p=>{const d=(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2;if(d<m)m=d;});if(m>bd){bd=m;best=q;}if(m>=300*300)break;}pts.push(best);
       const base=(110+420*r()**1.6)*SC,w=Math.min(base,base*it.ratio),h=w/it.ratio;
       c.push({it,key:key+':'+it.i,x:cx*CH.x+best.x,y:cy*CH.y+best.y,z:cz*CH.z+best.z,w,h,rx:(r()-r())*42,ry:(r()-r())*54,rz:(r()-r())*30});});
     chunks.set(key,c);if(chunks.size>600)chunks.delete(chunks.keys().next().value);return c;}
