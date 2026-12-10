@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Luz (Luke Artzi) — Designer, Videomaker, Artista 3D e Game Dev</title>
+<meta name="description" content="Portfólio de Lucas Luz (Luke Artzi): designer de conteúdo digital, videomaker, artista 3D e game dev em Florianópolis, SC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lucas Luz (Luke Artzi) — Portfólio">
+<meta property="og:description" content="Design, vídeo, arte 3D e jogos. Veja os trabalhos e encontre os segredos escondidos no site.">
+<meta property="og:url" content="https://port.artzistudios.com/">
+<meta property="og:image" content="https://port.artzistudios.com/assets/og.jpg">
+<meta name="theme-color" content="#14072E">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2FD0'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23fff'%3Ell%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@600;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14072E;--ink2:#2A1A4A;--purple:#7B2FD0;--violet:#9D4EDD;--violet2:#C77DFF;--lilac:#E9DCF7;--lav:#F5EFFD;--grey:#F2F1F4;--grey2:#E7E5EC;--line:#E6E1EE;--muted:#5E5276;
+  --sun:#FFE08A;--pink:#FF5577;
+  --head:'Inter Tight',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--pix:'Pixelify Sans',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;
+  --r:20px;--ease:cubic-bezier(.2,.7,.1,1);--side:min(420px,32vw);--gap:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{margin:0;font-family:var(--head);letter-spacing:-.035em;line-height:1.02}
+button{font:inherit;color:inherit}
+::selection{background:var(--violet);color:#fff}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:16px;top:-60px;z-index:600;background:var(--purple);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+.mono{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--violet);pointer-events:none;z-index:700;transition:width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s;display:grid;place-items:center}
+.cursor span{font:700 11px var(--mono);letter-spacing:.06em;color:#fff;opacity:0;transition:opacity .2s;text-transform:uppercase;white-space:nowrap}
+.cursor.big{width:78px;height:78px;margin:-39px 0 0 -39px;background:var(--ink)}
+.cursor.big span{opacity:1}
+@media (hover:none),(pointer:coarse){.cursor{display:none}}
+
+/* controles flutuantes */
+.ctrl{position:fixed;top:16px;right:16px;z-index:300;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(20,7,46,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12)}
+.ctrl button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.ctrl button:hover{background:rgba(255,255,255,.14)}
+.ctrl button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.ctrl svg{width:17px;height:17px}
+
+/* HERO */
+.hero{position:relative;height:min(74svh,720px);min-height:420px;background:#0A0416;overflow:hidden;isolation:isolate;margin:0}
+.mosaic{position:absolute;inset:-18%;display:grid;grid-template-columns:repeat(8,1fr);gap:14px;transform:rotate(-8deg);animation:drift 60s linear infinite alternate;opacity:.95}
+.mosaic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+@keyframes drift{to{transform:rotate(-8deg) translate(-6%,-4%)}}
+.veil{position:absolute;inset:0;background:radial-gradient(circle var(--r,190px) at var(--x,60%) var(--y,45%),rgba(10,4,22,0) 0,rgba(10,4,22,.15) 45%,rgba(10,4,22,.93) 100%);pointer-events:none}
+.hero .mark{position:absolute;left:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,32px);display:flex;align-items:center;gap:12px;color:#fff}
+.hero .mark i{width:44px;height:44px;border-radius:13px;background:var(--purple);display:grid;place-items:center;font:italic 400 28px/1 Georgia,serif;padding-bottom:4px}
+.hero .mark span{font:600 14px var(--body);opacity:.85}
+.hero .hint{position:absolute;right:clamp(18px,3vw,36px);bottom:clamp(18px,3vw,32px);color:#fff;font:600 13px var(--body);opacity:.75;display:flex;align-items:center;gap:8px}
+.hero .hint b{display:inline-block;width:22px;height:34px;border:2px solid rgba(255,255,255,.7);border-radius:12px;position:relative}
+.hero .hint b::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+
+/* LAYOUT */
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);gap:var(--gap);padding:var(--gap);align-items:start}
+.side{position:sticky;top:var(--gap);display:flex;flex-direction:column;gap:12px;max-height:calc(100svh - 32px);overflow:auto;scrollbar-width:none;padding-bottom:4px}
+.side::-webkit-scrollbar{display:none}
+.intro{font:800 clamp(28px,2.6vw,40px)/1.04 var(--head);letter-spacing:-.04em;padding:8px 4px 10px}
+.intro em{font-style:normal;color:var(--purple)}
+.intro .sub{color:#B9B3C4}
+.card{background:var(--grey);border-radius:var(--r);padding:18px 20px;position:relative}
+.bio{color:#3B3350;font-size:14.5px;line-height:1.6}
+.bio b{color:var(--ink)}
+.avail{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;font:600 13px var(--body);color:var(--ink)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#16A34A;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.rows{padding:6px 20px}
+.rows a,.rows button{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border:0;border-bottom:1px solid var(--grey2);background:none;width:100%;text-align:left;text-decoration:none;color:var(--muted);font-size:14px;cursor:pointer;transition:color .2s}
+.rows>*:last-child{border-bottom:0}
+.rows a span:last-child,.rows button span:last-child{color:var(--ink);font-weight:500}
+.rows a:hover,.rows button:hover{color:var(--purple)}
+.rows a:hover span:last-child,.rows button:hover span:last-child{color:var(--purple)}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-radius:var(--r);background:var(--ink);color:#fff;text-decoration:none;font:700 16px var(--head);letter-spacing:-.02em;transition:background .25s,transform .25s var(--ease)}
+.cta:hover{background:var(--purple);transform:translateY(-2px)}
+.cta i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--violet2);color:var(--ink);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.cta:hover i{transform:rotate(-45deg)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;padding:14px}
+.filters button{min-height:38px;padding:0 13px;border-radius:999px;border:0;background:#fff;font:600 13px var(--body);cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.filters button i{font-style:normal;font:700 10px var(--mono);color:var(--muted)}
+.filters button:hover{background:var(--lilac)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.filters button[aria-pressed="true"] i{color:var(--violet2)}
+.hunt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:14px 20px;border:0;border-radius:var(--r);background:var(--lav);cursor:pointer;font:600 14px var(--body);text-align:left}
+.hunt b{font:700 14px var(--pix);color:var(--purple);letter-spacing:.02em}
+.hunt small{display:block;font:500 12px var(--body);color:var(--muted)}
+.hunt:hover{background:var(--lilac)}
+body.won .hunt{background:#E3F7EA}
+
+/* FEED */
+.feed{min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.t{position:relative;display:block;border-radius:var(--r);overflow:hidden;background:var(--grey);aspect-ratio:4/4.6;text-decoration:none;cursor:pointer;border:0;padding:0;text-align:left;isolation:isolate}
+.t.hide{display:none}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.t img.contain{object-fit:contain;padding:12%;background:var(--grey)}
+.t img.top{object-position:50% 18%}
+.t:hover img{transform:scale(1.04)}
+.t .pill{position:absolute;left:14px;bottom:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none}
+.t .pill b{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:var(--ink);padding:8px 12px;border-radius:12px;font:600 14px var(--head);letter-spacing:-.01em;opacity:0;transform:translateY(8px);transition:.35s var(--ease)}
+.t .pill i{font-style:normal;background:var(--ink);color:#fff;padding:7px 10px;border-radius:10px;font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:.35s var(--ease) .04s}
+.t:hover .pill b,.t:hover .pill i,.t:focus-visible .pill b,.t:focus-visible .pill i{opacity:1;transform:none}
+@media (hover:none){.t .pill b,.t .pill i{opacity:1;transform:none}}
+.t .play{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--purple);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.t .play svg{width:16px;height:16px;margin-left:2px}
+.t:hover .play{transform:scale(1.12)}
+.t.txt{background:var(--grey);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;cursor:default}
+.t.txt.dark{background:var(--ink);color:#fff}
+.t.txt.violet{background:var(--purple);color:#fff}
+.t.txt.lav{background:var(--lav)}
+.t.txt h3{font:800 clamp(24px,2.2vw,34px)/1.04 var(--head)}
+.t.txt p{font-size:14.5px;color:inherit;opacity:.82;max-width:420px}
+.t.txt .more{font:600 14px var(--body);display:inline-flex;gap:8px;align-items:center}
+.t.txt .yr{position:absolute;right:20px;bottom:20px;font:700 11px var(--mono);opacity:.6}
+.t.txt a,.t.txt button.lnk{color:inherit;cursor:pointer}
+.t.txt ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font:600 15px var(--head)}
+.t.txt ul li{display:flex;justify-content:space-between;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(20,7,46,.1)}
+.t.txt.dark ul li{border-color:rgba(255,255,255,.14)}
+.t.txt ul li span{font:500 13px var(--body);opacity:.7}
+.t.ig{background:linear-gradient(160deg,#9D4EDD,#7B2FD0 55%,#14072E)}
+.t.ig .igic{position:absolute;left:50%;top:42%;width:64px;height:64px;margin:-32px 0 0 -32px;color:#fff}
+.t.pd{background:#0B0318;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 10%;font:700 clamp(18px,1.8vw,24px)/1.25 var(--head);color:rgba(233,220,247,.25)}
+.t.pd b{color:#fff}.t.pd em{font-style:normal;color:var(--violet2)}
+.more-row{display:flex;justify-content:center;padding:28px 0 8px}
+.more-row button,.more-row a{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--grey);font:600 14px var(--body);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.more-row button:hover,.more-row a:hover{background:var(--lilac)}
+
+/* lista */
+.list{display:none;flex-direction:column}
+body.listv .grid{display:none}
+body.listv .list{display:flex}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:12px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:12px;transition:background .2s;text-decoration:none}
+.li:hover{background:var(--lav)}
+.li.hide{display:none}
+.li img,.li .ph{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--grey)}
+.li b{font:700 17px var(--head);letter-spacing:-.02em}
+.li small{color:var(--muted)}
+.li .c{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.li .ar{color:var(--purple);font-weight:700}
+
+/* detalhe do projeto */
+.detail{display:none}
+body.det .grid,body.det .list,body.det .more-row{display:none!important}
+body.det .detail{display:block}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:8px 4px 22px}
+.dhead h2{font:800 clamp(34px,3.6vw,54px)/1 var(--head)}
+.dhead .k{display:block;margin-bottom:10px;color:var(--purple)}
+.dhead p{color:#3B3350;font-size:15px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0 0;font-size:14px}
+.facts dt{font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.facts dd{margin:0}
+.dacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.dbtn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--grey);font:600 14px var(--body);text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.dbtn:hover{background:var(--lilac)}
+.dbtn.pri{background:var(--ink);color:#fff}
+.dbtn.pri:hover{background:var(--purple)}
+.dimgs{display:flex;flex-direction:column;gap:var(--gap)}
+.dimgs figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--grey)}
+.dimgs img{width:100%}
+.dimgs img.contain{max-height:80vh;object-fit:contain;margin:0 auto;padding:4%}
+.dnav{display:flex;justify-content:space-between;gap:10px;margin-top:var(--gap)}
+@media (max-width:1100px){.dhead{grid-template-columns:1fr}}
+
+/* player de vídeo */
+.vmodal{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:16px;background:rgba(10,4,22,.82);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
+.vmodal.open{opacity:1;visibility:visible}
+.vbox{position:relative;display:flex;align-items:center;gap:16px}
+.vframe{position:relative;height:min(84svh,780px);aspect-ratio:9/16;max-width:calc(100vw - 32px);border-radius:22px;overflow:hidden;background:#000}
+.vframe iframe{width:100%;height:100%;border:0}
+.vframe.igf iframe{position:absolute;left:-25%;top:calc(-54px - 2.8%);width:150%;height:calc(110% + 340px);max-width:none}
+.vside{position:absolute;left:calc(100% + 16px);top:0;width:210px;display:flex;flex-direction:column;gap:8px;color:#fff}
+.vside b{font:800 22px/1.1 var(--head)}
+.vside small{color:var(--lilac);margin-bottom:6px}
+.vside button{min-height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}
+.vside button:hover{background:#fff;color:var(--ink)}
+@media (max-width:900px){.vside{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.vside b{flex:1 1 100%;font-size:16px}.vside small{display:none}.vside button{flex:1}.vframe{height:min(72svh,700px)}}
+
+/* busca */
+.pal{position:fixed;inset:0;z-index:520;display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;background:rgba(10,4,22,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.2s}
+.pal.open{opacity:1;visibility:visible}
+.pbx{width:min(620px,100%);max-height:72vh;display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.pbx input{border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:600 18px var(--body);outline:none;color:var(--ink)}
+.pres{overflow:auto;padding:8px;list-style:none;margin:0}
+.pres li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;cursor:pointer}
+.pres li[aria-selected="true"],.pres li:hover{background:var(--lav)}
+.pres img,.pres .pi{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--grey);display:grid;place-items:center;font-size:18px}
+.pres b{display:block;font:700 15px var(--head)}
+.pres small{color:var(--muted);font-size:12.5px}
+.pres .grp{padding:10px 12px 4px;font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--purple);cursor:default;background:none!important}
+.pbx .foot{padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+
+/* segredos e prêmio */
+.secret{position:absolute;z-index:6;width:32px;height:32px;border-radius:50%;border:0;background:var(--sun);color:var(--ink);font-size:16px;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,224,138,.8);animation:glow 1.6s infinite;padding:0}
+@keyframes glow{70%{box-shadow:0 0 0 12px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
+.secret.found{background:#BDF2D5;animation:none;pointer-events:none}
+.secret[hidden]{display:none}
+.hs{opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
+.t:hover .hs,.card:hover .hs,.rows:hover .hs,.cta:hover .hs,.li:hover .hs,.hs.found,.hs:focus-visible,.hs.near{opacity:1;transform:none}
+.prize{position:fixed;inset:0;z-index:560;display:grid;place-items:center;padding:16px;background:rgba(10,4,22,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+.prize.open{opacity:1;visibility:visible}
+.pzb{position:relative;width:min(420px,100%);background:#fff;border-radius:24px;padding:30px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;transform:scale(.9);transition:transform .45s var(--ease)}
+.prize.open .pzb{transform:none}
+.pzb .big{font:800 60px/1 var(--head);letter-spacing:-.05em;color:var(--purple)}
+.pzb h2{font-size:26px}
+.pzb p{color:var(--muted)}
+.code{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border:2px dashed var(--violet);border-radius:14px;background:var(--lav)}
+.code b{font:700 19px var(--mono);letter-spacing:.12em}
+.code button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--ink);color:#fff;font:600 13px var(--body);cursor:pointer}
+.pzb .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--grey);cursor:pointer}
+.pzb small{font-size:12px;color:var(--muted)}
+canvas#confetti{position:fixed;inset:0;z-index:650;pointer-events:none}
+.toast{position:fixed;left:50%;top:20px;transform:translate(-50%,-20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font:600 14px var(--body);opacity:0;pointer-events:none;transition:.3s;z-index:660;text-align:center;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{padding:8px var(--gap) 28px;color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* entrada suave */
+.t,.li{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.t.in,.li.in{opacity:1;transform:none}
+
+/* mobile */
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .side{position:relative;top:0;max-height:none;overflow:visible}
+  .hero{height:56svh;min-height:340px}
+  .ctrl{top:12px;right:12px}
+  .filters.stick{position:sticky;top:8px;z-index:50;box-shadow:0 10px 30px -18px rgba(20,7,46,.5)}
+}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.t{aspect-ratio:4/4.4}.li{grid-template-columns:52px minmax(0,1fr) auto}.li .c{display:none}.li img,.li .ph{width:52px;height:52px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.t,.li{opacity:1;transform:none}}
+/* apoiar */
+.sup-fab{position:fixed;right:18px;bottom:18px;z-index:150;display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 18px 0 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 14px var(--sans);cursor:pointer;box-shadow:4px 4px 0 var(--violet);transition:transform .2s,box-shadow .2s}
+.sup-fab:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:6px 6px 0 var(--violet)}
+.sup-fab .cup{font-size:20px;display:inline-block;animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}95%{transform:rotate(12deg)}}
+.sup-back{position:fixed;inset:0;z-index:160;background:rgba(20,7,46,.35);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:.25s}
+.sup-back.open{opacity:1;visibility:visible}
+.sup{position:fixed;right:18px;bottom:80px;z-index:170;width:min(360px,calc(100vw - 24px));max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--violet);padding:22px;opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transform-origin:bottom right;transition:.3s var(--ease)}
+.sup.open{opacity:1;visibility:visible;transform:none}
+.sup h2{font:800 24px var(--sans);letter-spacing:-.03em}
+.sup .lead{color:var(--muted);font-size:14.5px;margin:6px 0 16px}
+.sup .x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:10px;border:0;background:var(--lav);cursor:pointer;font-size:18px;color:var(--ink)}
+.sup .x:hover{background:var(--lilac)}
+.amts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.amt{min-height:44px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;font:700 15px var(--sans);cursor:pointer;transition:.15s}
+.amt:hover{background:var(--lav)}
+.amt[aria-pressed="true"]{background:var(--violet);border-color:var(--violet);color:#fff}
+.custom{margin-top:10px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:12px;padding:0 12px;min-height:46px}
+.custom span{font:700 15px var(--sans);color:var(--muted)}
+.custom input{flex:1;min-width:0;border:0;outline:0;font:600 16px var(--body);color:var(--ink);background:none}
+.custom:focus-within{border-color:var(--violet);box-shadow:0 0 0 3px var(--lilac)}
+.qrbox{margin-top:16px;display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:var(--lav);border-radius:16px;padding:12px}
+.qr{width:120px;height:120px;background:#fff;border-radius:10px;padding:6px;display:grid;place-items:center}
+.qr img,.qr svg{width:100%;height:100%}
+.qrbox b{display:block;font:800 22px var(--sans)}
+.qrbox small{color:var(--muted);font-size:13px;line-height:1.35;display:block}
+.sup .btn{width:100%;justify-content:center;margin-top:14px}
+.sup .key{margin-top:10px;font-size:12.5px;color:var(--muted);text-align:center}
+.sup .thanks{margin-top:8px;text-align:center;font:600 20px var(--hand);color:var(--purple)}
+@media (max-width:560px){.sup-fab{right:12px;bottom:12px;min-height:46px;padding:0 14px 0 12px;font-size:13px}.sup{right:12px;bottom:68px}}
+
+
+
+/* ===== extra dinâmico ===== */
+#intro{position:fixed;inset:0;z-index:600;background:#fff;display:grid;place-items:center;transition:clip-path .8s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+#intro.out{clip-path:inset(0 0 100% 0)}
+#intro .box{display:flex;flex-direction:column;align-items:center;gap:16px}
+#intro .lg{width:84px;height:84px;border-radius:22px;background:var(--purple);color:#fff;display:grid;place-items:center;font:italic 400 52px/1 Georgia,serif;padding-bottom:6px;animation:pop .9s var(--ease) infinite alternate}
+@keyframes pop{from{transform:rotate(-8deg) scale(.92)}to{transform:rotate(8deg) scale(1.05)}}
+#intro b{font:700 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+#intro .n{font:800 42px var(--sans);color:var(--ink);letter-spacing:-.04em}
+.wd{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);animation:wdin .8s var(--ease) forwards;animation-delay:calc(var(--d) * 70ms + .9s)}
+@keyframes wdin{to{opacity:1;transform:none}}
+.marq ul{animation:none!important;will-change:transform}
+.w img{transform:translateY(var(--py,0px)) scale(var(--sc,1.08));transition:transform .8s var(--ease),filter .5s}
+.w:hover img{--sc:1.15;transform:translateY(var(--py,0px)) scale(var(--sc))}
+.w.peek .ov{opacity:1;transform:none}.w.peek .lbl{opacity:0}
+.star-fx{position:fixed;z-index:480;pointer-events:none;font-size:16px;color:var(--violet);animation:fly .8s var(--ease) forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(.2);opacity:0}}
+.svc li:hover .ic{animation:wig2 .6s}
+@keyframes wig2{25%{transform:rotate(-14deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.me{transition:transform .3s ease-out}
+.reveal{transition:transform .4s ease-out}
+.final h2 .wv{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * 60ms)}
+@keyframes wave{0%,60%,100%{transform:none}30%{transform:translateY(-12%)}}
+.sec-head h2.pix,.about-txt h2.pix{min-height:1em}
+@media (prefers-reduced-motion:reduce){#intro{display:none}.wd{opacity:1;transform:none}}
+
+
+/* prêmio */
+.prize{position:fixed;inset:0;z-index:470;display:grid;place-items:center;padding:16px;background:rgba(20,7,46,.55);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
+.prize.open{opacity:1;visibility:visible}
+.pbox{position:relative;width:min(440px,100%);background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--sun);padding:30px 26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;transform:scale(.85) rotate(-3deg);transition:transform .5s var(--ease)}
+.prize.open .pbox{transform:none}
+.pbox .big{font:800 64px/1 var(--sans);letter-spacing:-.05em;color:var(--purple)}
+.pbox h2{font-size:28px}
+.pbox p{color:var(--muted);font-size:15px}
+.code{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 16px;border:2px dashed var(--violet);border-radius:14px;background:var(--lav)}
+.code b{font:700 20px var(--mono);letter-spacing:.14em}
+.code button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--ink);color:#fff;font:600 13px var(--body);cursor:pointer}
+.pbox .x2{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;cursor:pointer}
+.pbox small{font-size:12px;color:var(--muted)}
+.unlocked{display:none;margin-top:4px;padding:8px 14px;border-radius:12px;background:var(--sun);color:var(--ink);font:700 14px var(--body)}
+body.won .unlocked{display:inline-block}
+body.won .hunt{background:var(--mint)}
+
+
+/* videomaker */
+.vstats{display:flex;flex-wrap:wrap;gap:10px;margin:-12px 0 28px}
+.vstats span{padding:8px 14px;border:1.5px solid var(--ink);border-radius:10px;background:#fff;font:500 14px var(--body);box-shadow:3px 3px 0 var(--ink)}
+.vstats b{font:800 16px var(--sans);color:var(--purple)}
+.reels-wrap{position:relative}
+.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(20px,calc((100vw - 1240px)/2 + 24px)) 26px;scrollbar-width:none;cursor:grab;scroll-padding-inline:max(20px,calc((100vw - 1240px)/2 + 24px))}
+.reels::-webkit-scrollbar{display:none}
+.reels.drag{cursor:grabbing;scroll-snap-type:none}
+.reel{flex:0 0 auto;width:clamp(190px,19vw,250px);aspect-ratio:9/16;position:relative;border-radius:24px;overflow:hidden;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:var(--ink);padding:0;cursor:pointer;scroll-snap-align:start;transition:transform .3s var(--ease),box-shadow .3s;font:inherit;color:#fff;text-align:left}
+.reel:nth-child(odd){transform:rotate(-1.2deg)}.reel:nth-child(even){transform:rotate(1.2deg) translateY(8px)}
+.reel:hover,.reel:focus-visible{transform:rotate(0) translateY(-8px) scale(1.03);box-shadow:9px 9px 0 var(--violet);z-index:2}
+.reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .4s;pointer-events:none}
+.reel:hover img{transform:scale(1.08);filter:brightness(.55)}
+.rtag{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:8px;background:#fff;color:var(--ink);font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.rplay{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--purple);display:grid;place-items:center;transform:scale(.7);opacity:.85;transition:transform .35s var(--ease),opacity .3s}
+.rplay svg{width:22px;height:22px;margin-left:3px}
+.reel:hover .rplay{transform:scale(1.1);opacity:1}
+.rinfo{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(20,7,46,.92));display:flex;flex-direction:column;gap:2px;transform:translateY(40%);opacity:0;transition:.4s var(--ease)}
+.rinfo b{font:800 17px/1.15 var(--sans)}
+.rinfo small{font:600 12px var(--body);color:var(--sun)}
+.reel:hover .rinfo,.reel:focus-visible .rinfo{transform:none;opacity:1}
+@media (hover:none){.rinfo{transform:none;opacity:1}}
+.rnav{position:absolute;top:50%;z-index:3;width:50px;height:50px;margin-top:-25px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:700 20px var(--sans);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .2s}
+.rnav:hover{transform:scale(1.1)}
+.rnav.prev{left:14px}.rnav.next{right:14px}
+@media (max-width:760px){.rnav{display:none}.reel{width:62vw}}
+
+.reel.ig{background:radial-gradient(circle at 30% 107%,#FFE08A 0%,#FF8A5C 25%,#E5397F 50%,#9D4EDD 78%,#6A2BB0 100%)}
+.reel.ig .igbig{position:absolute;left:50%;top:30%;width:74px;height:74px;margin-left:-37px;color:#fff;opacity:.95;transition:transform .5s var(--ease)}
+.reel.ig .igbig svg{width:100%;height:100%}
+.reel.ig:hover .igbig{transform:scale(1.15) rotate(-8deg)}
+.reel.ig .rplay{top:58%}
+.reel.ig .rinfo{transform:none;opacity:1}
+.vframe{position:relative}
+.vframe.igf{background:#000}
+.vframe.igf iframe{position:absolute;left:-25%;top:calc(-54px - 2.8%);width:150%;height:calc(110% + 340px);max-width:none}
+
+.vmodal{position:fixed;inset:0;z-index:360;display:grid;place-items:center;padding:16px;background:rgba(20,7,46,.75);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
+.vmodal.open{opacity:1;visibility:visible}
+.vbox{position:relative;display:flex;align-items:center;gap:14px;transform:scale(.94);transition:transform .4s var(--ease)}
+.vmodal.open .vbox{transform:none}
+.vframe{height:min(82svh,760px);aspect-ratio:9/16;max-width:calc(100vw - 32px);border-radius:24px;overflow:hidden;border:3px solid #fff;background:#000;box-shadow:10px 10px 0 var(--violet)}
+.vframe iframe{width:100%;height:100%;border:0}
+.vside{position:absolute;left:calc(100% + 16px);top:0;display:flex;flex-direction:column;gap:10px;width:200px;color:#fff}
+.vside b{font:800 22px/1.1 var(--sans)}
+.vside small{color:var(--lilac)}
+.vside button{min-height:44px;border-radius:12px;border:2px solid #fff;background:transparent;color:#fff;font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.vside button:hover{background:#fff;color:var(--ink)}
+@media (max-width:900px){.vside{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.vside b{font-size:16px;flex:1 1 100%}.vside small{display:none}.vside button{flex:1}.vframe{height:min(72svh,700px)}}
+
+
+/* encontrar fácil */
+.quick{padding-top:70px}
+.quick-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.quick-head h2{font:800 clamp(26px,3vw,38px) var(--sans);letter-spacing:-.03em}
+.search-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;font:600 15px var(--body);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.search-btn:hover{transform:translate(-2px,-2px)}
+kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(--lav);border:1px solid var(--line)}
+.qgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qt{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:2px solid var(--ink);border-radius:18px;background:#fff;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s,background .2s}
+.qt:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--violet);background:var(--lav)}
+.qt span{font-size:26px;line-height:1;margin-bottom:8px;transition:transform .3s var(--ease)}
+.qt:hover span{transform:scale(1.2) rotate(-8deg)}
+.qt b{font:800 17px var(--sans)}
+.qt small{color:var(--muted);font-size:13.5px}
+@media (max-width:860px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-16px 0 26px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font:600 14px var(--body);color:var(--ink);cursor:pointer;text-decoration:none;transition:.2s}
+.chip i{font-style:normal;font:700 11px var(--mono);padding:2px 7px;border-radius:999px;background:var(--lav)}
+.chip:hover{background:var(--lav)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip[aria-pressed="true"] i{background:var(--violet);color:#fff}
+.works.filtered .w,.works.filtered .w.big,.works.filtered .w.half{grid-column:span 4;aspect-ratio:4/4.4}
+@media (max-width:1000px){.works.filtered .w{grid-column:span 6}}
+@media (max-width:640px){.works.filtered .w{grid-column:span 12}}
+.w.hide{display:none}
+.search-ic{width:42px;height:42px;flex:0 0 auto;border-radius:12px;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;cursor:pointer}
+.search-ic svg{width:18px;height:18px}
+.search-ic:hover{background:var(--lav)}
+.pal{position:fixed;inset:0;z-index:380;display:flex;justify-content:center;align-items:flex-start;padding:10vh 16px 16px;background:rgba(20,7,46,.5);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.2s}
+.pal.open{opacity:1;visibility:visible}
+.pbx{width:min(640px,100%);max-height:76vh;display:flex;flex-direction:column;background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--violet);overflow:hidden;transform:translateY(-10px);transition:transform .25s var(--ease)}
+.pal.open .pbx{transform:none}
+.pbx input{border:0;border-bottom:2px solid var(--line);padding:18px 20px;font:600 18px var(--body);outline:none;color:var(--ink)}
+.pres{overflow:auto;padding:8px;list-style:none;margin:0}
+.pres li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer}
+.pres li[aria-selected="true"],.pres li:hover{background:var(--lav)}
+.pres img,.pres .pi{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:0 0 auto;background:var(--lilac);display:grid;place-items:center;font-size:20px}
+.pres b{display:block;font:700 15px var(--sans)}
+.pres small{color:var(--muted);font-size:12.5px}
+.pres .grp{padding:10px 12px 4px;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--purple);cursor:default;background:none!important}
+.pbx .foot{padding:10px 16px;border-top:1.5px solid var(--line);font:500 12px var(--body);color:var(--muted)}
+
+
+.sup-fab{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#feed">Pular para os trabalhos</a>
+<div class="cursor" id="cursor" aria-hidden="true"><span>Ver</span></div>
+
+<div class="ctrl" role="toolbar" aria-label="Visualização">
+  <button type="button" id="vGrid" aria-pressed="true" aria-label="Ver em grade"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
+  <button type="button" id="vList" aria-pressed="false" aria-label="Ver em lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button type="button" data-open-search aria-label="Buscar no portfólio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+</div>
+
+<header class="hero" id="inicio" aria-label="Destaques">
+  <div class="mosaic" aria-hidden="true"><img src="https://magia.games/assets/mca/mca-1-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/049156100820887.5f1113e54dc9c.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/magiacraft-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/cafemagia-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/85d972126788953.6134dbf31f833.png" alt="" loading="lazy"><img src="https://artzistudios.com/assets/village.jpg" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/kart-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ea7320126788863.6134db987eb5b.jpg" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png" alt="" loading="lazy"><img src="https://magia.games/assets/mca/mca-3-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/b7417c140128707.Y3JvcCwxODIzLDE0MjYsMTAwMiwxMDQ3.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/287a02126788869.6134dba3b62c5.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/2df069131187379.Y3JvcCwxMTk2LDkzNSw2NDIsMA.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/snake-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/acc9c7126788959.Y3JvcCwyNzYxLDIxNjAsNTY3LDA.png" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1HrtyGPCtSx_2L_xYZHJHvrlF4smLy2D2=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/7fb5f7147914553.Y3JvcCwyNzMzLDIxMzcsMCwxMw.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/064da5126788901.6134dbc5a3f47.png" alt="" loading="lazy"><img src="https://magia.games/assets/mca/mca-1-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/049156100820887.5f1113e54dc9c.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/magiacraft-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/cafemagia-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/85d972126788953.6134dbf31f833.png" alt="" loading="lazy"><img src="https://artzistudios.com/assets/village.jpg" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/kart-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ea7320126788863.6134db987eb5b.jpg" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png" alt="" loading="lazy"><img src="https://magia.games/assets/mca/mca-3-sm.webp" alt="" loading="lazy"></div>
+  <div class="veil" id="veil" aria-hidden="true"></div>
+  <div class="mark"><i aria-hidden="true">ll</i><span>Lucas Luz · Luke Artzi</span></div>
+  <div class="hint" aria-hidden="true"><span id="hintT">passe o mouse para iluminar</span><b></b></div>
+</header>
+
+<div class="layout">
+  <aside class="side" aria-label="Sobre o Lucas">
+    <h1 class="intro">Lucas Luz é designer, videomaker e game dev, <span class="sub">criando marcas, vídeos e jogos em Florianópolis.</span></h1>
+    <div class="card bio" id="bio">
+      <span class="avail"><i aria-hidden="true"></i>Disponível para projetos</span>
+      <p>Designer gráfico e editor de vídeo desde 2015, hoje <b>designer de conteúdo digital na Magia 107.3 FM</b>. Une identidade visual, motion, animação 2D e 3D, captação e edição. Fundador da <b>Artzi Studios</b>, onde desenvolve jogos, e criador da plataforma <b>magia.games</b>. Passou pela Jovem Pan Floripa e pela AB Nails. 3º lugar no Mundo SENAI.</p>
+    </div>
+    <nav class="card rows" id="rows" aria-label="Contato">
+      <a href="mailto:lucasluz.artzi@gmail.com?subject=Projeto%20via%20portf%C3%B3lio"><span>E-mail ↗</span><span>lucasluz.artzi@gmail.com</span></a>
+      <a href="https://www.instagram.com/lukeartzi/" target="_blank" rel="noopener"><span>Instagram ↗</span><span>@lukeartzi</span></a>
+      <a href="https://www.behance.net/lukrtzi" target="_blank" rel="noopener"><span>Behance ↗</span><span>lukrtzi</span></a>
+      <a href="https://www.linkedin.com/in/lukeartzi" target="_blank" rel="noopener"><span>LinkedIn ↗</span><span>lukeartzi</span></a>
+      <a href="assets/curriculo-lucas-luz.pdf" target="_blank" rel="noopener"><span>Currículo ↗</span><span>PDF · 2 páginas</span></a>
+      <button type="button" id="supRow"><span>Apoiar o artista ↗</span><span>Pix, qualquer valor</span></button>
+    </nav>
+    <div class="card filters" role="group" aria-label="Filtrar trabalhos" id="filters">
+      <button type="button" data-f="all" aria-pressed="true">Tudo</button>
+      <button type="button" data-f="jogos" aria-pressed="false">Jogos <i>4</i></button>
+      <button type="button" data-f="video" aria-pressed="false">Vídeo <i>27</i></button>
+      <button type="button" data-f="3d" aria-pressed="false">3D <i>33</i></button>
+      <button type="button" data-f="design" aria-pressed="false">Design <i>3</i></button>
+      <button type="button" data-f="web" aria-pressed="false">Web <i>2</i></button>
+    </div>
+    <a class="cta" id="ctaMail" href="mailto:lucasluz.artzi@gmail.com?subject=Projeto%20via%20portf%C3%B3lio" data-cursor="Oi!">Pedir orçamento <i aria-hidden="true">→</i></a>
+    <button type="button" class="hunt" id="hunt"><span><b>✦ <span id="huntN">0</span>/5 segredos</b><small>Ache os 5 do mês e ganhe 5% de desconto</small></span><span aria-hidden="true">pistas →</span></button>
+  </aside>
+
+  <main class="feed" id="feed">
+    <div class="grid" id="grid"><div class="t" role="button" tabindex="0" data-proj="beyond" data-cat="jogos 3d" data-cursor="Abrir" aria-label="Abrir projeto Beyond the Beginning"><img class="" src="https://artzistudios.com/assets/village.jpg" alt="Beyond the Beginning" loading="lazy"><span class="pill"><b>Beyond the Beginning</b><i>Jogo 3D</i></span></div><div class="t" role="button" tabindex="0" data-vid="0" data-cat="video" data-cursor="Play" aria-label="Assistir: Vídeo instrutivo para parceiras"><img src="https://lh3.googleusercontent.com/d/1FIELB52Tx4mByh5FazWjVnxJWLPewbnY=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Vídeo instrutivo para parceiras</b><i>Tutorial</i></span></div><div class="t txt dark"><div><span class="mono" style="color:var(--violet2)">O que eu faço</span></div><ul><li>Design &amp; identidade<span>logos, campanhas</span></li><li>Vídeo &amp; motion<span>captação e edição</span></li><li>3D &amp; render<span>produtos e cenas</span></li><li>Jogos &amp; minigames<span>Godot e web</span></li><li>Sites &amp; web apps<span>TypeScript</span></li><li>Tráfego pago<span>Meta e Google</span></li></ul></div><div class="t" role="button" tabindex="0" data-proj="mca" data-cat="jogos" data-cursor="Abrir" aria-label="Abrir projeto MCA VI — Magia City Adventures"><img class="" src="https://magia.games/assets/mca/mca-1.webp" alt="MCA VI — Magia City Adventures" loading="lazy"><span class="pill"><b>MCA VI — Magia City Adventures</b><i>Jogo 3D</i></span></div><div class="t" role="button" tabindex="0" data-proj="soze" data-cat="3d" data-cursor="Abrir" aria-label="Abrir projeto SôZé Cachaça"><img class="contain" src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w900" alt="SôZé Cachaça" loading="lazy"><span class="pill"><b>SôZé Cachaça</b><i>3D</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="16" data-cat="video" data-cursor="Play" aria-label="Assistir: Unhas roídas: o nicho que paga mais"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Unhas roídas: o nicho que paga mais</b><i>Reels</i></span></div><div class="t" role="button" tabindex="0" data-proj="craft" data-cat="jogos" data-cursor="Abrir" aria-label="Abrir projeto MAGIACRAFT"><img class="" src="https://magia.games/assets/hero/magiacraft.webp" alt="MAGIACRAFT" loading="lazy"><span class="pill"><b>MAGIACRAFT</b><i>Sandbox</i></span></div><div class="t txt lav"><span class="mono" style="color:var(--purple)">Prêmios</span><div><h3>3º lugar no Mundo SENAI</h3><p style="margin-top:10px">E 2º colocado no Torneio de Fotografia do CAFA.</p></div><span class="yr">SENAI · CAFA</span></div><div class="t" role="button" tabindex="0" data-proj="st" data-cat="design" data-cursor="Abrir" aria-label="Abrir projeto Stranger Things Collab"><img class="top" src="https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w900" alt="Stranger Things Collab" loading="lazy"><span class="pill"><b>Stranger Things Collab</b><i>Ilustração</i></span></div><div class="t" role="button" tabindex="0" data-proj="natu" data-cat="3d" data-cursor="Abrir" aria-label="Abrir projeto Natudubo Composto"><img class="contain" src="https://lh3.googleusercontent.com/d/1HrtyGPCtSx_2L_xYZHJHvrlF4smLy2D2=w900" alt="Natudubo Composto" loading="lazy"><span class="pill"><b>Natudubo Composto</b><i>3D</i></span></div><div class="t" role="button" tabindex="0" data-vid="1" data-cat="video" data-cursor="Play" aria-label="Assistir: Retrô"><img src="https://lh3.googleusercontent.com/d/1gLbT9Wwn7V7ub8xsFHuSaFeEE3ErccML=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Retrô</b><i>Motion</i></span></div><a class="t" href="https://www.behance.net/gallery/100820887/THE-LOST-HUMAN" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/049156100820887.5f1113e54dc9c.png" alt="The Lost Human — arte 3D" loading="lazy"><span class="pill"><b>The Lost Human</b><i>Behance ↗</i></span></a><div class="t" role="button" tabindex="0" data-proj="games" data-cat="jogos web" data-cursor="Abrir" aria-label="Abrir projeto Magia Games"><img class="" src="https://magia.games/assets/hero/cafemagia.webp" alt="Magia Games" loading="lazy"><span class="pill"><b>Magia Games</b><i>Plataforma</i></span></div><div class="t txt violet"><span class="mono" style="color:var(--sun)">Videomaker</span><div><h3>27 vídeos gravados e editados por mim</h3><p style="margin-top:10px">Reels, tutoriais, lançamentos e motion para a AB Nails. 90% captado com câmera profissional.</p></div><button type="button" class="more lnk" data-go-filter="video" style="background:none;border:0;padding:0;text-align:left;cursor:pointer">Ver todos os vídeos →</button></div><div class="t" role="button" tabindex="0" data-proj="royal" data-cat="design" data-cursor="Abrir" aria-label="Abrir projeto Royalmark"><img class="" src="https://mir-s3-cdn-cf.behance.net/projects/808/a53e6c172617703.Y3JvcCwxMDgwLDg0NCwwLDExNw.png" alt="Royalmark" loading="lazy"><span class="pill"><b>Royalmark</b><i>Logo</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="17" data-cat="video" data-cursor="Play" aria-label="Assistir: Curso de Nail Art: Cat Eye, cromado ou prismático?"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Curso de Nail Art: Cat Eye, cromado ou prismático?</b><i>Reels</i></span></div><div class="t pd" role="button" tabindex="0" data-proj="prompter" data-cat="web" data-cursor="Abrir" aria-label="Abrir projeto Prompter"><span>Boa noite, Florianópolis!</span><b>Hoje a <em>Magia</em> tem novidade</b><span>pra você que está ouvindo…</span><span class="pill"><b>Prompter</b><i>Web app</i></span></div><div class="t" role="button" tabindex="0" data-proj="jp" data-cat="design" data-cursor="Abrir" aria-label="Abrir projeto Jovem Pan Floripa"><img class="" src="https://mir-s3-cdn-cf.behance.net/projects/808/a7bc50172609653.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Jovem Pan Floripa" loading="lazy"><span class="pill"><b>Jovem Pan Floripa</b><i>Design</i></span></div><a class="t" href="https://www.behance.net/gallery/111310217/Mystery-Monolith" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png" alt="Mystery Monolith — arte 3D" loading="lazy"><span class="pill"><b>Mystery Monolith</b><i>Behance ↗</i></span></a><div class="t txt"><span class="mono" style="color:var(--purple)">Arte 3D</span><div><h3>30+ artes 3D no Behance</h3><p style="margin-top:10px">Cenas autorais, personagens e animações feitas no Blender.</p></div><button type="button" class="more lnk" data-go-filter="3d" style="background:none;border:0;padding:0;text-align:left;cursor:pointer">Ver todas →</button></div><div class="t" role="button" tabindex="0" data-vid="3" data-cat="video" data-cursor="Play" aria-label="Assistir: App AB Nails"><img src="https://lh3.googleusercontent.com/d/1EOq05ediMVDm-YGwGRGa6okybunEWNfb=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>App AB Nails</b><i>Lançamento</i></span></div><a class="t" href="https://www.behance.net/gallery/126788953/Porsche-Animation" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/85d972126788953.6134dbf31f833.png" alt="Porsche Animation — arte 3D" loading="lazy"><span class="pill"><b>Porsche Animation</b><i>Behance ↗</i></span></a><a class="t txt" href="assets/curriculo-lucas-luz.pdf" target="_blank" rel="noopener" data-cursor="PDF" style="cursor:pointer"><span class="mono" style="color:var(--purple)">Currículo</span><div><h3>Experiência desde 2015</h3><p style="margin-top:10px">Magia 107.3 FM, AB Nails, Jovem Pan Floripa, F1 Imobiliária e mais. Formação SENAI e Imagine School.</p></div><span class="more">Abrir PDF ↗</span></a><div class="t txt dark" id="final"><span class="mono" style="color:var(--sun)">Você chegou até o final 🎉</span><div><h3 style="font-size:clamp(30px,3vw,46px)">Bora criar algo juntos?</h3><p style="margin-top:10px">Conte a ideia, o prazo e o orçamento.</p></div><a class="more" href="mailto:lucasluz.artzi@gmail.com?subject=Projeto%20via%20portf%C3%B3lio" style="text-decoration:none">Mandar e-mail →</a></div><div class="t" role="button" tabindex="0" data-vid="2" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Promoção relâmpago"><img src="https://lh3.googleusercontent.com/d/1xm8T2VIuOpiu03OGb6CIUA5dZlh6CS5e=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Promoção relâmpago</b><i>Motion</i></span></div><div class="t" role="button" tabindex="0" data-vid="4" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: React de Halloween"><img src="https://lh3.googleusercontent.com/d/1vA12Is0Y4E2BnvZrffwGI6esRm_dBrXG=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>React de Halloween</b><i>Reels</i></span></div><div class="t" role="button" tabindex="0" data-vid="5" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Férias Magda"><img src="https://lh3.googleusercontent.com/d/1jLVf8aT6i-i2DerREmyS_0bbTgMStTcz=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Férias Magda</b><i>Campanha</i></span></div><div class="t" role="button" tabindex="0" data-vid="6" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Renata 4 anos"><img src="https://lh3.googleusercontent.com/d/1qExMRIsg-hsQtulUsgEXLIMMqLOaDToq=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Renata 4 anos</b><i>Campanha</i></span></div><div class="t" role="button" tabindex="0" data-vid="7" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Expectativa"><img src="https://lh3.googleusercontent.com/d/1Uiv3y-b2-0_gizo2zgaY2PWfbvRfNKWS=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Expectativa</b><i>Reels</i></span></div><div class="t" role="button" tabindex="0" data-vid="8" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Rastreio falso"><img src="https://lh3.googleusercontent.com/d/1F5FR9rQJsCC9PkJCcAbyq-nEozAnvy_0=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Rastreio falso</b><i>Reels</i></span></div><div class="t" role="button" tabindex="0" data-vid="9" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Como usar brocas de tungstênio"><img src="https://lh3.googleusercontent.com/d/18FbwGr1zrUv7fQNZE2IUga5MlHFebHPj=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Como usar brocas de tungstênio</b><i>Tutorial</i></span></div><div class="t" role="button" tabindex="0" data-vid="10" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Encaixe correto do micromotor"><img src="https://lh3.googleusercontent.com/d/1pQlR6vSamrOAGNNO-pvt7mi4QOox-EGu=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Encaixe correto do micromotor</b><i>Tutorial</i></span></div><div class="t" role="button" tabindex="0" data-vid="11" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Top Coat com brilho"><img src="https://lh3.googleusercontent.com/d/1wT-do9snaIgtHsvB6-UQDTcaxvNkyGjs=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Top Coat com brilho</b><i>Produto</i></span></div><div class="t" role="button" tabindex="0" data-vid="12" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: PM718-N"><img src="https://lh3.googleusercontent.com/d/1GLmH7NB98rFpZetN1LTNTYh2DNUWcdO4=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>PM718-N</b><i>Produto</i></span></div><div class="t" role="button" tabindex="0" data-vid="13" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Broca 90303"><img src="https://lh3.googleusercontent.com/d/1CBg4ggroXnLVOgDZe9r1ZDWE0KADe90Q=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Broca 90303</b><i>Produto</i></span></div><div class="t" role="button" tabindex="0" data-vid="14" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Broqueiro roxo"><img src="https://lh3.googleusercontent.com/d/1S1mqMq8BLC_Vrd_Xf-yCG8C_8ZLaopcF=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Broqueiro roxo</b><i>Produto</i></span></div><div class="t" role="button" tabindex="0" data-vid="15" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Kit esmalte mais vendido"><img src="https://lh3.googleusercontent.com/d/1fA6yu4_FB2WG_gAGwzyg4eltKLxsFere=w600" alt="" loading="lazy"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Kit esmalte mais vendido</b><i>Produto</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="18" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Retrospectiva ABN 2025"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Retrospectiva ABN 2025</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="19" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: ANVISA baniu o TPO e o DMPT"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>ANVISA baniu o TPO e o DMPT</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="20" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Lançamento: Sistema Rubber Base"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Lançamento: Sistema Rubber Base</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="21" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Lançamento: Gel Construtor em Frasco"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Lançamento: Gel Construtor em Frasco</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="22" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Lançamento: Top Coats Profissionais"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Lançamento: Top Coats Profissionais</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="23" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Projeto secreto com @sabrinalopesnails"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Projeto secreto com @sabrinalopesnails</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="24" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Bastidores com @stephanytizzianinails"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Bastidores com @stephanytizzianinails</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="25" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Nova coleção Cat Eye"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Nova coleção Cat Eye</b><i>Reels</i></span></div><div class="t ig" role="button" tabindex="0" data-vid="26" data-cat="video" data-extra="1" data-cursor="Play" aria-label="Assistir: Linha Pastel Neon: 29 cores"><span class="igic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="pill"><b>Linha Pastel Neon: 29 cores</b><i>Reels</i></span></div><a class="t" href="https://www.behance.net/gallery/172617703/Royalmark-Logo" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/a53e6c172617703.Y3JvcCwxMDgwLDg0NCwwLDExNw.png" alt="Royalmark — arte 3D" loading="lazy"><span class="pill"><b>Royalmark</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/172609653/Jovem-Pan-Floripa" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/a7bc50172609653.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="Jovem Pan Floripa — arte 3D" loading="lazy"><span class="pill"><b>Jovem Pan Floripa</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/160724115/Daredevil-Born-Again-Fanart" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/f1dde0160724115.Y3JvcCw3MDIsNTQ5LDEwNyw0NzA.png" alt="Daredevil — arte 3D" loading="lazy"><span class="pill"><b>Daredevil</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/159857395/She-Hulk-Marvel-Studios-Fanart" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/775eb1159857395.Y3JvcCwxOTAxLDE0ODcsNzIwLDE5MDU.png" alt="She-Hulk — arte 3D" loading="lazy"><span class="pill"><b>She-Hulk</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/147914553/Food-Park-Concept" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/7fb5f7147914553.Y3JvcCwyNzMzLDIxMzcsMCwxMw.png" alt="Food Park Concept — arte 3D" loading="lazy"><span class="pill"><b>Food Park Concept</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/147402053/Optimus-Prime-Fanart" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png" alt="Optimus Prime — arte 3D" loading="lazy"><span class="pill"><b>Optimus Prime</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/146825989/Cyclops-X-Men-Fanart" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/236362146825989.Y3JvcCwxMDYwLDgyOSwxMjE1LDEwMzI.png" alt="Cyclops — arte 3D" loading="lazy"><span class="pill"><b>Cyclops</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/146442951/Spider-Man-Fanart" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/7f804e146442951.Y3JvcCw3MTEsNTU2LDEzMiwyNTE.png" alt="Spider-Man — arte 3D" loading="lazy"><span class="pill"><b>Spider-Man</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/145529821/Ms-Marvel-Fanart" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/1a5d85145529821.Y3JvcCw3NjEsNTk1LDI4NCwyMjg.png" alt="Ms. Marvel — arte 3D" loading="lazy"><span class="pill"><b>Ms. Marvel</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/144326141/Star-Wars-Droids-Miniature-Art" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png" alt="Droids em miniatura — arte 3D" loading="lazy"><span class="pill"><b>Droids em miniatura</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/140128707/MAGNETO-3D-ART" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/b7417c140128707.Y3JvcCwxODIzLDE0MjYsMTAwMiwxMDQ3.png" alt="Magneto — arte 3D" loading="lazy"><span class="pill"><b>Magneto</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/132155947/Spider-Man-No-Way-Home-Fan-Art" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/7434c6132155947.Y3JvcCwxODk0LDE0ODIsMTQsMA.png" alt="No Way Home — arte 3D" loading="lazy"><span class="pill"><b>No Way Home</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/131187379/Cowboy-Bebop-Poster-Art" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/2df069131187379.Y3JvcCwxMTk2LDkzNSw2NDIsMA.png" alt="Cowboy Bebop — arte 3D" loading="lazy"><span class="pill"><b>Cowboy Bebop</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/130999385/The-Dragon-Warrior" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/c421de130999385.Y3JvcCwxMTQ1LDg5NiwxMjcsMTk1.png" alt="The Dragon Warrior — arte 3D" loading="lazy"><span class="pill"><b>The Dragon Warrior</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/130988053/31-Days-31-arts" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/706804130988053.Y3JvcCwxOTk5LDE1NjQsMCwxOQ.png" alt="31 Days / 31 Arts — arte 3D" loading="lazy"><span class="pill"><b>31 Days / 31 Arts</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/127744385/Darth-Vader-Star-Wars-Blender-Animation" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png" alt="Darth Vader — arte 3D" loading="lazy"><span class="pill"><b>Darth Vader</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788975/Spiderverse-is-Real" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png" alt="Spiderverse is Real — arte 3D" loading="lazy"><span class="pill"><b>Spiderverse is Real</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788959/Back-to-the-Future" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/acc9c7126788959.Y3JvcCwyNzYxLDIxNjAsNTY3LDA.png" alt="Back to the Future — arte 3D" loading="lazy"><span class="pill"><b>Back to the Future</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788949/Luca" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/1f2fcc126788949.6134dbebe990e.png" alt="Luca — arte 3D" loading="lazy"><span class="pill"><b>Luca</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788937/Morpheus" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/74e2a8126788937.6134dbdd920ad.png" alt="Morpheus — arte 3D" loading="lazy"><span class="pill"><b>Morpheus</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788933/Jedi" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/104797126788933.6134dbd4b8054.png" alt="Jedi — arte 3D" loading="lazy"><span class="pill"><b>Jedi</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788915/Batman" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/306f71126788915.6134dbcdedade.png" alt="Batman — arte 3D" loading="lazy"><span class="pill"><b>Batman</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788901/Daft-Punk" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/064da5126788901.6134dbc5a3f47.png" alt="Daft Punk — arte 3D" loading="lazy"><span class="pill"><b>Daft Punk</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788891/Kenobi" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/108b9b126788891.6134dbb6e48f7.png" alt="Kenobi — arte 3D" loading="lazy"><span class="pill"><b>Kenobi</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788875/Bill-and-Ted" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ecd406126788875.Y3JvcCwzNjczLDI4NzIsMTAwLDM5MA.png" alt="Bill and Ted — arte 3D" loading="lazy"><span class="pill"><b>Bill and Ted</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788869/X-Men-Room" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/287a02126788869.6134dba3b62c5.png" alt="X-Men Room — arte 3D" loading="lazy"><span class="pill"><b>X-Men Room</b><i>Behance ↗</i></span></a><a class="t" href="https://www.behance.net/gallery/126788863/MECHA" target="_blank" rel="noopener" data-cat="3d" data-extra="1" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ea7320126788863.6134db987eb5b.jpg" alt="M.E.C.H.A. — arte 3D" loading="lazy"><span class="pill"><b>M.E.C.H.A.</b><i>Behance ↗</i></span></a></div>
+    <div class="list" id="list"><div class="li" role="button" tabindex="0" data-proj="beyond" data-cat="jogos 3d" data-cursor="Abrir"><img src="https://artzistudios.com/assets/village.jpg" alt="" loading="lazy"><span><b>Beyond the Beginning</b><br><small>Jogo 3D · Artzi Studios</small></span><span class="c">Jogo 3D</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="mca" data-cat="jogos" data-cursor="Abrir"><img src="https://magia.games/assets/mca/mca-1.webp" alt="" loading="lazy"><span><b>MCA VI — Magia City Adventures</b><br><small>Jogo 3D · Rádio Magia</small></span><span class="c">Jogo 3D</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="craft" data-cat="jogos" data-cursor="Abrir"><img src="https://magia.games/assets/hero/magiacraft.webp" alt="" loading="lazy"><span><b>MAGIACRAFT</b><br><small>Jogo sandbox 3D</small></span><span class="c">Sandbox</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="soze" data-cat="3d" data-cursor="Abrir"><img src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w900" alt="" loading="lazy"><span><b>SôZé Cachaça</b><br><small>3D · Render de produto</small></span><span class="c">3D</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="st" data-cat="design" data-cursor="Abrir"><img src="https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w900" alt="" loading="lazy"><span><b>Stranger Things Collab</b><br><small>Ilustração · Collab</small></span><span class="c">Ilustração</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="games" data-cat="jogos web" data-cursor="Abrir"><img src="https://magia.games/assets/hero/cafemagia.webp" alt="" loading="lazy"><span><b>Magia Games</b><br><small>Plataforma web</small></span><span class="c">Plataforma</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="prompter" data-cat="web" data-cursor="Abrir"><span class="ph"></span><span><b>Prompter</b><br><small>Web app · Gratuito</small></span><span class="c">Web app</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="natu" data-cat="3d" data-cursor="Abrir"><img src="https://lh3.googleusercontent.com/d/1HrtyGPCtSx_2L_xYZHJHvrlF4smLy2D2=w900" alt="" loading="lazy"><span><b>Natudubo Composto</b><br><small>3D · Embalagem</small></span><span class="c">3D</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="royal" data-cat="design" data-cursor="Abrir"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/a53e6c172617703.Y3JvcCwxMDgwLDg0NCwwLDExNw.png" alt="" loading="lazy"><span><b>Royalmark</b><br><small>Identidade visual</small></span><span class="c">Logo</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-proj="jp" data-cat="design" data-cursor="Abrir"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/a7bc50172609653.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="" loading="lazy"><span><b>Jovem Pan Floripa</b><br><small>Design · Rádio</small></span><span class="c">Design</span><span class="ar">→</span></div><div class="li" role="button" tabindex="0" data-vid="0" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1FIELB52Tx4mByh5FazWjVnxJWLPewbnY=w200" alt="" loading="lazy"><span><b>Vídeo instrutivo para parceiras</b><br><small>Vídeo · Tutorial</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="1" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1gLbT9Wwn7V7ub8xsFHuSaFeEE3ErccML=w200" alt="" loading="lazy"><span><b>Retrô</b><br><small>Vídeo · Motion</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="2" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1xm8T2VIuOpiu03OGb6CIUA5dZlh6CS5e=w200" alt="" loading="lazy"><span><b>Promoção relâmpago</b><br><small>Vídeo · Motion</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="3" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1EOq05ediMVDm-YGwGRGa6okybunEWNfb=w200" alt="" loading="lazy"><span><b>App AB Nails</b><br><small>Vídeo · Lançamento</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="4" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1vA12Is0Y4E2BnvZrffwGI6esRm_dBrXG=w200" alt="" loading="lazy"><span><b>React de Halloween</b><br><small>Vídeo · Reels</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="5" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1jLVf8aT6i-i2DerREmyS_0bbTgMStTcz=w200" alt="" loading="lazy"><span><b>Férias Magda</b><br><small>Vídeo · Campanha</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="6" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1qExMRIsg-hsQtulUsgEXLIMMqLOaDToq=w200" alt="" loading="lazy"><span><b>Renata 4 anos</b><br><small>Vídeo · Campanha</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="7" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1Uiv3y-b2-0_gizo2zgaY2PWfbvRfNKWS=w200" alt="" loading="lazy"><span><b>Expectativa</b><br><small>Vídeo · Reels</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="8" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1F5FR9rQJsCC9PkJCcAbyq-nEozAnvy_0=w200" alt="" loading="lazy"><span><b>Rastreio falso</b><br><small>Vídeo · Reels</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="9" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/18FbwGr1zrUv7fQNZE2IUga5MlHFebHPj=w200" alt="" loading="lazy"><span><b>Como usar brocas de tungstênio</b><br><small>Vídeo · Tutorial</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="10" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1pQlR6vSamrOAGNNO-pvt7mi4QOox-EGu=w200" alt="" loading="lazy"><span><b>Encaixe correto do micromotor</b><br><small>Vídeo · Tutorial</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="11" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1wT-do9snaIgtHsvB6-UQDTcaxvNkyGjs=w200" alt="" loading="lazy"><span><b>Top Coat com brilho</b><br><small>Vídeo · Produto</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="12" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1GLmH7NB98rFpZetN1LTNTYh2DNUWcdO4=w200" alt="" loading="lazy"><span><b>PM718-N</b><br><small>Vídeo · Produto</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="13" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1CBg4ggroXnLVOgDZe9r1ZDWE0KADe90Q=w200" alt="" loading="lazy"><span><b>Broca 90303</b><br><small>Vídeo · Produto</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="14" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1S1mqMq8BLC_Vrd_Xf-yCG8C_8ZLaopcF=w200" alt="" loading="lazy"><span><b>Broqueiro roxo</b><br><small>Vídeo · Produto</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="15" data-cat="video" data-cursor="Play"><img src="https://lh3.googleusercontent.com/d/1fA6yu4_FB2WG_gAGwzyg4eltKLxsFere=w200" alt="" loading="lazy"><span><b>Kit esmalte mais vendido</b><br><small>Vídeo · Produto</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="16" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Unhas roídas: o nicho que paga mais</b><br><small>Vídeo · Reels</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="17" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Curso de Nail Art: Cat Eye, cromado ou prismático?</b><br><small>Vídeo · Reels</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="18" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Retrospectiva ABN 2025</b><br><small>Vídeo · Retrospectiva</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="19" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>ANVISA baniu o TPO e o DMPT</b><br><small>Vídeo · Informativo</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="20" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Lançamento: Sistema Rubber Base</b><br><small>Vídeo · Lançamento</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="21" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Lançamento: Gel Construtor em Frasco</b><br><small>Vídeo · Lançamento</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="22" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Lançamento: Top Coats Profissionais</b><br><small>Vídeo · Lançamento</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="23" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Projeto secreto com @sabrinalopesnails</b><br><small>Vídeo · Bastidores</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="24" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Bastidores com @stephanytizzianinails</b><br><small>Vídeo · Bastidores</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="25" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Nova coleção Cat Eye</b><br><small>Vídeo · Lançamento</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><div class="li" role="button" tabindex="0" data-vid="26" data-cat="video" data-cursor="Play"><span class="ph" style="background:linear-gradient(160deg,#9D4EDD,#14072E)"></span><span><b>Linha Pastel Neon: 29 cores</b><br><small>Vídeo · Lançamento</small></span><span class="c">Vídeo</span><span class="ar">▶</span></div><a class="li" href="https://www.behance.net/gallery/172617703/Royalmark-Logo" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/a53e6c172617703.Y3JvcCwxMDgwLDg0NCwwLDExNw.png" alt="" loading="lazy"><span><b>Royalmark</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/172609653/Jovem-Pan-Floripa" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/a7bc50172609653.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png" alt="" loading="lazy"><span><b>Jovem Pan Floripa</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/160724115/Daredevil-Born-Again-Fanart" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/f1dde0160724115.Y3JvcCw3MDIsNTQ5LDEwNyw0NzA.png" alt="" loading="lazy"><span><b>Daredevil</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/159857395/She-Hulk-Marvel-Studios-Fanart" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/775eb1159857395.Y3JvcCwxOTAxLDE0ODcsNzIwLDE5MDU.png" alt="" loading="lazy"><span><b>She-Hulk</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/147914553/Food-Park-Concept" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/7fb5f7147914553.Y3JvcCwyNzMzLDIxMzcsMCwxMw.png" alt="" loading="lazy"><span><b>Food Park Concept</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/147402053/Optimus-Prime-Fanart" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png" alt="" loading="lazy"><span><b>Optimus Prime</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/146825989/Cyclops-X-Men-Fanart" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/236362146825989.Y3JvcCwxMDYwLDgyOSwxMjE1LDEwMzI.png" alt="" loading="lazy"><span><b>Cyclops</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/146442951/Spider-Man-Fanart" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/7f804e146442951.Y3JvcCw3MTEsNTU2LDEzMiwyNTE.png" alt="" loading="lazy"><span><b>Spider-Man</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/145529821/Ms-Marvel-Fanart" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/1a5d85145529821.Y3JvcCw3NjEsNTk1LDI4NCwyMjg.png" alt="" loading="lazy"><span><b>Ms. Marvel</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/144326141/Star-Wars-Droids-Miniature-Art" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png" alt="" loading="lazy"><span><b>Droids em miniatura</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/140128707/MAGNETO-3D-ART" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/b7417c140128707.Y3JvcCwxODIzLDE0MjYsMTAwMiwxMDQ3.png" alt="" loading="lazy"><span><b>Magneto</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/132155947/Spider-Man-No-Way-Home-Fan-Art" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/7434c6132155947.Y3JvcCwxODk0LDE0ODIsMTQsMA.png" alt="" loading="lazy"><span><b>No Way Home</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/131187379/Cowboy-Bebop-Poster-Art" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/2df069131187379.Y3JvcCwxMTk2LDkzNSw2NDIsMA.png" alt="" loading="lazy"><span><b>Cowboy Bebop</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/130999385/The-Dragon-Warrior" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/c421de130999385.Y3JvcCwxMTQ1LDg5NiwxMjcsMTk1.png" alt="" loading="lazy"><span><b>The Dragon Warrior</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/130988053/31-Days-31-arts" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/706804130988053.Y3JvcCwxOTk5LDE1NjQsMCwxOQ.png" alt="" loading="lazy"><span><b>31 Days / 31 Arts</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/127744385/Darth-Vader-Star-Wars-Blender-Animation" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png" alt="" loading="lazy"><span><b>Darth Vader</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788975/Spiderverse-is-Real" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png" alt="" loading="lazy"><span><b>Spiderverse is Real</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788959/Back-to-the-Future" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/acc9c7126788959.Y3JvcCwyNzYxLDIxNjAsNTY3LDA.png" alt="" loading="lazy"><span><b>Back to the Future</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788953/Porsche-Animation" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/85d972126788953.6134dbf31f833.png" alt="" loading="lazy"><span><b>Porsche Animation</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788949/Luca" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/1f2fcc126788949.6134dbebe990e.png" alt="" loading="lazy"><span><b>Luca</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788937/Morpheus" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/74e2a8126788937.6134dbdd920ad.png" alt="" loading="lazy"><span><b>Morpheus</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788933/Jedi" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/104797126788933.6134dbd4b8054.png" alt="" loading="lazy"><span><b>Jedi</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788915/Batman" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/306f71126788915.6134dbcdedade.png" alt="" loading="lazy"><span><b>Batman</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788901/Daft-Punk" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/064da5126788901.6134dbc5a3f47.png" alt="" loading="lazy"><span><b>Daft Punk</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788891/Kenobi" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/108b9b126788891.6134dbb6e48f7.png" alt="" loading="lazy"><span><b>Kenobi</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788875/Bill-and-Ted" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/ecd406126788875.Y3JvcCwzNjczLDI4NzIsMTAwLDM5MA.png" alt="" loading="lazy"><span><b>Bill and Ted</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788869/X-Men-Room" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/287a02126788869.6134dba3b62c5.png" alt="" loading="lazy"><span><b>X-Men Room</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/126788863/MECHA" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/ea7320126788863.6134db987eb5b.jpg" alt="" loading="lazy"><span><b>M.E.C.H.A.</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/111310217/Mystery-Monolith" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png" alt="" loading="lazy"><span><b>Mystery Monolith</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a><a class="li" href="https://www.behance.net/gallery/100820887/THE-LOST-HUMAN" target="_blank" rel="noopener" data-cat="3d" data-cursor="Behance"><img src="https://mir-s3-cdn-cf.behance.net/projects/202/049156100820887.5f1113e54dc9c.png" alt="" loading="lazy"><span><b>The Lost Human</b><br><small>Arte 3D · Behance</small></span><span class="c">3D</span><span class="ar">↗</span></a></div>
+    <div class="more-row" id="moreRow"><a href="https://www.behance.net/lukrtzi" target="_blank" rel="noopener">Mais no Behance ↗</a></div>
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </main>
+</div>
+<footer><span>© <span id="y">2026</span> Lucas Luz · Luke Artzi · Florianópolis, SC</span><a href="#inicio" style="text-decoration:none;font-weight:600">Voltar ao topo ↑</a></footer>
+
+<div class="vmodal" id="vmodal" aria-hidden="true"><div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vT"><div class="vframe" id="vframe"></div><div class="vside"><b id="vT"></b><small id="vC"></small><button type="button" id="vP">← Anterior</button><button type="button" id="vN">Próximo →</button><button type="button" id="vX">Fechar ✕</button></div></div></div>
+<div class="pal" id="pal" aria-hidden="true"><div class="pbx" role="dialog" aria-modal="true" aria-label="Buscar no portfólio"><input id="palIn" type="search" placeholder="Busque: jogo, vídeo, 3D, currículo…" aria-label="Buscar" autocomplete="off" role="combobox" aria-controls="palList" aria-expanded="true"><ul class="pres" id="palList" role="listbox"></ul><div class="foot">↑↓ para navegar · Enter para abrir · Esc para fechar</div></div></div>
+<div class="prize" id="prize" aria-hidden="true"><div class="pzb" role="dialog" aria-modal="true" aria-labelledby="prT"><button class="x" type="button" id="prX" aria-label="Fechar">✕</button><span class="big">5% OFF</span><h2 id="prT">Você achou os 5 segredos! 🎉</h2><p>Ganhou <b>5% de desconto no seu primeiro projeto</b> comigo. É só mencionar o código ao pedir o orçamento.</p><div class="code"><b id="prCode"></b><button type="button" id="prCopy">Copiar</button></div><a class="dbtn pri" id="prMail" href="#">Pedir orçamento com desconto</a><small id="prValid"></small></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyond the Beginning", "desc": "Jogo de exploração em mundo aberto que desenvolvo sozinho: uma vila viva, mapa, inventário e coleta, natureza animada em stop motion e chuva com física realista.", "imgs": ["https://artzistudios.com/assets/village.jpg", "https://artzistudios.com/assets/sunset.jpg", "https://artzistudios.com/assets/lake.jpg", "https://artzistudios.com/assets/hill.jpg", "https://artzistudios.com/assets/map.jpg", "https://artzistudios.com/assets/inventory.jpg"], "facts": [["Papel", "Game design, arte e programação"], ["Ferramenta", "Godot"], ["Status", "Em produção · lançamento previsto para o verão de 2027"]], "link": "https://artzistudios.com", "linkText": "Conhecer o jogo ↗"}, "mca": {"kicker": "Jogo 3D · Rádio Magia", "title": "MCA VI — Magia City Adventures", "desc": "Uma Florianópolis satírica para explorar de carro, moto ou a pé, com missões, a rádio tocando ao vivo no carro e ranking mensal valendo prêmio.", "imgs": ["https://magia.games/assets/mca-capa.webp", "https://magia.games/assets/mca/mca-1.webp", "https://magia.games/assets/mca/mca-3.webp", "https://magia.games/assets/mca/mca-0-sm.webp", "https://magia.games/assets/mca/mca-2-sm.webp"], "facts": [["Cliente", "Rádio Magia 107.3 FM"], ["Papel", "Criação e desenvolvimento"], ["Onde jogar", "Navegador e celular, em magia.games"]], "link": "https://magia.games", "linkText": "Jogar agora ↗"}, "craft": {"kicker": "Jogo sandbox 3D", "title": "MAGIACRAFT", "desc": "Sandbox 3D com Lua, Marte e portais, e a campanha \"A Missão Perdida\" estrelada pelos locutores da rádio.", "imgs": ["https://magia.games/assets/hero/magiacraft.webp", "https://magia.games/assets/capas/magiacraft.webp"], "facts": [["Cliente", "Rádio Magia 107.3 FM"], ["Papel", "Criação e desenvolvimento"], ["Onde jogar", "magia.games"]], "link": "https://magia.games", "linkText": "Jogar agora ↗"}, "soze": {"kicker": "3D · Render de produto", "title": "SôZé Cachaça", "desc": "Modelagem e renders fotorrealistas das garrafas e da caixa, com fundo transparente, prontos para e-commerce, rótulos e campanhas.", "imgs": ["https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w1200", "https://lh3.googleusercontent.com/d/16FhL7tClJQW0V0idQdHLwnTS1iTdNl_p=w1200", "https://lh3.googleusercontent.com/d/1-_8SH97TIYl4blSozx1sKRLNE0FNdLby=w1200", "https://lh3.googleusercontent.com/d/1G5aAQgHEY17bA36z0KIKxStEp-3dytBo=w1200"], "fit": "contain", "facts": [["Cliente", "SôZé Cachaça"], ["Entregas", "Garrafas de 500 e 750 ml e caixa"], ["Serviço", "Modelagem e render 3D"]]}, "st": {"kicker": "Ilustração · Collab", "title": "Stranger Things Collab", "desc": "Série de artes digitais em collab, com cenários, personagens e criaturas, adaptadas para o feed do Instagram.", "imgs": ["https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w1200", "https://lh3.googleusercontent.com/d/1YsBH-2TSyA55CPJNHQttXZXL9pnUG_Xl=w1200", "https://lh3.googleusercontent.com/d/1GSPalhxjftAayTf8LfyWOIsEevKaB4T3=w1200", "https://lh3.googleusercontent.com/d/1qDJKNw8Sq-sZAXUsXTc3BHdhz1V0RELt=w1200"], "fit": "contain", "facts": [["Serviço", "Ilustração e arte digital"], ["Formato", "Artes para Instagram"]]}, "games": {"kicker": "Plataforma web", "title": "Magia Games", "desc": "O console da Rádio Magia 107.3: biblioteca de jogos no navegador com contas, perfil, ranking mensal e prêmios para os ouvintes.", "imgs": ["https://magia.games/assets/hero/cafemagia.webp", "https://magia.games/assets/hero/kart-sm.webp", "https://magia.games/assets/hero/snake-sm.webp", "https://magia.games/assets/hero/blocks-sm.webp", "https://magia.games/assets/hero/aliens-sm.webp"], "facts": [["Cliente", "Rádio Magia 107.3 FM"], ["Papel", "Produto, design e desenvolvimento"], ["Jogos", "MCA VI, MAGIACRAFT, Snake, Blocks, Aliens e mais"]], "link": "https://magia.games", "linkText": "Visitar magia.games ↗"}, "prompter": {"kicker": "Web app · Gratuito", "title": "Prompter", "desc": "Teleprompter inteligente que escuta sua fala e avança o roteiro sozinho. Funciona direto no navegador, sem login.", "imgs": ["data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'%3E%3Crect width='800' height='550' fill='%230B0318'/%3E%3Cg font-family='Montserrat,Arial' font-weight='700' font-size='38'%3E%3Ctext x='80' y='200' fill='%23E9DCF7' opacity='.25'%3EBoa noite, Florian%C3%B3polis!%3C/text%3E%3Ctext x='80' y='290' fill='%23fff'%3EHoje a %3Ctspan fill='%23C77DFF'%3EMagia%3C/tspan%3E tem novidade%3C/text%3E%3Ctext x='80' y='380' fill='%23E9DCF7' opacity='.25'%3Epra voc%C3%AA que est%C3%A1 ouvindo%E2%80%A6%3C/text%3E%3C/g%3E%3Cpath d='M60 245h680M60 315h680' stroke='%23C77DFF' stroke-opacity='.5' stroke-width='2'/%3E%3C/svg%3E"], "facts": [["Tipo", "Ferramenta web"], ["Preço", "Gratuito"]], "link": "https://artzistudios.com/prompter", "linkText": "Testar agora ↗"}, "natu": {"kicker": "3D · Embalagem", "title": "Natudubo Composto", "desc": "Renders 3D das embalagens de composto orgânico de 2 e 5 kg, com fundo transparente para usar em qualquer peça.", "imgs": ["https://lh3.googleusercontent.com/d/1HrtyGPCtSx_2L_xYZHJHvrlF4smLy2D2=w1200", "https://lh3.googleusercontent.com/d/1AqLgxjTb3DbNQXfILKEA0cz8wDc6RdDC=w1200"], "fit": "contain", "facts": [["Cliente", "Natudubo"], ["Entregas", "Embalagens de 2 e 5 kg"], ["Serviço", "Modelagem e render 3D"]]}, "royal": {"kicker": "Identidade visual", "title": "Royalmark", "desc": "Criação do logo da marca Royalmark.", "imgs": ["https://mir-s3-cdn-cf.behance.net/projects/808/a53e6c172617703.Y3JvcCwxMDgwLDg0NCwwLDExNw.png"], "facts": [["Serviço", "Logo"]], "link": "https://www.behance.net/gallery/172617703/Royalmark-Logo", "linkText": "Ver no Behance ↗"}, "jp": {"kicker": "Design · Rádio", "title": "Jovem Pan Floripa", "desc": "Peças criadas durante os 2 anos em que trabalhei na Jovem Pan Florianópolis.", "imgs": ["https://mir-s3-cdn-cf.behance.net/projects/808/a7bc50172609653.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png"], "facts": [["Cliente", "Jovem Pan Florianópolis"], ["Período", "2 anos"]], "link": "https://www.behance.net/gallery/172609653/Jovem-Pan-Floripa", "linkText": "Ver no Behance ↗"}};
+const VIDEOS=[["1FIELB52Tx4mByh5FazWjVnxJWLPewbnY", "Vídeo instrutivo para parceiras", "Tutorial"], ["1gLbT9Wwn7V7ub8xsFHuSaFeEE3ErccML", "Retrô", "Motion"], ["1xm8T2VIuOpiu03OGb6CIUA5dZlh6CS5e", "Promoção relâmpago", "Motion"], ["1EOq05ediMVDm-YGwGRGa6okybunEWNfb", "App AB Nails", "Lançamento"], ["1vA12Is0Y4E2BnvZrffwGI6esRm_dBrXG", "React de Halloween", "Reels"], ["1jLVf8aT6i-i2DerREmyS_0bbTgMStTcz", "Férias Magda", "Campanha"], ["1qExMRIsg-hsQtulUsgEXLIMMqLOaDToq", "Renata 4 anos", "Campanha"], ["1Uiv3y-b2-0_gizo2zgaY2PWfbvRfNKWS", "Expectativa", "Reels"], ["1F5FR9rQJsCC9PkJCcAbyq-nEozAnvy_0", "Rastreio falso", "Reels"], ["18FbwGr1zrUv7fQNZE2IUga5MlHFebHPj", "Como usar brocas de tungstênio", "Tutorial"], ["1pQlR6vSamrOAGNNO-pvt7mi4QOox-EGu", "Encaixe correto do micromotor", "Tutorial"], ["1wT-do9snaIgtHsvB6-UQDTcaxvNkyGjs", "Top Coat com brilho", "Produto"], ["1GLmH7NB98rFpZetN1LTNTYh2DNUWcdO4", "PM718-N", "Produto"], ["1CBg4ggroXnLVOgDZe9r1ZDWE0KADe90Q", "Broca 90303", "Produto"], ["1S1mqMq8BLC_Vrd_Xf-yCG8C_8ZLaopcF", "Broqueiro roxo", "Produto"], ["1fA6yu4_FB2WG_gAGwzyg4eltKLxsFere", "Kit esmalte mais vendido", "Produto"], ["ig:DZmuthsuspX", "Unhas roídas: o nicho que paga mais", "Reels"], ["ig:DVg7C9MEXYs", "Curso de Nail Art: Cat Eye, cromado ou prismático?", "Reels"], ["ig:DSGOXY0kVck", "Retrospectiva ABN 2025", "Retrospectiva"], ["ig:DQsIWG-D6Nn", "ANVISA baniu o TPO e o DMPT", "Informativo"], ["ig:DQaCmsKj-y1", "Lançamento: Sistema Rubber Base", "Lançamento"], ["ig:DQfNx8cj_Xr", "Lançamento: Gel Construtor em Frasco", "Lançamento"], ["ig:DPCjdU8jxCY", "Lançamento: Top Coats Profissionais", "Lançamento"], ["ig:DMi0VPyyc4u", "Projeto secreto com @sabrinalopesnails", "Bastidores"], ["ig:DLVno8ZSnGl", "Bastidores com @stephanytizzianinails", "Bastidores"], ["ig:DJeWeryyyBC", "Nova coleção Cat Eye", "Lançamento"], ["ig:DHlUOVwOgYn", "Linha Pastel Neon: 29 cores", "Lançamento"]];
+const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmark-Logo", "https://mir-s3-cdn-cf.behance.net/projects/808/a53e6c172617703.Y3JvcCwxMDgwLDg0NCwwLDExNw.png"], ["Jovem Pan Floripa", "https://www.behance.net/gallery/172609653/Jovem-Pan-Floripa", "https://mir-s3-cdn-cf.behance.net/projects/808/a7bc50172609653.Y3JvcCwxMzgwLDEwODAsMjcwLDA.png"], ["Daredevil", "https://www.behance.net/gallery/160724115/Daredevil-Born-Again-Fanart", "https://mir-s3-cdn-cf.behance.net/projects/808/f1dde0160724115.Y3JvcCw3MDIsNTQ5LDEwNyw0NzA.png"], ["She-Hulk", "https://www.behance.net/gallery/159857395/She-Hulk-Marvel-Studios-Fanart", "https://mir-s3-cdn-cf.behance.net/projects/808/775eb1159857395.Y3JvcCwxOTAxLDE0ODcsNzIwLDE5MDU.png"], ["Food Park Concept", "https://www.behance.net/gallery/147914553/Food-Park-Concept", "https://mir-s3-cdn-cf.behance.net/projects/808/7fb5f7147914553.Y3JvcCwyNzMzLDIxMzcsMCwxMw.png"], ["Optimus Prime", "https://www.behance.net/gallery/147402053/Optimus-Prime-Fanart", "https://mir-s3-cdn-cf.behance.net/projects/808/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png"], ["Cyclops", "https://www.behance.net/gallery/146825989/Cyclops-X-Men-Fanart", "https://mir-s3-cdn-cf.behance.net/projects/808/236362146825989.Y3JvcCwxMDYwLDgyOSwxMjE1LDEwMzI.png"], ["Spider-Man", "https://www.behance.net/gallery/146442951/Spider-Man-Fanart", "https://mir-s3-cdn-cf.behance.net/projects/808/7f804e146442951.Y3JvcCw3MTEsNTU2LDEzMiwyNTE.png"], ["Ms. Marvel", "https://www.behance.net/gallery/145529821/Ms-Marvel-Fanart", "https://mir-s3-cdn-cf.behance.net/projects/808/1a5d85145529821.Y3JvcCw3NjEsNTk1LDI4NCwyMjg.png"], ["Droids em miniatura", "https://www.behance.net/gallery/144326141/Star-Wars-Droids-Miniature-Art", "https://mir-s3-cdn-cf.behance.net/projects/808/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png"], ["Magneto", "https://www.behance.net/gallery/140128707/MAGNETO-3D-ART", "https://mir-s3-cdn-cf.behance.net/projects/808/b7417c140128707.Y3JvcCwxODIzLDE0MjYsMTAwMiwxMDQ3.png"], ["No Way Home", "https://www.behance.net/gallery/132155947/Spider-Man-No-Way-Home-Fan-Art", "https://mir-s3-cdn-cf.behance.net/projects/808/7434c6132155947.Y3JvcCwxODk0LDE0ODIsMTQsMA.png"], ["Cowboy Bebop", "https://www.behance.net/gallery/131187379/Cowboy-Bebop-Poster-Art", "https://mir-s3-cdn-cf.behance.net/projects/808/2df069131187379.Y3JvcCwxMTk2LDkzNSw2NDIsMA.png"], ["The Dragon Warrior", "https://www.behance.net/gallery/130999385/The-Dragon-Warrior", "https://mir-s3-cdn-cf.behance.net/projects/808/c421de130999385.Y3JvcCwxMTQ1LDg5NiwxMjcsMTk1.png"], ["31 Days / 31 Arts", "https://www.behance.net/gallery/130988053/31-Days-31-arts", "https://mir-s3-cdn-cf.behance.net/projects/808/706804130988053.Y3JvcCwxOTk5LDE1NjQsMCwxOQ.png"], ["Darth Vader", "https://www.behance.net/gallery/127744385/Darth-Vader-Star-Wars-Blender-Animation", "https://mir-s3-cdn-cf.behance.net/projects/808/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png"], ["Spiderverse is Real", "https://www.behance.net/gallery/126788975/Spiderverse-is-Real", "https://mir-s3-cdn-cf.behance.net/projects/808/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png"], ["Back to the Future", "https://www.behance.net/gallery/126788959/Back-to-the-Future", "https://mir-s3-cdn-cf.behance.net/projects/808/acc9c7126788959.Y3JvcCwyNzYxLDIxNjAsNTY3LDA.png"], ["Porsche Animation", "https://www.behance.net/gallery/126788953/Porsche-Animation", "https://mir-s3-cdn-cf.behance.net/projects/808/85d972126788953.6134dbf31f833.png"], ["Luca", "https://www.behance.net/gallery/126788949/Luca", "https://mir-s3-cdn-cf.behance.net/projects/808/1f2fcc126788949.6134dbebe990e.png"], ["Morpheus", "https://www.behance.net/gallery/126788937/Morpheus", "https://mir-s3-cdn-cf.behance.net/projects/808/74e2a8126788937.6134dbdd920ad.png"], ["Jedi", "https://www.behance.net/gallery/126788933/Jedi", "https://mir-s3-cdn-cf.behance.net/projects/808/104797126788933.6134dbd4b8054.png"], ["Batman", "https://www.behance.net/gallery/126788915/Batman", "https://mir-s3-cdn-cf.behance.net/projects/808/306f71126788915.6134dbcdedade.png"], ["Daft Punk", "https://www.behance.net/gallery/126788901/Daft-Punk", "https://mir-s3-cdn-cf.behance.net/projects/808/064da5126788901.6134dbc5a3f47.png"], ["Kenobi", "https://www.behance.net/gallery/126788891/Kenobi", "https://mir-s3-cdn-cf.behance.net/projects/808/108b9b126788891.6134dbb6e48f7.png"], ["Bill and Ted", "https://www.behance.net/gallery/126788875/Bill-and-Ted", "https://mir-s3-cdn-cf.behance.net/projects/808/ecd406126788875.Y3JvcCwzNjczLDI4NzIsMTAwLDM5MA.png"], ["X-Men Room", "https://www.behance.net/gallery/126788869/X-Men-Room", "https://mir-s3-cdn-cf.behance.net/projects/808/287a02126788869.6134dba3b62c5.png"], ["M.E.C.H.A.", "https://www.behance.net/gallery/126788863/MECHA", "https://mir-s3-cdn-cf.behance.net/projects/808/ea7320126788863.6134db987eb5b.jpg"], ["Mystery Monolith", "https://www.behance.net/gallery/111310217/Mystery-Monolith", "https://mir-s3-cdn-cf.behance.net/projects/808/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png"], ["The Lost Human", "https://www.behance.net/gallery/100820887/THE-LOST-HUMAN", "https://mir-s3-cdn-cf.behance.net/projects/808/049156100820887.5f1113e54dc9c.png"]];
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const toast=(t,ms=2800)=>{const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),ms);};
+  window.toast=toast;
+
+  /* cursor */
+  const cur=$('#cursor');
+  if(fine){let x=0,y=0,cx=0,cy=0;addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;});(function l(){cx+=(x-cx)*.22;cy+=(y-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(l);})();
+    document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cursor]');cur.classList.toggle('big',!!t);if(t)cur.querySelector('span').textContent=t.dataset.cursor;});}
+
+  /* lanterna do topo */
+  const hero=$('#inicio'),veil=$('#veil');let tx=.6,ty=.45,px=tx,py=ty,auto=true,last=-9e9;
+  if(!fine)$('#hintT').textContent='arraste o dedo para iluminar';
+  hero.addEventListener('mousemove',e=>{const r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width;ty=(e.clientY-r.top)/r.height;auto=false;last=performance.now();});
+  hero.addEventListener('mouseleave',()=>auto=true);
+  hero.addEventListener('touchmove',e=>{const t=e.touches[0],r=hero.getBoundingClientRect();tx=(t.clientX-r.left)/r.width;ty=(t.clientY-r.top)/r.height;last=performance.now();},{passive:true});
+  (function spot(t){if((auto||performance.now()-last>1500)&&!reduce){tx=.5+.34*Math.sin((t||0)/2600);ty=.5+.28*Math.sin((t||0)/1900+1);}px+=(tx-px)*.1;py+=(ty-py)*.1;veil.style.setProperty('--x',(px*100).toFixed(2)+'%');veil.style.setProperty('--y',(py*100).toFixed(2)+'%');
+    const sh=$('#s-hero');if(sh){const hr=hero.getBoundingClientRect(),sr=sh.getBoundingClientRect();sh.classList.toggle('near',Math.hypot(hr.left+px*hr.width-(sr.left+16),hr.top+py*hr.height-(sr.top+16))<130);}
+    requestAnimationFrame(spot);})();
+
+  /* entrada suave */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -5% 0px'});
+  $$('.t,.li').forEach(el=>io.observe(el));
+
+  /* filtros */
+  const fbtns=$$('#filters button');let curF='all';
+  const applyF=f=>{curF=f;fbtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+    $$('.t,.li').forEach(el=>{const cats=(el.dataset.cat||'').split(' ');const show=f==='all'?!el.dataset.extra:cats.includes(f);el.classList.toggle('hide',!show);if(show)el.classList.add('in');});
+    if(document.body.classList.contains('det'))closeDetail(true);
+    const fe=$('#feed');if(fe.getBoundingClientRect().top<0)fe.scrollIntoView({behavior:reduce?'auto':'smooth'});};
+  fbtns.forEach(b=>b.addEventListener('click',()=>applyF(b.dataset.f)));
+  window.applyF=applyF;
+  $$('[data-go-filter]').forEach(b=>b.addEventListener('click',()=>applyF(b.dataset.goFilter)));
+  applyF('all');
+
+  /* grade / lista */
+  const setView=l=>{document.body.classList.toggle('listv',l);$('#vGrid').setAttribute('aria-pressed',!l);$('#vList').setAttribute('aria-pressed',l);$$('.li').forEach(x=>x.classList.add('in'));};
+  $('#vGrid').addEventListener('click',()=>{setView(false);if(document.body.classList.contains('det'))closeDetail();});
+  $('#vList').addEventListener('click',()=>{setView(true);if(document.body.classList.contains('det'))closeDetail();});
+
+  /* detalhe do projeto */
+  const ids=Object.keys(PROJECTS),det=$('#detail');let scrollBack=0;
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function openDetail(id,push=true){const p=PROJECTS[id];if(!p)return;if(!document.body.classList.contains('det'))scrollBack=scrollY;
+    const i=ids.indexOf(id),prev=ids[(i-1+ids.length)%ids.length],next=ids[(i+1)%ids.length];
+    det.innerHTML=`<div class="dhead"><div><span class="k mono">${esc(p.kicker)}</span><h2>${esc(p.title)}</h2></div><div><p>${esc(p.desc)}</p><dl class="facts">${p.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><div class="dacts"><button type="button" class="dbtn" data-back>← Voltar</button>${p.link?`<a class="dbtn pri" href="${p.link}" target="_blank" rel="noopener">${esc(p.linkText||'Ver projeto ↗')}</a>`:''}</div></div></div>
+      <div class="dimgs">${p.imgs.map((s,k)=>`<figure><img src="${s}" alt="${esc(p.title)} — imagem ${k+1}" class="${p.fit||''}" loading="${k?'lazy':'eager'}"></figure>`).join('')}</div>
+      <div class="dnav"><button type="button" class="dbtn" data-p="${prev}">← ${esc(PROJECTS[prev].title)}</button><button type="button" class="dbtn" data-p="${next}">${esc(PROJECTS[next].title)} →</button></div>`;
+    document.body.classList.add('det');if(push)history.pushState({p:id},'','#projeto/'+id);
+    $('#feed').scrollIntoView({behavior:'auto'});window.scrollBy(0,-16);
+    det.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>closeDetail()));
+    det.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.p)));
+    document.dispatchEvent(new CustomEvent('detail',{detail:id}));
+    setTimeout(()=>det.querySelector('h2').focus&&det.querySelector('[data-back]').focus({preventScroll:true}),50);}
+  function closeDetail(silent){document.body.classList.remove('det');det.innerHTML='';if(location.hash.startsWith('#projeto/'))history.pushState({},'',location.pathname+location.search);if(!silent)scrollTo({top:scrollBack,behavior:'auto'});}
+  window.openProject=id=>openDetail(id);
+  addEventListener('popstate',()=>{const m=location.hash.match(/^#projeto\/(.+)$/);if(m)openDetail(m[1],false);else if(document.body.classList.contains('det'))closeDetail();});
+  {const m=location.hash.match(/^#projeto\/(.+)$/);if(m)setTimeout(()=>openDetail(m[1],false),50);}
+
+  /* vídeos */
+  const vm=$('#vmodal'),fr=$('#vframe');let vcur=0,vlast=null;
+  const vload=i=>{vcur=(i+VIDEOS.length)%VIDEOS.length;const [id,t,c]=VIDEOS[vcur];const ig=id.startsWith('ig:');fr.classList.toggle('igf',ig);
+    fr.innerHTML=ig?`<iframe src="https://www.instagram.com/p/${id.slice(3)}/embed/" title="${esc(t)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`:`<iframe src="https://drive.google.com/file/d/${id}/preview" title="${esc(t)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    $('#vT').textContent=t;$('#vC').textContent=c+' · '+(vcur+1)+' de '+VIDEOS.length;document.dispatchEvent(new CustomEvent('video',{detail:vcur}));};
+  const vopen=i=>{vlast=document.activeElement;vload(i);vm.classList.add('open');vm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#vX').focus(),60);};
+  const vclose=()=>{vm.classList.remove('open');vm.setAttribute('aria-hidden','true');fr.innerHTML='';document.body.style.overflow='';if(vlast)vlast.focus();};
+  window.openVideo=vopen;
+  $('#vX').addEventListener('click',vclose);$('#vN').addEventListener('click',()=>vload(vcur+1));$('#vP').addEventListener('click',()=>vload(vcur-1));
+  vm.addEventListener('click',e=>{if(e.target===vm)vclose();});
+
+  /* cliques nos itens */
+  document.addEventListener('click',e=>{if(e.target.closest('.secret'))return;const el=e.target.closest('[data-proj],[data-vid]');if(!el)return;e.preventDefault();if(el.dataset.proj)openDetail(el.dataset.proj);else vopen(+el.dataset.vid);});
+  document.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('[data-proj][role=button],[data-vid][role=button]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click();}});
+
+  /* tilt suave */
+  if(fine&&!reduce)$$('.t:not(.txt)').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(1000px) rotateY(${dx*4}deg) rotateX(${-dy*4}deg)`;});c.addEventListener('mouseleave',()=>c.style.transform='');});
+
+  /* busca */
+  const items=[];
+  Object.entries(PROJECTS).forEach(([id,p])=>items.push({g:'Projetos',t:p.title,d:p.kicker,img:p.imgs[0]&&!p.imgs[0].startsWith('data:')?p.imgs[0]:null,ic:'⭐',k:(p.title+' '+p.kicker+' '+p.desc),go:()=>openDetail(id)}));
+  VIDEOS.forEach(([id,t,c],i)=>items.push({g:'Vídeos',t,d:'Vídeo · '+c,img:id.startsWith('ig:')?null:'https://lh3.googleusercontent.com/d/'+id+'=w200',ic:'📸',k:t+' video vídeo reels instagram '+c+' ab nails',go:()=>vopen(i)}));
+  BEHANCE.forEach(([t,h,i])=>items.push({g:'Arte 3D (Behance)',t,d:'Abre no Behance',img:i.replace('/808/','/202/'),k:t+' 3d arte behance fan art blender',go:()=>window.open(h,'_blank','noopener')}));
+  [['Currículo (PDF)','Experiências, formação e prêmios','📄','curriculo cv pdf',()=>window.open('assets/curriculo-lucas-luz.pdf','_blank','noopener')],['Pedir orçamento','Mande um e-mail','💬','contato orçamento email',()=>$('#ctaMail').click()],['Apoiar o artista (Pix)','Qualquer valor','☕','pix apoio doar',()=>document.getElementById('supBtn').click()]].forEach(([t,d,ic,k,go])=>items.push({g:'Atalhos',t,d,ic,k:t+' '+k,go}));
+  const pal=$('#pal'),inp=$('#palIn'),list=$('#palList');let shown=[],sel=0,plast=null;
+  const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const render=()=>{const q=norm(inp.value.trim());shown=items.filter(it=>!q||q.split(/\s+/).every(w=>norm(it.k).includes(w)));sel=Math.min(sel,Math.max(0,shown.length-1));let g='',h='';
+    shown.forEach((it,i)=>{if(it.g!==g){g=it.g;h+=`<li class="grp" role="presentation">${g}</li>`;}h+=`<li role="option" id="po${i}" data-i="${i}" aria-selected="${i===sel}">${it.img?`<img src="${it.img}" alt="" loading="lazy">`:`<span class="pi">${it.ic||'✦'}</span>`}<span><b>${esc(it.t)}</b><small>${esc(it.d)}</small></span></li>`;});
+    list.innerHTML=h||'<li class="grp">Nada encontrado — tente "jogo", "3D" ou "vídeo"</li>';inp.setAttribute('aria-activedescendant','po'+sel);const el=$('#po'+sel);el&&el.scrollIntoView({block:'nearest'});};
+  const popen=()=>{plast=document.activeElement;pal.classList.add('open');pal.setAttribute('aria-hidden','false');inp.value='';sel=0;render();setTimeout(()=>inp.focus(),30);};
+  const pclose=()=>{pal.classList.remove('open');pal.setAttribute('aria-hidden','true');if(plast)plast.focus();};
+  const choose=i=>{const it=shown[i];if(!it)return;pclose();setTimeout(it.go,60);};
+  $$('[data-open-search]').forEach(b=>b.addEventListener('click',popen));
+  inp.addEventListener('input',()=>{sel=0;render();});
+  inp.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,shown.length-1);render();}if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);render();}if(e.key==='Enter'){e.preventDefault();choose(sel);}});
+  list.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)choose(+li.dataset.i);});
+  pal.addEventListener('click',e=>{if(e.target===pal)pclose();});
+
+  /* teclado global */
+  addEventListener('keydown',e=>{
+    if(pal.classList.contains('open')){if(e.key==='Escape')pclose();return;}
+    if(vm.classList.contains('open')){if(e.key==='Escape')vclose();if(e.key==='ArrowRight')vload(vcur+1);if(e.key==='ArrowLeft')vload(vcur-1);return;}
+    if(e.key==='Escape'&&document.body.classList.contains('det'))closeDetail();
+    if((e.key==='/'||(e.key==='k'&&(e.ctrlKey||e.metaKey)))&&!e.target.closest('input,textarea')){e.preventDefault();popen();}});
+
+  /* apoio */
+  $('#supRow').addEventListener('click',()=>{const b=document.getElementById('supBtn');if(b)b.click();});
+
+  /* filtros grudam no topo no celular */
+  if(matchMedia('(max-width:900px)').matches)$('#filters').classList.add('stick');
+  $('#y').textContent=new Date().getFullYear();
+})();
+</script>
+
+<script>
+/* segredos do mês */
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const now=new Date(),Y=now.getFullYear(),M=now.getMonth();
+  const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][M];
+  const NOMES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const KEY=Y+'-'+String(M+1).padStart(2,'0'),CODE='ACHEI-'+MES+String(Y).slice(2),MONTH=NOMES[M]+' de '+Y,LS='ll-secrets-v5-'+KEY;
+  let h=0;for(const c of 'll5-'+KEY)h=Math.imul(h^c.charCodeAt(0),2654435761);
+  let a=h>>>0;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const pick=arr=>arr[Math.floor(rnd()*arr.length)];
+  const mk=(cls,style)=>{const b=document.createElement('button');b.type='button';b.className='secret'+(cls?' '+cls:'');b.setAttribute('aria-label','Segredo escondido');b.textContent='✦';if(style)b.style.cssText=style;return b;};
+  const G={
+    topo:{hint:'no topo — use a lanterna',mount(){const b=mk('hs',pick(['right:8%;top:22%','left:12%;top:18%','left:46%;bottom:14%','right:22%;bottom:20%']));b.id='s-hero';$('#inicio').appendChild(b);}},
+    bio:{hint:'no texto sobre mim (passe o mouse)',mount(){$('#bio').appendChild(mk('hs','right:12px;top:12px'));}},
+    contato:{hint:'nos meus contatos (passe o mouse)',mount(){$('#rows').appendChild(mk('hs','right:10px;bottom:10px'));}},
+    orcamento:{hint:'no botão de orçamento',mount(){const c=$('#ctaMail');c.style.position='relative';c.appendChild(mk('hs','right:56px;top:50%;margin-top:-16px'));}},
+    trabalho:{hint:'em um dos trabalhos (passe o mouse)',mount(){const ts=$$('.t:not(.txt)[data-proj]');pick(ts).appendChild(mk('hs',pick(['left:14px;top:14px','right:14px;top:14px'])));}},
+    texto:{hint:'em um dos cards de texto',mount(){pick($$('.t.txt')).appendChild(mk('hs','right:16px;top:16px'));}},
+    projeto:{hint:'dentro de um projeto aberto',mount(){const id=pick(Object.keys(PROJECTS));document.addEventListener('detail',e=>{if(e.detail!==id)return;const d=$('.dhead');if(!d||d.querySelector('.secret'))return;d.style.position='relative';d.appendChild(mk('',(found.has(this.n)?'':'')+'right:4px;top:4px')).dataset.secret=this.n;restore();});}},
+    video:{hint:'no player de um dos vídeos',mount(){const i=Math.floor(rnd()*VIDEOS.length);document.addEventListener('video',e=>{const old=$('.vside .secret');if(old)old.remove();if(e.detail!==i)return;const b=mk('','position:relative;align-self:flex-start');b.dataset.secret=this.n;$('.vside').appendChild(b);restore();});}},
+    lista:{hint:'na visualização em lista',mount(){pick($$('.li')).appendChild(mk('hs','right:44px;top:50%;margin-top:-16px'));}}
+  };
+  const keys=Object.keys(G);for(let i=keys.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]];}
+  const chosen=keys.slice(0,5);const found=new Set();
+  chosen.forEach((k,i)=>{G[k].n=String(i+1);const before=$$('.secret').length;G[k].mount.call(G[k]);const after=$$('.secret');if(after.length>before)after[after.length-1].dataset.secret=String(i+1);});
+  const restore=()=>{$$('.secret').forEach(b=>{if(found.has(b.dataset.secret)){b.classList.add('found');b.textContent='✓';}});};
+  const prize=$('#prize');
+  const mailWith=()=>'mailto:lucasluz.artzi@gmail.com?subject='+encodeURIComponent('Projeto via portfólio — código '+CODE)+'&body='+encodeURIComponent('Oi, Lucas! Achei os 5 segredos do seu portfólio e quero usar o código '+CODE+' (5% de desconto no primeiro projeto).\n\nProjeto:\nPrazo:\nOrçamento:\n');
+  $('#prCode').textContent=CODE;$('#prValid').textContent='Válido para o primeiro projeto de cada cliente · código de '+MONTH+'.';
+  function win(show){document.body.classList.add('won');$('#prMail').href=mailWith();$('#ctaMail').href=mailWith();if(show){prize.classList.add('open');prize.setAttribute('aria-hidden','false');burst(200);setTimeout(()=>$('#prCopy').focus(),60);}}
+  const closePrize=()=>{prize.classList.remove('open');prize.setAttribute('aria-hidden','true');};
+  $('#prX').addEventListener('click',closePrize);prize.addEventListener('click',e=>{if(e.target===prize)closePrize();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&prize.classList.contains('open'))closePrize();});
+  $('#prCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CODE);toast('Código copiado! 🎁');}catch(_){toast('Seu código: '+CODE);}});
+  document.addEventListener('click',e=>{const b=e.target.closest('.secret');if(!b)return;e.stopPropagation();e.preventDefault();const n=b.dataset.secret;if(!n||found.has(n))return;found.add(n);restore();$('#huntN').textContent=found.size;
+    try{localStorage.setItem(LS,JSON.stringify([...found]));}catch(_){}
+    if(found.size===5)win(true);else toast(`Segredo ${found.size}/5 encontrado! ✦ Faltam ${5-found.size} para os 5% de desconto 🎁`);},true);
+  try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(n=>found.add(n));restore();$('#huntN').textContent=found.size;if(found.size===5)win(false);}catch(_){}
+  $('#hunt').addEventListener('click',()=>toast('Pistas de '+MONTH+': '+chosen.map(k=>G[k].hint).join(' · ')+' 😉',7000));
+
+  /* confete */
+  const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],run=false;
+  function burst(n=160){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#9D4EDD','#C77DFF','#FFE08A','#7B2FD0','#E9DCF7'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:Math.random()*8+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],l:120+Math.random()*60});if(!run){run=true;tick();}}
+  function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height);}}
+  window.burst=burst;
+  const fin=$('#final');if(fin){let done=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done&&!document.body.classList.contains('det')){done=true;burst(90);}}),{threshold:.6}).observe(fin);}
+})();
+</script>
+<button class="sup-fab" type="button" id="supBtn" aria-haspopup="dialog" aria-controls="sup" aria-expanded="false"><span class="cup" aria-hidden="true">☕</span>Apoiar o artista</button>
+<div class="sup-back" id="supBack"></div>
+<div class="sup" id="sup" role="dialog" aria-modal="true" aria-labelledby="supT">
+  <button class="x" type="button" id="supX" aria-label="Fechar">✕</button>
+  <h2 id="supT">Apoie o artista ✦</h2>
+  <p class="lead">Curtiu meu trabalho? Qualquer valor ajuda a manter os projetos e o jogo saindo do papel.</p>
+  <div class="amts" role="group" aria-label="Valores sugeridos">
+    <button class="amt" type="button" data-v="5" aria-pressed="false">R$5</button>
+    <button class="amt" type="button" data-v="10" aria-pressed="true">R$10</button>
+    <button class="amt" type="button" data-v="25" aria-pressed="false">R$25</button>
+    <button class="amt" type="button" data-v="50" aria-pressed="false">R$50</button>
+  </div>
+  <label class="custom"><span>R$</span><input id="supVal" inputmode="decimal" placeholder="Outro valor" aria-label="Digite qualquer valor"></label>
+  <div class="qrbox">
+    <div class="qr" id="qr" aria-label="QR Code Pix" role="img"></div>
+    <div><b id="supShow">R$ 10,00</b><small>Escaneie no app do seu banco ou copie o código abaixo.</small></div>
+  </div>
+  <button class="btn purple" type="button" id="supCopy">Copiar Pix copia e cola</button>
+  <p class="key">Chave Pix (celular): (48) 99950-0572 · Lucas Luz</p>
+  <p class="thanks">valeu demais! 💜</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+(()=>{
+  const KEY='+5548999500572',NAME='LUCAS LUZ',CITY='FLORIANOPOLIS';
+  const f=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+  const crc=str=>{let c=0xFFFF;for(let i=0;i<str.length;i++){c^=str.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF;}return c.toString(16).toUpperCase().padStart(4,'0');};
+  const payload=v=>{let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',KEY))+f('52','0000')+f('53','986');if(v>0)p+=f('54',v.toFixed(2));p+=f('58','BR')+f('59',NAME)+f('60',CITY)+f('62',f('05','***'))+'6304';return p+crc(p);};
+  const $=id=>document.getElementById(id);
+  const btn=$('supBtn'),box=$('sup'),back=$('supBack'),val=$('supVal'),amts=[...document.querySelectorAll('.amt')];
+  let v=10,last=null;
+  const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+  const render=()=>{
+    $('supShow').textContent=v>0?brl(v):'Valor livre';
+    const el=$('qr');
+    if(window.qrcode){const q=qrcode(0,'M');q.addData(payload(v));q.make();el.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});}
+    else{el.textContent='QR carregando…';}
+  };
+  const open=o=>{box.classList.toggle('open',o);back.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){last=document.activeElement;render();setTimeout(()=>amts[1].focus(),60);}else if(last)last.focus();};
+  btn.addEventListener('click',()=>open(!box.classList.contains('open')));
+  $('supX').addEventListener('click',()=>open(false));
+  back.addEventListener('click',()=>open(false));
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('open'))open(false);});
+  amts.forEach(a=>a.addEventListener('click',()=>{amts.forEach(x=>x.setAttribute('aria-pressed',x===a));v=+a.dataset.v;val.value='';render();}));
+  val.addEventListener('input',()=>{const n=parseFloat(val.value.replace(/[^\d,\.]/g,'').replace(/\./g,'').replace(',','.'));amts.forEach(x=>x.setAttribute('aria-pressed','false'));v=isFinite(n)&&n>0?Math.round(n*100)/100:0;render();});
+  $('supCopy').addEventListener('click',async()=>{const t=$('toast');try{await navigator.clipboard.writeText(payload(v));t.textContent='Pix copiado! Cole no app do banco 💜';}catch(e){t.textContent='Não deu para copiar — use o QR Code';}t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);});
+  addEventListener('load',()=>{if(box.classList.contains('open'))render();});
+})();
+</script>
+
+</body>
+</html>
