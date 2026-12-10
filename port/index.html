@@ -407,8 +407,9 @@ body.won .hunt{background:var(--mint)}
 .reel.ig:hover .igbig{transform:scale(1.15) rotate(-8deg)}
 .reel.ig .rplay{top:58%}
 .reel.ig .rinfo{transform:none;opacity:1}
-.vframe.igf{background:#fff;aspect-ratio:auto;width:min(420px,calc(100vw - 32px));height:min(86svh,800px)}
-.vframe.igf iframe{background:#fff}
+.vframe{position:relative}
+.vframe.igf{background:#000}
+.vframe.igf iframe{position:absolute;left:-21.111%;top:-54px;width:142.222%;height:calc(100% + 320px);max-width:none}
 
 .vmodal{position:fixed;inset:0;z-index:360;display:grid;place-items:center;padding:16px;background:rgba(20,7,46,.75);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:.3s}
 .vmodal.open{opacity:1;visibility:visible}
