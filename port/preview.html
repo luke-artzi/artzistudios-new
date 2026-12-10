@@ -1085,7 +1085,7 @@ const start=async()=>{
   const gl=new GLTFLoader();gl.setDRACOLoader(dl);
   const g=await gl.loadAsync('assets/busto.glb');const m=g.scene;
   const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
-  m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(2.1/size.y);sc.add(piv);
+  m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(1.55/size.y);piv.position.y=-.08;sc.add(piv);
   m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;}});
   const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.75?5.4:4.2;cam.updateProjectionMatrix();};
   fit();addEventListener('resize',fit);
@@ -1093,7 +1093,7 @@ const start=async()=>{
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);},{threshold:0}).observe(cv);
   addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);},{passive:true});
   function loop(t){raf=0;if(!vis||document.hidden)return;const dt=Math.min(50,last?t-last:16);last=t;
-    if(!reduce)piv.rotation.y+=dt*.00045;mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.x=my*.18;piv.position.x=mx*.08;
+    if(!reduce)piv.rotation.y+=dt*.00045;mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.x=my*.15;piv.position.x=mx*.06;
     r.render(sc,cam);raf=requestAnimationFrame(loop);}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf){last=0;raf=requestAnimationFrame(loop);}});
   r.render(sc,cam);cv.classList.add('on');raf=requestAnimationFrame(loop);
