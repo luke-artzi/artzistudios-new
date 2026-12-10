@@ -850,6 +850,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
     const r0=rng(hash(9,9,9,salt*31));const groups={};l.forEach(it=>{const k=group==='type'?it.cat:'_';(groups[k]=groups[k]||[]).push(it);});
     const weave=arr=>{const by={};arr.forEach(it=>(by[it.g]=by[it.g]||[]).push(it));const qs=Object.values(by).sort(()=>r0()-.5);const out=[];let added=true;while(added){added=false;qs.forEach(q=>{if(q.length){out.push(q.shift());added=true;}});}return out;};
     list=Object.keys(groups).sort().flatMap(k=>weave(groups[k]));
+    {const vs=list.filter(it=>it.vid),rest=list.filter(it=>!it.vid);if(vs.length&&rest.length&&media==='all'){const step=rest.length/vs.length,out=[];let vi=0;rest.forEach((it,i)=>{out.push(it);while(vi<vs.length&&(vi+1)*step<=i+1)out.push(vs[vi++]);});while(vi<vs.length)out.push(vs[vi++]);list=out;}}
     /* bloco de blocos sem repetição: cada pedaço do espaço recebe uma janela diferente da lista */
     const W=Math.max(1,Math.floor(list.length/Math.min(PER,list.length)));BZ=W>=16?4:W>=6?2:1;BY=W>=36?3:W>=4?2:1;BX=Math.max(1,Math.floor(W/(BY*BZ)));
     perm=[...Array(BX*BY*BZ).keys()].sort(()=>r0()-.5);chunks=new Map();
