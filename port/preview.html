@@ -572,7 +572,7 @@ body.in3d .pal{z-index:530}
 <div class="sp-count" id="spCount"></div>
 <div class="sp-panel" id="spPanel" role="dialog" aria-label="Filtrar trabalhos">
   <small>Agrupar</small><div class="sp-row" data-row="group"><button type="button" data-v="project" aria-pressed="false">Por projeto</button><button type="button" data-v="type" aria-pressed="true">Por tipo</button></div>
-  <small>Mídia</small><div class="sp-row" data-row="media"><button type="button" data-v="all" aria-pressed="false">Tudo</button><button type="button" data-v="img" aria-pressed="true">Imagens</button><button type="button" data-v="vid" aria-pressed="false">Vídeos</button></div>
+  <small>Mídia</small><div class="sp-row" data-row="media"><button type="button" data-v="all" aria-pressed="true">Tudo</button><button type="button" data-v="img" aria-pressed="false">Imagens</button><button type="button" data-v="vid" aria-pressed="false">Vídeos</button></div>
   <small>Área</small><div class="sp-row" data-row="cat"><button type="button" data-v="all" aria-pressed="true">Tudo</button><button type="button" data-v="jogos" aria-pressed="false">Jogos</button><button type="button" data-v="video" aria-pressed="false">Vídeo</button><button type="button" data-v="3d" aria-pressed="false">3D</button><button type="button" data-v="design" aria-pressed="false">Design</button><button type="button" data-v="foto" aria-pressed="false">Foto</button><button type="button" data-v="web" aria-pressed="false">Web</button></div>
 </div>
 <div class="sp-dock" id="spUi" hidden>
@@ -844,9 +844,9 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
   const hash=(a,b,c,s)=>{let h=Math.imul(a|0,73856093)^Math.imul(b|0,19349663)^Math.imul(c|0,83492791)^s;h=Math.imul(h^h>>>16,2146121005);h=Math.imul(h^h>>>15,2221713035);return (h^h>>>16)>>>0;};
   const rng=s=>()=>{s=s+1831565813>>>0;let e=s;e=Math.imul(e^e>>>15,e|1);e^=e+Math.imul(e^e>>>7,e|61);return ((e^e>>>14)>>>0)/4294967296;};
   /* estado: agrupamento e filtros */
-  let group='type',media='img',cat='all',salt=1,list=[],chunks=new Map(),BX=1,BY=1,BZ=1,perm=[0];
+  let group='type',media='all',cat='all',salt=1,list=[],chunks=new Map(),BX=1,BY=1,BZ=1,perm=[0];
   function rebuildList(){let l=all.filter(it=>(media==='all'||(media==='vid')===!!it.vid)&&(cat==='all'||it.cat===cat)&&!it.dark);
-    const per={},seenS=new Set();l=l.filter(it=>{if(it.src){const k=it.src.replace(/[?#].*$/,'').split('/').pop().split('_')[0];if(seenS.has(k))return false;seenS.add(k);}per[it.g]=(per[it.g]||0)+1;return per[it.g]<=30;});
+    const per={},seenS=new Set();l=l.filter(it=>{if(it.src){const k=/myportfolio/.test(it.src)?it.src.split('/').pop().split('_')[0]:it.src.replace(/\?h=.*$/,'');if(seenS.has(k))return false;seenS.add(k);}per[it.g]=(per[it.g]||0)+1;return per[it.g]<=30;});
     const r0=rng(hash(9,9,9,salt*31));const groups={};l.forEach(it=>{const k=group==='type'?it.cat:'_';(groups[k]=groups[k]||[]).push(it);});
     const weave=arr=>{const by={};arr.forEach(it=>(by[it.g]=by[it.g]||[]).push(it));const qs=Object.values(by).sort(()=>r0()-.5);const out=[];let added=true;while(added){added=false;qs.forEach(q=>{if(q.length){out.push(q.shift());added=true;}});}return out;};
     list=Object.keys(groups).sort().flatMap(k=>weave(groups[k]));
