@@ -555,6 +555,7 @@ body.ingrid .pal{z-index:530}
   .ctrl svg{width:15px;height:15px}
 }
 /* filtros inteligentes */
+.layout>*,.side,.filters{min-width:0;max-width:100%}
 .filters{position:relative}
 .filters .fx{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;background:var(--ink);box-shadow:0 8px 18px -8px rgba(20,7,46,.7);pointer-events:none;z-index:0;opacity:0;transition:transform .5s cubic-bezier(.3,1.35,.4,1),width .5s cubic-bezier(.3,1.35,.4,1),height .3s,opacity .3s}
 .filters.ready .fx{opacity:1}
@@ -1085,7 +1086,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
   const count=f=>[...grid.querySelectorAll('.t')].filter(t=>!t.classList.contains('hide')).length;
   const say=f=>{const n=count(f);res.innerHTML=f==='all'?`<b>${n}</b> trabalhos em destaque · escolha uma área`:`<b>${n}</b> ${NAMES[f]||'trabalhos'}`;};
   const orig=window.applyF;
-  window.applyF=f=>{orig(f);requestAnimationFrame(()=>{move();say(f);sync(f);});try{const u=new URL(location);if(!location.hash.startsWith('#projeto/')){if(f==='all')u.hash='';else u.hash='f='+f;history.replaceState(history.state,'',u);}}catch(e){}};
+  window.applyF=f=>{orig(f);btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));requestAnimationFrame(()=>{move();say(f);sync(f);});try{const u=new URL(location);if(!location.hash.startsWith('#projeto/')){if(f==='all')u.hash='';else u.hash='f='+f;history.replaceState(history.state,'',u);}}catch(e){}};
   btns.forEach(b=>{const nb=b.cloneNode(true);b.replaceWith(nb);});btns=[...box.querySelectorAll('button')];
   btns.forEach(b=>b.addEventListener('click',()=>window.applyF(b.dataset.f)));
   /* setas do teclado entre as opções */
