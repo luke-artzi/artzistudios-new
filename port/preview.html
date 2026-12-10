@@ -411,6 +411,33 @@ kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(-
 .pbx .foot{padding:10px 16px;border-top:1.5px solid var(--line);font:500 12px var(--body);color:var(--muted)}
 
 
+
+/* controle estilo vidro */
+.ctrl{top:18px;right:18px;gap:6px;padding:6px;background:rgba(235,233,240,.55);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 30px -10px rgba(20,7,46,.35),inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.ctrl button{width:48px;height:48px;color:#1a1a1a}
+.ctrl button svg{width:20px;height:20px}
+.ctrl button:hover{background:rgba(255,255,255,.55)}
+.ctrl button[aria-pressed="true"]{background:#111;color:#fff;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
+/* modo 3D */
+.space{position:fixed;inset:0;z-index:400;background:#fff;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .4s;cursor:grab;touch-action:none}
+.space.open{opacity:1;visibility:visible}
+.space.drag{cursor:grabbing}
+.space .scene{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;perspective:1400px}
+.space .cam{position:absolute;transform-style:preserve-3d}
+.sc{position:absolute;left:0;top:0;transform-style:preserve-3d;border-radius:10px;overflow:hidden;background:#eee;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);cursor:pointer;backface-visibility:hidden;transition:box-shadow .2s}
+.sc img{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.sc.ig{background:linear-gradient(160deg,#9D4EDD,#7B2FD0 55%,#14072E)}
+.sc.ig::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:28px}
+.sc:hover{box-shadow:0 0 0 3px var(--violet),0 20px 40px -10px rgba(0,0,0,.4)}
+.sp-tip{position:fixed;z-index:410;pointer-events:none;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.95);box-shadow:0 8px 24px -8px rgba(0,0,0,.3);font:600 14px var(--head);color:var(--ink);opacity:0;transition:opacity .15s;white-space:nowrap}
+.sp-ui{position:fixed;right:18px;bottom:18px;z-index:410;display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(235,233,240,.6);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 30px -10px rgba(20,7,46,.35)}
+.sp-ui button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;font:700 18px var(--body);color:#1a1a1a}
+.sp-ui button:hover{background:rgba(255,255,255,.7)}
+.sp-ui svg{width:18px;height:18px}
+.sp-help{position:fixed;left:18px;bottom:18px;z-index:410;padding:10px 14px;border-radius:14px;background:rgba(235,233,240,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font:500 13px var(--body);color:#3B3350}
+body.in3d{overflow:hidden}
+body.in3d .ctrl{z-index:420}
+
 .sup-fab{display:none!important}
 </style>
 </head>
@@ -418,10 +445,10 @@ kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(-
 <a class="skip" href="#feed">Pular para os trabalhos</a>
 <div class="cursor" id="cursor" aria-hidden="true"><span>Ver</span></div>
 
-<div class="ctrl" role="toolbar" aria-label="Visualização">
-  <button type="button" id="vGrid" aria-pressed="true" aria-label="Ver em grade"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></button>
-  <button type="button" id="vList" aria-pressed="false" aria-label="Ver em lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <button type="button" data-open-search aria-label="Buscar no portfólio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+<div class="ctrl" role="toolbar" aria-label="Modo de visualização">
+  <button type="button" id="vList" aria-pressed="false" aria-label="Lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
+  <button type="button" id="vGrid" aria-pressed="true" aria-label="Grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/></svg></button>
+  <button type="button" id="v3d" aria-pressed="false" aria-label="3D"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></button>
 </div>
 
 <header class="hero" id="inicio" aria-label="Destaques">
@@ -444,6 +471,7 @@ kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(-
       <a href="https://www.behance.net/lukrtzi" target="_blank" rel="noopener"><span>Behance ↗</span><span>lukrtzi</span></a>
       <a href="https://www.linkedin.com/in/lukeartzi" target="_blank" rel="noopener"><span>LinkedIn ↗</span><span>lukeartzi</span></a>
       <a href="assets/curriculo-lucas-luz.pdf" target="_blank" rel="noopener"><span>Currículo ↗</span><span>PDF · 2 páginas</span></a>
+      <button type="button" data-open-search><span>Buscar no portfólio ↗</span><span>atalho: /</span></button>
       <button type="button" id="supRow"><span>Apoiar o artista ↗</span><span>Pix, qualquer valor</span></button>
     </nav>
     <div class="card filters" role="group" aria-label="Filtrar trabalhos" id="filters">
@@ -470,6 +498,10 @@ kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(-
 <div class="vmodal" id="vmodal" aria-hidden="true"><div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vT"><div class="vframe" id="vframe"></div><div class="vside"><b id="vT"></b><small id="vC"></small><button type="button" id="vP">← Anterior</button><button type="button" id="vN">Próximo →</button><button type="button" id="vX">Fechar ✕</button></div></div></div>
 <div class="pal" id="pal" aria-hidden="true"><div class="pbx" role="dialog" aria-modal="true" aria-label="Buscar no portfólio"><input id="palIn" type="search" placeholder="Busque: jogo, vídeo, 3D, currículo…" aria-label="Buscar" autocomplete="off" role="combobox" aria-controls="palList" aria-expanded="true"><ul class="pres" id="palList" role="listbox"></ul><div class="foot">↑↓ para navegar · Enter para abrir · Esc para fechar</div></div></div>
 <div class="prize" id="prize" aria-hidden="true"><div class="pzb" role="dialog" aria-modal="true" aria-labelledby="prT"><button class="x" type="button" id="prX" aria-label="Fechar">✕</button><span class="big">5% OFF</span><h2 id="prT">Você achou os 5 segredos! 🎉</h2><p>Ganhou <b>5% de desconto no seu primeiro projeto</b> comigo. É só mencionar o código ao pedir o orçamento.</p><div class="code"><b id="prCode"></b><button type="button" id="prCopy">Copiar</button></div><a class="dbtn pri" id="prMail" href="#">Pedir orçamento com desconto</a><small id="prValid"></small></div></div>
+<div class="space" id="space" aria-hidden="true" aria-label="Visualização 3D dos trabalhos"><div class="scene" id="scene"><div class="cam" id="cam"></div></div></div>
+<div class="sp-tip" id="spTip"></div>
+<div class="sp-ui" id="spUi" hidden><button type="button" id="spIn" aria-label="Aproximar">+</button><button type="button" id="spOut" aria-label="Afastar">−</button><button type="button" data-open-search aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button type="button" id="spFs" aria-label="Tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div class="sp-help" id="spHelp" hidden>Arraste para girar · role para aproximar · clique para abrir</div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -513,11 +545,13 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   $$('[data-go-filter]').forEach(b=>b.addEventListener('click',()=>applyF(b.dataset.goFilter)));
   applyF('all');
 
-  /* grade / lista */
-  const setView=l=>{document.body.classList.toggle('listv',l);$('#vGrid').setAttribute('aria-pressed',!l);$('#vList').setAttribute('aria-pressed',l);$$('.li').forEach(x=>x.classList.add('in'));};
-  $('#vGrid').addEventListener('click',()=>{setView(false);if(document.body.classList.contains('det'))closeDetail();});
-  $('#vList').addEventListener('click',()=>{setView(true);if(document.body.classList.contains('det'))closeDetail();});
-
+  /* lista / grade / 3D */
+  const modeBtns={list:$('#vList'),grid:$('#vGrid'),'3d':$('#v3d')};
+  const setMode=m=>{Object.entries(modeBtns).forEach(([k,b])=>b.setAttribute('aria-pressed',k===m));document.body.classList.toggle('listv',m==='list');$$('.li').forEach(x=>x.classList.add('in'));
+    if(m==='3d')window.open3D&&window.open3D();else window.close3D&&window.close3D();
+    if(m!=='3d'&&document.body.classList.contains('det'))closeDetail();};
+  window.setMode=setMode;
+  Object.entries(modeBtns).forEach(([k,b])=>b.addEventListener('click',()=>setMode(k)));
   /* detalhe do projeto */
   const ids=Object.keys(PROJECTS),det=$('#detail');let scrollBack=0;
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -690,5 +724,48 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
 })();
 </script>
 
+<script>
+(()=>{
+  const $=s=>document.querySelector(s);
+  const sp=$('#space'),cam=$('#cam'),tip=$('#spTip'),ui=$('#spUi'),help=$('#spHelp');
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const L=(i,w)=>`https://lh3.googleusercontent.com/d/${i}=w${w}`;
+  const items=[];
+  Object.entries(PROJECTS).forEach(([id,p])=>p.imgs.forEach((src,k)=>{if(!src.startsWith('data:'))items.push({t:p.title,src,ratio:p.fit==='contain'?1:1.5,go:()=>{setMode('grid');window.openProject(id);}});}));
+  VIDEOS.forEach(([id,t,c],i)=>items.push({t,src:id.startsWith('ig:')?null:L(id,360),ratio:.5625,ig:id.startsWith('ig:'),go:()=>window.openVideo(i)}));
+  BEHANCE.forEach(([t,h,i])=>items.push({t,src:i.replace('/808/','/404/'),ratio:1.28,go:()=>window.open(h,'_blank','noopener')}));
+  let built=false,rx=-8,ry=0,vx=0,vy=.04,zoom=0,open=false,raf=0;
+  let h=7;const rnd=()=>{h=(h*16807)%2147483647;return h/2147483647;};
+  function build(){if(built)return;built=true;const N=items.length;
+    items.forEach((it,i)=>{const el=document.createElement('div');el.className='sc'+(it.ig?' ig':'');
+      const w=Math.round(110+rnd()*90),hh=Math.round(w/it.ratio);el.style.width=w+'px';el.style.height=hh+'px';
+      const phi=Math.acos(1-2*(i+.5)/N),th=Math.PI*(1+Math.sqrt(5))*i,R=520+rnd()*380;
+      const x=R*Math.sin(phi)*Math.cos(th),y=R*Math.cos(phi)*.75,z=R*Math.sin(phi)*Math.sin(th);
+      el.dataset.p=`translate3d(${(x-w/2).toFixed(0)}px,${(y-hh/2).toFixed(0)}px,${z.toFixed(0)}px)`;
+      el._pos={x,y,z};
+      if(it.src){const im=document.createElement('img');im.src=it.src;im.alt='';im.loading='lazy';im.decoding='async';el.appendChild(im);}
+      el.addEventListener('mouseenter',()=>{tip.textContent=it.t;tip.style.opacity=1;});
+      el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+      el.addEventListener('click',e=>{if(moved)return;close3D();setTimeout(it.go,80);});
+      it.el=el;cam.appendChild(el);});}
+  function frame(){if(!open)return;if(!dragging){ry+=vy;rx+=vx;vx*=.95;vy=vy*.98+.04*.02;}rx=Math.max(-60,Math.min(60,rx));
+    cam.style.transform=`translateZ(${zoom}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    items.forEach(it=>{it.el.style.transform=it.el.dataset.p+` rotateY(${-ry}deg) rotateX(${-rx}deg)`;});
+    raf=requestAnimationFrame(frame);}
+  let dragging=false,moved=false,sx=0,sy=0,lx=0,ly=0;
+  sp.addEventListener('pointerdown',e=>{dragging=true;moved=false;sx=lx=e.clientX;sy=ly=e.clientY;sp.classList.add('drag');sp.setPointerCapture(e.pointerId);});
+  sp.addEventListener('pointermove',e=>{tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';if(!dragging)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>6)moved=true;ry+=dx*.18;rx-=dy*.18;vy=dx*.03;vx=-dy*.03;});
+  const up=()=>{dragging=false;sp.classList.remove('drag');};
+  sp.addEventListener('pointerup',up);sp.addEventListener('pointercancel',up);
+  sp.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(-900,Math.min(900,zoom-e.deltaY*.8));},{passive:false});
+  $('#spIn').addEventListener('click',()=>zoom=Math.min(900,zoom+220));
+  $('#spOut').addEventListener('click',()=>zoom=Math.max(-900,zoom-220));
+  $('#spFs').addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();});
+  window.open3D=()=>{build();open=true;sp.classList.add('open');sp.setAttribute('aria-hidden','false');ui.hidden=false;help.hidden=false;document.body.classList.add('in3d');cancelAnimationFrame(raf);frame();};
+  window.close3D=()=>{if(!open)return;open=false;sp.classList.remove('open');sp.setAttribute('aria-hidden','true');ui.hidden=true;help.hidden=true;tip.style.opacity=0;document.body.classList.remove('in3d');cancelAnimationFrame(raf);
+    ['vList','v3d'].forEach(id=>document.getElementById(id).setAttribute('aria-pressed','false'));document.getElementById('vGrid').setAttribute('aria-pressed',!document.body.classList.contains('listv'));if(document.body.classList.contains('listv'))document.getElementById('vList').setAttribute('aria-pressed','true');};
+  addEventListener('keydown',e=>{if(open&&e.key==='Escape'&&!document.querySelector('.pal.open'))setMode('grid');});
+})();
+</script>
 </body>
 </html>
