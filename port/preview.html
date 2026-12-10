@@ -785,7 +785,7 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
   const sp=$('#space'),cam=$('#cam'),tip=$('#spTip'),ui=$('#spUi'),help=$('#spHelp'),panel=$('#spPanel'),cnt=$('#spCount');
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,mob=innerWidth<700;
-  const F=1000,NEAR=-760,FAR=mob?2200:2600,CH={x:1500,y:1150,z:1250},PER=mob?9:11,SC=mob?.72:1;
+  const F=1000,NEAR=-760,FAR=mob?2200:2600,CH=mob?{x:800,y:1000,z:950}:{x:1500,y:1150,z:1250},PER=mob?9:11,SC=mob?.72:1;
   const L=(i,w)=>`https://lh3.googleusercontent.com/d/${i}=w${w}`;
   const PCAT={beyond:'jogos',mca:'jogos',craft:'jogos',games:'jogos',soze:'3d',natu:'3d',st:'design',royal:'design',jp:'design',prompter:'web'};
   const CATN={jogos:'Jogos',video:'Vídeo','3d':'3D',design:'Design',web:'Web'};
