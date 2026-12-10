@@ -526,6 +526,8 @@ body.ingrid{overflow:hidden}
 body.ingrid .ctrl{z-index:420}
 body.ingrid .pal{z-index:530}
 @media (max-width:700px){.gzoom{right:10px}.gzoom input{height:110px}}
+.bust{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(78vh,720px,100%);height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.bust.on{opacity:1}
 body.in3d{overflow:hidden}
 body.in3d .ctrl{z-index:420}
 body.in3d .pal{z-index:530}
@@ -545,7 +547,7 @@ body.in3d .pal{z-index:530}
 
 <header class="hero" id="inicio" aria-label="Destaques">
   <div class="mosaic" aria-hidden="true"><img src="https://magia.games/assets/mca/mca-1-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/049156100820887.5f1113e54dc9c.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/magiacraft-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/cafemagia-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/85d972126788953.6134dbf31f833.png" alt="" loading="lazy"><img src="https://artzistudios.com/assets/village.jpg" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/kart-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ea7320126788863.6134db987eb5b.jpg" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png" alt="" loading="lazy"><img src="https://magia.games/assets/mca/mca-3-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/b7417c140128707.Y3JvcCwxODIzLDE0MjYsMTAwMiwxMDQ3.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/287a02126788869.6134dba3b62c5.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/2df069131187379.Y3JvcCwxMTk2LDkzNSw2NDIsMA.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/snake-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/acc9c7126788959.Y3JvcCwyNzYxLDIxNjAsNTY3LDA.png" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1HrtyGPCtSx_2L_xYZHJHvrlF4smLy2D2=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/7fb5f7147914553.Y3JvcCwyNzMzLDIxMzcsMCwxMw.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/064da5126788901.6134dbc5a3f47.png" alt="" loading="lazy"><img src="https://magia.games/assets/mca/mca-1-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/049156100820887.5f1113e54dc9c.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/magiacraft-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/74604c126788975.Y3JvcCwxMzgwLDEwODAsMzQ1LDA.png" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ED4x3ur4noDCJ8WoA_hokzMoUq14MmRk=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/312ce5127744385.Y3JvcCwxMzgwLDEwODAsMjYzLDA.png" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ab7dca111310217.Y3JvcCwzOTk5LDMxMjgsMCw4NjE.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/cafemagia-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/85d972126788953.6134dbf31f833.png" alt="" loading="lazy"><img src="https://artzistudios.com/assets/village.jpg" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/1fed37147402053.Y3JvcCwyMTE2LDE2NTUsNTM0LDc5MA.png" alt="" loading="lazy"><img src="https://magia.games/assets/hero/kart-sm.webp" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/ea7320126788863.6134db987eb5b.jpg" alt="" loading="lazy"><img src="https://lh3.googleusercontent.com/d/1ausftQv8Rqa1nUUccb4Ut1ZHKz0jCHqC=w400" alt="" loading="lazy"><img src="https://mir-s3-cdn-cf.behance.net/projects/808/3116ae144326141.Y3JvcCwxNzUyLDEzNzEsMTI0MCw5Mjg.png" alt="" loading="lazy"><img src="https://magia.games/assets/mca/mca-3-sm.webp" alt="" loading="lazy"></div>
-  <div class="veil" id="veil" aria-hidden="true"></div>
+  <div class="veil" id="veil" aria-hidden="true"></div><canvas class="bust" id="bust" aria-label="Modelo 3D do Lucas Luz girando" role="img"></canvas>
   <div class="mark"><i aria-hidden="true">ll</i><span>Lucas Luz · Luke Artzi</span></div>
   <div class="hint" aria-hidden="true"><span id="hintT">passe o mouse para iluminar</span><b></b></div>
 </header>
@@ -1062,6 +1064,41 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
     cnt.classList.toggle('on',st.cat!=='all');};
   window.closeGrid=()=>{if(!open)return;open=false;gv.classList.remove('open');gv.setAttribute('aria-hidden','true');dock.hidden=true;zb.hidden=true;tip.classList.remove('on');panel.classList.remove('open');cnt.classList.remove('on');document.body.classList.remove('ingrid');cancelAnimationFrame(raf);};
 })();
+</script>
+<script type="module">
+/* busto 3D do Lucas: leve (≈0,5 MB, Draco + WebP), gira sozinho e só desenha quando a capa está visível */
+const cv=document.getElementById('bust');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const start=async()=>{
+  const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const {GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js');
+  const {DRACOLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/DRACOLoader.js');
+  const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});
+  r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,4.2);
+  sc.add(new THREE.HemisphereLight(0xffffff,0x2a1446,1.3));
+  const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(2,2.5,3);sc.add(key);
+  const rim=new THREE.DirectionalLight(0xb66dff,3.2);rim.position.set(-3,1.5,-2.5);sc.add(rim);
+  const rim2=new THREE.DirectionalLight(0x9d4edd,1.6);rim2.position.set(3,-1,-2);sc.add(rim2);
+  const dl=new DRACOLoader();dl.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+  const gl=new GLTFLoader();gl.setDRACOLoader(dl);
+  const g=await gl.loadAsync('assets/busto.glb');const m=g.scene;
+  const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
+  m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(2.1/size.y);sc.add(piv);
+  m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;}});
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<.75?5.4:4.2;cam.updateProjectionMatrix();};
+  fit();addEventListener('resize',fit);
+  let vis=true,mx=0,my=0,tx=0,ty=0,raf=0,last=0;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);},{threshold:0}).observe(cv);
+  addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);},{passive:true});
+  function loop(t){raf=0;if(!vis||document.hidden)return;const dt=Math.min(50,last?t-last:16);last=t;
+    if(!reduce)piv.rotation.y+=dt*.00045;mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.x=my*.18;piv.position.x=mx*.08;
+    r.render(sc,cam);raf=requestAnimationFrame(loop);}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf){last=0;raf=requestAnimationFrame(loop);}});
+  r.render(sc,cam);cv.classList.add('on');raf=requestAnimationFrame(loop);
+};
+const go=()=>start().catch(e=>{console.warn('busto 3D',e);cv.remove();});
+if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,600);
 </script>
 </body>
 </html>
