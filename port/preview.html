@@ -769,9 +769,9 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   /* itens: cada projeto vira um "aglomerado" com várias peças */
   const items=[];
   Object.entries(PROJECTS).forEach(([id,p])=>{const imgs=p.imgs.filter(s=>!s.startsWith('data:'));const reps=imgs.length<3?4:3;
-    for(let r=0;r<reps;r++)imgs.forEach(src=>items.push({g:id,cat:PCAT[id]||'design',t:p.title,k:p.kicker,src,fit:p.fit==='contain',ratio:p.fit==='contain'?1:(r%2?1.2:1.6),go:()=>{setMode('grid');window.openProject(id);}}));});
+    for(let r=0;r<reps;r++)imgs.forEach(src=>items.push({g:id,cat:PCAT[id]||'design',dup:r>0,t:p.title,k:p.kicker,src,fit:p.fit==='contain',ratio:p.fit==='contain'?1:(r%2?1.2:1.6),go:()=>{setMode('grid');window.openProject(id);}}));});
   VIDEOS.forEach(([id,t,c],i)=>{const ig=id.startsWith('ig:');items.push({g:ig?'reels':'videos'+(i%2),cat:'video',vid:1,ig,t,k:(ig?'Reels':'Vídeo')+' · '+c,src:ig?null:L(id,420),ratio:ig?.5625:.5625,go:()=>window.openVideo(i)});});
-  BEHANCE.forEach(([t,h,i],n)=>{const cat=/royal|jovem|logo|marca|identidade/i.test(t)?'design':'3d';for(let r=0;r<3;r++)items.push({g:'be'+n,cat,t,k:'Behance · '+CATN[cat],src:i.replace('/808/','/404/'),ratio:[1.28,1,.8][r],go:()=>window.open(h,'_blank','noopener')});});
+  BEHANCE.forEach(([t,h,i],n)=>{const cat=/royal|jovem|logo|marca|identidade/i.test(t)?'design':'3d';for(let r=0;r<3;r++)items.push({g:'be'+n,dup:r>0,cat,t,k:'Behance · '+CATN[cat],src:i.replace('/808/','/404/'),ratio:[1.28,1,.8][r],go:()=>window.open(h,'_blank','noopener')});});
   let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};const gauss=()=>{let u=0;for(let i=0;i<4;i++)u+=rnd();return (u-2)/2;};
   /* layouts */
   let group='project',media='all',cat='all';
@@ -779,11 +779,18 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   function layout(){seed=group==='cloud'?Math.floor(Math.random()*1e6)+1:23;
     const key=it=>group==='type'?it.cat:it.g;
     const keys=[...new Set(items.map(key))];if(group!=='type')keys.sort(()=>rnd()-.5);
-    const C=group==='type'?centers(keys,520):centers(keys,820),sizes={};items.forEach(it=>sizes[key(it)]=(sizes[key(it)]||0)+1);
-    items.forEach(it=>{let x,y,z;
-      if(group==='cloud'){const u=rnd(),v=rnd(),r=1000*Math.cbrt(rnd()),phi=Math.acos(2*u-1),th=2*Math.PI*v;x=r*Math.sin(phi)*Math.cos(th);y=r*Math.cos(phi)*.65;z=r*Math.sin(phi)*Math.sin(th);}
-      else{const c=C[key(it)],s=(group==='type'?170:105)+Math.sqrt(sizes[key(it)])*(group==='type'?55:40);x=c.x+gauss()*s;y=c.y+gauss()*s*.8;z=c.z+gauss()*s;}
-      it.p={x,y,z};it.r=[gauss()*38,gauss()*55,gauss()*18];});}
+    const main=items.filter(it=>!it.dup),dups=items.filter(it=>it.dup);
+    const C=group==='type'?centers(keys,780):centers(keys,1250),sizes={};main.forEach(it=>sizes[key(it)]=(sizes[key(it)]||0)+1);
+    const cloudPt=R=>{const u=rnd(),v=rnd(),r=R*Math.cbrt(.15+.85*rnd()),phi=Math.acos(2*u-1),th=2*Math.PI*v;return {x:r*Math.sin(phi)*Math.cos(th),y:r*Math.cos(phi)*.65,z:r*Math.sin(phi)*Math.sin(th)};};
+    const placed=[];
+    /* peça original: no aglomerado do projeto (ou solta, no modo nuvem) */
+    main.forEach(it=>{if(group==='cloud')it.p=cloudPt(1600);else{const c=C[key(it)],s=(group==='type'?230:130)+Math.sqrt(sizes[key(it)])*(group==='type'?70:45);it.p={x:c.x+gauss()*s,y:c.y+gauss()*s*.8,z:c.z+gauss()*s};}placed.push(it);});
+    /* cópias: sempre longe de qualquer peça com a mesma imagem */
+    dups.forEach(it=>{let best=null,bd=-1;for(let k=0;k<30;k++){const q=cloudPt(1700);let md=1e9;placed.forEach(o=>{if(o.src===it.src&&o.p){const d=Math.hypot(o.p.x-q.x,o.p.y-q.y,o.p.z-q.z);if(d<md)md=d;}});if(md>1100){best=q;break;}if(md>bd){bd=md;best=q;}}it.p=best;placed.push(it);});
+    /* afasta peças que ficaram coladas */
+    const MIN=mob?190:240;
+    for(let pass=0;pass<8;pass++)for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i].p,b=items[j].p,dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,d=Math.hypot(dx,dy,dz)||1;if(d<MIN){const f=(MIN-d)/d*.5;a.x-=dx*f;a.y-=dy*f;a.z-=dz*f;b.x+=dx*f;b.y+=dy*f;b.z+=dz*f;}}
+    items.forEach(it=>it.r=[gauss()*38,gauss()*55,gauss()*18]);}
   function place(stagger){items.forEach((it,i)=>{const p=it.p,w=it.w,h=it.h;it.el.style.transitionDelay=stagger?(i%60)*12+'ms':'0ms';
       it.el.style.transform=`translate3d(${(p.x-w/2).toFixed(1)}px,${(p.y-h/2).toFixed(1)}px,${p.z.toFixed(1)}px) rotateX(${it.r[0].toFixed(1)}deg) rotateY(${it.r[1].toFixed(1)}deg) rotateZ(${it.r[2].toFixed(1)}deg)`;});}
   /* construção */
@@ -804,7 +811,7 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   function pick(it){sp.classList.add('picking');it.el.classList.add('pick');tip.classList.remove('on');
     setTimeout(()=>{sp.classList.remove('picking');it.el.classList.remove('pick');close3D();setTimeout(it.go,60);},420);}
   /* câmera */
-  let rx=-6,ry=0,vx=0,vy=0,dist=-2600,tdist=mob?-900:-420,open=false,raf=0,t0=0,idle=0;
+  let rx=-6,ry=0,vx=0,vy=0,dist=-2600,tdist=mob?-1100:-650,open=false,raf=0,t0=0,idle=0;
   const vis=new Array(items.length).fill(1);
   function frame(t){if(!open)return;
     if(!dragging){ry+=vy;rx+=vx;vx*=.94;vy*=.94;idle++;if(idle>90&&!reduce){ry+=.035;rx+=(Math.sin(t/4000)*8-6-rx)*.004;}}
