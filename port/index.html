@@ -550,6 +550,9 @@ body.ingrid .pal{z-index:530}
   .layout{position:relative;z-index:5;background:#fff;border-radius:28px 28px 0 0;margin-top:-30px;padding-top:28px}
   .intro{font-size:clamp(34px,10.6vw,48px);line-height:1.02;letter-spacing:-.045em;padding:2px 4px 16px}
   .intro .sub{color:inherit}
+  .ctrl{top:12px;right:12px;gap:2px;padding:4px}
+  .ctrl button{width:36px;height:36px}
+  .ctrl svg{width:15px;height:15px}
 }
 body.in3d{overflow:hidden}
 body.in3d .ctrl{z-index:420}
@@ -1068,7 +1071,7 @@ const start=async()=>{
   const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
   m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(2.3/size.y);piv.position.y=-.36;sc.add(piv);
   m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;o.material.envMapIntensity=.22;}});
-  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const mv=w/h<1;cam.position.z=mv?7.4:4.2;piv.position.y=mv?.02:-.36;cam.updateProjectionMatrix();};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const mv=w/h<1;cam.position.z=mv?5:4.2;piv.position.y=-.36;cam.updateProjectionMatrix();};
   fit();addEventListener('resize',fit);
   let vis=true,mx=0,my=0,tx=0,ty=0,raf=0,last=0;
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);},{threshold:0}).observe(cv);
