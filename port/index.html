@@ -471,6 +471,48 @@ kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(-
 .rv.in{opacity:1;transform:none}
 @media (max-width:760px){.sec{padding:80px 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* ===== clean & organizado ===== */
+.sec{padding:96px 0}
+.sec-head{margin-bottom:32px}
+.sec-head h2{font-size:clamp(40px,5.4vw,76px)}
+.sec-head p{font-size:15.5px}
+.paper{background:#FAF7FE;background-image:none}
+.cover{background-image:none}
+.marq{transform:none;margin:0;padding:12px 0;border-width:1.5px 0}
+.marq li{font-size:clamp(15px,1.4vw,18px);gap:32px}
+.marq ul{gap:32px}
+.avail,.vstats span,.search-btn{box-shadow:none}
+.quick{padding-top:56px}
+.quick-head h2{font-size:clamp(22px,2.4vw,30px)}
+.qgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.qt{border-width:1.5px;box-shadow:none;padding:14px 16px}
+.qt:hover{box-shadow:5px 5px 0 var(--violet)}
+.qt span{font-size:22px;margin-bottom:6px}
+@media (max-width:1000px){.qgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.filters{margin:-8px 0 24px}
+.w{border-width:1.5px;box-shadow:none;border-radius:20px}
+.w:hover{box-shadow:7px 7px 0 var(--violet)}
+.w .lbl b{border-width:1px;font-size:clamp(15px,1.3vw,18px)}
+.reel,.reel:nth-child(odd),.reel:nth-child(even){transform:none;border-width:1.5px;box-shadow:none;border-radius:20px}
+.reel:hover,.reel:focus-visible{transform:translateY(-6px);box-shadow:7px 7px 0 var(--violet)}
+.board{border:1.5px dashed #D6C4F0;background-color:#fff}
+.svc li{border-width:1.5px;box-shadow:none;min-height:190px}
+.svc li:hover{box-shadow:7px 7px 0 var(--violet)}
+.svc .ic{background:var(--lav)!important}
+.steps div{background:#fff;border:1.5px solid var(--line)}
+.brands li{background:#fff!important;border:1.5px solid var(--line);transform:none;color:var(--ink2)}
+.brands li:hover{border-color:var(--violet);transform:none}
+.s1,.s5{background:var(--violet);color:#fff}.s2,.s4,.s6{background:var(--lilac);color:var(--ink)}.s3{background:var(--purple);color:#fff}
+.st{transform:none}
+.cv{box-shadow:none;border-width:1.5px;background:#fff}
+.cv:hover{box-shadow:5px 5px 0 var(--violet)}
+.face{box-shadow:0 14px 30px -18px rgba(20,7,46,.35)}
+.me .blob{box-shadow:8px 8px 0 var(--ink)}
+.star-fx{font-size:13px}
+.sticky{font-size:17px;width:140px}
+footer{border-top:1.5px solid var(--line)}
 </style>
 </head>
 <body>
@@ -520,9 +562,7 @@ kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(-
       <div class="blob" aria-hidden="true"></div>
       <img src="assets/lucas-luz.jpg" alt="Lucas Luz de boné vermelho, óculos e colete vermelho" width="1200" height="1600" fetchpriority="high">
       <span class="tag always" style="--r:-6deg">Oi! 👋</span>
-      <span class="tag" style="right:-8%;top:16%;--r:5deg">☕ movido a café</span>
       <span class="tag" style="left:-10%;top:52%;--r:-4deg">🎮 dev de jogos</span>
-      <span class="tag" style="right:-4%;top:66%;--r:3deg;background:var(--lilac)">🎬 10+ anos em vídeo</span>
       <span class="tag" style="left:6%;bottom:-2%;--r:-2deg;background:var(--mint)">📍 Florianópolis</span>
       <span class="peek">passa o mouse ↗</span>
     </div>
@@ -538,11 +578,9 @@ kbd{font:700 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(-
     <a class="qt" href="#trabalhos" data-filter="jogos"><span>🎮</span><b>Jogos</b><small>4 projetos</small></a>
     <a class="qt" href="#videos"><span>🎬</span><b>Vídeos</b><small>27 Reels e tutoriais</small></a>
     <a class="qt" href="#trabalhos" data-filter="3d"><span>🧊</span><b>3D &amp; render</b><small>produtos e embalagens</small></a>
-    <a class="qt" href="#playground"><span>✨</span><b>Arte 3D</b><small>artes autorais e fan arts</small></a>
     <a class="qt" href="#trabalhos" data-filter="design"><span>✏️</span><b>Design</b><small>identidade e ilustração</small></a>
     <a class="qt" href="#trabalhos" data-filter="web"><span>💻</span><b>Web &amp; apps</b><small>sites e ferramentas</small></a>
     <a class="qt" href="assets/curriculo-lucas-luz.pdf" target="_blank" rel="noopener"><span>📄</span><b>Currículo</b><small>PDF, 2 páginas</small></a>
-    <a class="qt" href="#contato"><span>💬</span><b>Orçamento</b><small>fale comigo</small></a>
   </div>
 </section>
 
@@ -968,7 +1006,7 @@ const PROJECTS={"beyond": {"kicker": "Jogo 3D · Artzi Studios", "title": "Beyon
   if(!fine){const po=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('peek',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'});ws.forEach(w=>po.observe(w));}
 
   /* estrelinhas no clique */
-  if(!reduce)addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,.piece'))return;for(let i=0;i<7;i++){const s=document.createElement('span');s.className='star-fx';s.textContent='✦';const a=Math.random()*Math.PI*2,r=40+Math.random()*50;s.style.left=e.clientX-8+'px';s.style.top=e.clientY-10+'px';s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');s.style.setProperty('--rr',(Math.random()*360|0)+'deg');s.style.color=['#9D4EDD','#C77DFF','#FFB800','#FF5577'][i%4];document.body.appendChild(s);setTimeout(()=>s.remove(),850);}});
+  if(!reduce)addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea,.piece'))return;for(let i=0;i<4;i++){const s=document.createElement('span');s.className='star-fx';s.textContent='✦';const a=Math.random()*Math.PI*2,r=40+Math.random()*50;s.style.left=e.clientX-8+'px';s.style.top=e.clientY-10+'px';s.style.setProperty('--dx',Math.cos(a)*r+'px');s.style.setProperty('--dy',Math.sin(a)*r+'px');s.style.setProperty('--rr',(Math.random()*360|0)+'deg');s.style.color=['#9D4EDD','#C77DFF','#FFB800','#FF5577'][i%4];document.body.appendChild(s);setTimeout(()=>s.remove(),850);}});
 })();
 </script>
 <script>
