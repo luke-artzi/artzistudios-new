@@ -846,7 +846,7 @@ window.IGC=id=>`https://www.instagram.com/p/${id}/media/?size=m`;
   /* estado: agrupamento e filtros */
   let group='type',media='img',cat='all',salt=1,list=[],chunks=new Map(),BX=1,BY=1,BZ=1,perm=[0];
   function rebuildList(){let l=all.filter(it=>(media==='all'||(media==='vid')===!!it.vid)&&(cat==='all'||it.cat===cat)&&!it.dark);
-    const per={};l=l.filter(it=>{per[it.g]=(per[it.g]||0)+1;return per[it.g]<=30;});
+    const per={},seenS=new Set();l=l.filter(it=>{if(it.src){const k=it.src.replace(/[?#].*$/,'').split('/').pop().split('_')[0];if(seenS.has(k))return false;seenS.add(k);}per[it.g]=(per[it.g]||0)+1;return per[it.g]<=30;});
     const r0=rng(hash(9,9,9,salt*31));const groups={};l.forEach(it=>{const k=group==='type'?it.cat:'_';(groups[k]=groups[k]||[]).push(it);});
     const weave=arr=>{const by={};arr.forEach(it=>(by[it.g]=by[it.g]||[]).push(it));const qs=Object.values(by).sort(()=>r0()-.5);const out=[];let added=true;while(added){added=false;qs.forEach(q=>{if(q.length){out.push(q.shift());added=true;}});}return out;};
     list=Object.keys(groups).sort().flatMap(k=>weave(groups[k]));
