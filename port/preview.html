@@ -221,7 +221,7 @@ body.det .detail{display:block;position:fixed;inset:0;z-index:525;overflow-y:aut
 @keyframes glow{70%{box-shadow:0 0 0 12px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
 .secret.found{background:#BDF2D5;animation:none;pointer-events:none}
 .secret[hidden]{display:none}
-.hs{opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
+.hs{display:none!important;opacity:0;transform:scale(.4);transition:opacity .3s,transform .4s var(--ease)}
 .t:hover .hs,.card:hover .hs,.rows:hover .hs,.cta:hover .hs,.li:hover .hs,.hs.found,.hs:focus-visible,.hs.near{opacity:1;transform:none}
 .prize{position:fixed;inset:0;z-index:560;display:grid;place-items:center;padding:16px;background:rgba(10,4,22,.6);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s}
 .prize.open{opacity:1;visibility:visible}
@@ -602,7 +602,7 @@ body.in3d .pal{z-index:530}
       <button type="button" data-f="web" aria-pressed="false">Web <i>2</i></button>
     </div>
     <a class="cta" id="ctaMail" href="mailto:lucasluz.artzi@gmail.com?subject=Projeto%20via%20portf%C3%B3lio" data-cursor="Oi!">Pedir orçamento <i aria-hidden="true">→</i></a>
-    <button type="button" class="hunt" id="hunt"><span><b>✦ <span id="huntN">0</span>/5 segredos</b><small>Ache os 5 do mês e ganhe 5% de desconto</small></span><span aria-hidden="true">pistas →</span></button>
+    
   </aside>
 
   <main class="feed" id="feed">
@@ -616,7 +616,7 @@ body.in3d .pal{z-index:530}
 
 <div class="vmodal" id="vmodal" aria-hidden="true"><div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vT"><div class="vframe" id="vframe"></div><aside class="vside"><small class="vk" id="vC"></small><b id="vT"></b><div class="vnav"><button type="button" id="vP" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="vNum"></span><button type="button" id="vN" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></aside></div><button type="button" class="vx" id="vX" aria-label="Fechar vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="pal" id="pal" aria-hidden="true"><div class="pbx" role="dialog" aria-modal="true" aria-label="Buscar no portfólio"><input id="palIn" type="search" placeholder="Busque: jogo, vídeo, 3D, currículo…" aria-label="Buscar" autocomplete="off" role="combobox" aria-controls="palList" aria-expanded="true"><ul class="pres" id="palList" role="listbox"></ul><div class="foot">↑↓ para navegar · Enter para abrir · Esc para fechar</div></div></div>
-<div class="prize" id="prize" aria-hidden="true"><div class="pzb" role="dialog" aria-modal="true" aria-labelledby="prT"><button class="x" type="button" id="prX" aria-label="Fechar">✕</button><span class="big">5% OFF</span><h2 id="prT">Você achou os 5 segredos! 🎉</h2><p>Ganhou <b>5% de desconto no seu primeiro projeto</b> comigo. É só mencionar o código ao pedir o orçamento.</p><div class="code"><b id="prCode"></b><button type="button" id="prCopy">Copiar</button></div><a class="dbtn pri" id="prMail" href="#">Pedir orçamento com desconto</a><small id="prValid"></small></div></div>
+
 <div class="space" id="space" aria-hidden="true" aria-label="Visualização 3D dos trabalhos"><div class="scene" id="scene"><div class="cam" id="cam"></div></div></div>
 <div class="sp-tip" id="spTip"></div>
 <div class="sp-count" id="spCount"></div>
@@ -778,55 +778,7 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
 })();
 </script>
 
-<script>
-/* segredos do mês */
-(()=>{
-  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-  const now=new Date(),Y=now.getFullYear(),M=now.getMonth();
-  const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][M];
-  const NOMES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-  const KEY=Y+'-'+String(M+1).padStart(2,'0'),CODE='ACHEI-'+MES+String(Y).slice(2),MONTH=NOMES[M]+' de '+Y,LS='ll-secrets-v5-'+KEY;
-  let h=0;for(const c of 'll5-'+KEY)h=Math.imul(h^c.charCodeAt(0),2654435761);
-  let a=h>>>0;const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
-  const pick=arr=>arr[Math.floor(rnd()*arr.length)];
-  const mk=(cls,style)=>{const b=document.createElement('button');b.type='button';b.className='secret'+(cls?' '+cls:'');b.setAttribute('aria-label','Segredo escondido');b.textContent='✦';if(style)b.style.cssText=style;return b;};
-  const G={
-    topo:{hint:'no topo — use a lanterna',mount(){const b=mk('hs',pick(['right:8%;top:22%','left:12%;top:18%','left:46%;bottom:14%','right:22%;bottom:20%']));b.id='s-hero';$('#inicio').appendChild(b);}},
-    bio:{hint:'no texto sobre mim (passe o mouse)',mount(){$('#bio').appendChild(mk('hs','right:12px;top:12px'));}},
-    contato:{hint:'nos meus contatos (passe o mouse)',mount(){$('#rows').appendChild(mk('hs','right:10px;bottom:10px'));}},
-    orcamento:{hint:'no botão de orçamento',mount(){const c=$('#ctaMail');c.style.position='relative';c.appendChild(mk('hs','right:56px;top:50%;margin-top:-16px'));}},
-    trabalho:{hint:'em um dos trabalhos (passe o mouse)',mount(){const ts=$$('.t:not(.txt)[data-proj]');pick(ts).appendChild(mk('hs',pick(['left:14px;top:14px','right:14px;top:14px'])));}},
-    texto:{hint:'em um dos cards de texto',mount(){pick($$('.t.txt')).appendChild(mk('hs','right:16px;top:16px'));}},
-    projeto:{hint:'dentro de um projeto aberto',mount(){const id=pick(Object.keys(PROJECTS));document.addEventListener('detail',e=>{if(e.detail!==id)return;const d=$('.dhead');if(!d||d.querySelector('.secret'))return;d.style.position='relative';d.appendChild(mk('',(found.has(this.n)?'':'')+'right:4px;top:4px')).dataset.secret=this.n;restore();});}},
-    video:{hint:'no player de um dos vídeos',mount(){const i=Math.floor(rnd()*VIDEOS.length);document.addEventListener('video',e=>{const old=$('.vside .secret');if(old)old.remove();if(e.detail!==i)return;const b=mk('','position:relative;align-self:flex-start');b.dataset.secret=this.n;$('.vside').appendChild(b);restore();});}},
-    lista:{hint:'na visualização em lista',mount(){pick($$('.li')).appendChild(mk('hs','right:44px;top:50%;margin-top:-16px'));}}
-  };
-  const keys=Object.keys(G);for(let i=keys.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[keys[i],keys[j]]=[keys[j],keys[i]];}
-  const chosen=keys.slice(0,5);const found=new Set();
-  chosen.forEach((k,i)=>{G[k].n=String(i+1);const before=$$('.secret').length;G[k].mount.call(G[k]);const after=$$('.secret');if(after.length>before)after[after.length-1].dataset.secret=String(i+1);});
-  const restore=()=>{$$('.secret').forEach(b=>{if(found.has(b.dataset.secret)){b.classList.add('found');b.textContent='✓';}});};
-  const prize=$('#prize');
-  const mailWith=()=>'mailto:lucasluz.artzi@gmail.com?subject='+encodeURIComponent('Projeto via portfólio — código '+CODE)+'&body='+encodeURIComponent('Oi, Lucas! Achei os 5 segredos do seu portfólio e quero usar o código '+CODE+' (5% de desconto no primeiro projeto).\n\nProjeto:\nPrazo:\nOrçamento:\n');
-  $('#prCode').textContent=CODE;$('#prValid').textContent='Válido para o primeiro projeto de cada cliente · código de '+MONTH+'.';
-  function win(show){document.body.classList.add('won');$('#prMail').href=mailWith();$('#ctaMail').href=mailWith();if(show){prize.classList.add('open');prize.setAttribute('aria-hidden','false');burst(200);setTimeout(()=>$('#prCopy').focus(),60);}}
-  const closePrize=()=>{prize.classList.remove('open');prize.setAttribute('aria-hidden','true');};
-  $('#prX').addEventListener('click',closePrize);prize.addEventListener('click',e=>{if(e.target===prize)closePrize();});
-  addEventListener('keydown',e=>{if(e.key==='Escape'&&prize.classList.contains('open'))closePrize();});
-  $('#prCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(CODE);toast('Código copiado! 🎁');}catch(_){toast('Seu código: '+CODE);}});
-  document.addEventListener('click',e=>{const b=e.target.closest('.secret');if(!b)return;e.stopPropagation();e.preventDefault();const n=b.dataset.secret;if(!n||found.has(n))return;found.add(n);restore();$('#huntN').textContent=found.size;
-    try{localStorage.setItem(LS,JSON.stringify([...found]));}catch(_){}
-    if(found.size===5)win(true);else toast(`Segredo ${found.size}/5 encontrado! ✦ Faltam ${5-found.size} para os 5% de desconto 🎁`);},true);
-  try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(n=>found.add(n));restore();$('#huntN').textContent=found.size;if(found.size===5)win(false);}catch(_){}
-  $('#hunt').addEventListener('click',()=>toast('Pistas de '+MONTH+': '+chosen.map(k=>G[k].hint).join(' · ')+' 😉',7000));
 
-  /* confete */
-  const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],run=false;
-  function burst(n=160){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;const cols=['#9D4EDD','#C77DFF','#FFE08A','#7B2FD0','#E9DCF7'];for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.6,y:innerHeight*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,s:Math.random()*8+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],l:120+Math.random()*60});if(!run){run=true;tick();}}
-  function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height);}}
-  window.burst=burst;
-  const fin=$('#final');if(fin){let done=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!done&&!document.body.classList.contains('det')){done=true;burst(90);}}),{threshold:.6}).observe(fin);}
-})();
-</script>
 <button class="sup-fab" type="button" id="supBtn" aria-haspopup="dialog" aria-controls="sup" aria-expanded="false"><span class="cup" aria-hidden="true">☕</span>Apoiar o artista</button>
 <div class="sup-back" id="supBack"></div>
 <div class="sup" id="sup" role="dialog" aria-modal="true" aria-labelledby="supT">
