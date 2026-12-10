@@ -1093,9 +1093,9 @@ const start=async()=>{
   const gl=new GLTFLoader();gl.setDRACOLoader(dl);
   const light=innerWidth<700||(navigator.deviceMemory&&navigator.deviceMemory<4);const g=await gl.loadAsync(light?'assets/busto-m.glb':'assets/busto.glb');const m=g.scene;
   const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
-  m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(1.55/size.y);piv.position.y=-.08;sc.add(piv);
+  m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(2.3/size.y);piv.position.y=-.36;sc.add(piv);
   m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;o.material.envMapIntensity=.35;}});
-  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?5.3:4.2;cam.updateProjectionMatrix();};
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?4.9:4.2;cam.updateProjectionMatrix();};
   fit();addEventListener('resize',fit);
   let vis=true,mx=0,my=0,tx=0,ty=0,raf=0,last=0;
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);},{threshold:0}).observe(cv);
