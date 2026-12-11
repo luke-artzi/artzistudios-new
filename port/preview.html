@@ -1194,7 +1194,7 @@ const start=async()=>{
       const dome=new THREE.Mesh(new THREE.SphereGeometry(1,40,20,0,Math.PI*2,0,Math.PI/2),pano);dome.scale.set(.46,.45,.49);dome.material.side=THREE.DoubleSide;
       const vs=new THREE.Shape();vs.absarc(0,0,.3,0,Math.PI,false);
       const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(vs,{depth:.014,bevelEnabled:true,bevelThickness:.005,bevelSize:.005,bevelSegments:2}),std(0x4b1d96,.7));
-      visor.rotation.x=Math.PI/2+.12;visor.scale.set(1.05,1.25,1);visor.position.set(0,.02,.32);
+      visor.rotation.x=Math.PI/2+.32;visor.scale.set(1.05,1.25,1);visor.position.set(0,.03,.33);
       const btn=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),pano);btn.position.y=.45;
       g.add(dome,visor,btn);g.position.set(.025,.59,-.02);g.rotation.x=.06;G.bone=g;}
     /* gorro com pompom */
@@ -1222,7 +1222,6 @@ const start=async()=>{
     try{localStorage.setItem('bustAcc',JSON.stringify(worn));}catch(e){}};
   if(accBar){accBar.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const k=b.dataset.acc,s=SLOT[k];worn[s]=worn[s]===k?null:k;wear();});accBar.hidden=false;}
   wear();
-  window.__bust={THREE,piv,m,ACC,face};
   /* expressões: alvo (T) e valor suavizado (S) */
   const D=face?face.morphTargetDictionary:{},I=face?face.morphTargetInfluences:[];
   const T={},S={};Object.keys(D).forEach(k=>{T[k]=0;S[k]=0;});
