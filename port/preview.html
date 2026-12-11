@@ -593,6 +593,16 @@ body.in3d .fdock,body.ingrid .fdock,body.det .fdock{display:none}
 .vkit span{font:600 12px var(--body);color:var(--ink);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(20,7,46,.08)}
 @media (max-width:900px){.vkit{gap:6px;margin:0 0 10px;justify-items:center}.vkit div{justify-content:center}.vkit small{text-align:center}.vkit span{font-size:11px;padding:4px 8px}}
 
+.facelive{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(20,10,35,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;font:600 13px var(--body);cursor:pointer;transition:background .2s,transform .2s}
+.facelive:hover{background:rgba(157,78,221,.6)}
+.facelive svg{width:17px;height:17px}
+.facelive .fl-on{display:none}
+body.facelive .facelive .fl-on{display:inline}body.facelive .facelive .fl-off{display:none}
+.facelive[data-state="carregando"]::after{content:"…";margin-left:-4px}
+.facelive[data-state="erro"] .fl-off::after{content:" (câmera indisponível)";opacity:.7}
+.faceprev{position:absolute;right:18px;bottom:18px;z-index:6;width:110px;height:82px;object-fit:cover;border-radius:14px;transform:scaleX(-1);border:1px solid rgba(255,255,255,.25);opacity:0;pointer-events:none;transition:opacity .4s}
+body.facelive .faceprev{opacity:.9}
+@media (max-width:700px){.facelive{bottom:44px;font-size:12px;padding:9px 14px}.faceprev{width:78px;height:58px;right:12px;bottom:44px}}
 body.in3d{overflow:hidden}
 body.in3d .ctrl{z-index:420}
 body.in3d .pal{z-index:530}
@@ -612,7 +622,7 @@ body.in3d .pal{z-index:530}
 
 <header class="hero" id="inicio" aria-label="Destaques">
   <div class="mosaic" aria-hidden="true"><img src="media/63b171d824cd38a7.webp" alt="" loading="lazy"><img src="media/d5ad2dc1c446250b.webp" alt="" loading="lazy"><img src="media/70513f22a45ca120.webp" alt="" loading="lazy"><img src="media/af5fac7e296bc3f1.webp" alt="" loading="lazy"><img src="media/5db6a574607e5823.webp" alt="" loading="lazy"><img src="media/437bfd6554525a88.webp" alt="" loading="lazy"><img src="media/9326389bc7c5557a.webp" alt="" loading="lazy"><img src="media/181c8280955de429.webp" alt="" loading="lazy"><img src="media/6870978c234ee869.webp" alt="" loading="lazy"><img src="media/324861b4b08040b4.webp" alt="" loading="lazy"><img src="media/8d258f2ad9a07a82.webp" alt="" loading="lazy"><img src="media/3b7c292a8d6bff68.webp" alt="" loading="lazy"><img src="media/514767a4c0bd722c.webp" alt="" loading="lazy"><img src="media/2116a43d9bc32df2.webp" alt="" loading="lazy"><img src="media/fa17b29eae23c199.webp" alt="" loading="lazy"><img src="media/c1361928a468c443.webp" alt="" loading="lazy"><img src="media/3991d6497fe9dd34.webp" alt="" loading="lazy"><img src="media/366a99daa29f22b8.webp" alt="" loading="lazy"><img src="media/8f40c2480b6f69fe.webp" alt="" loading="lazy"><img src="media/7ccdad762918ca39.webp" alt="" loading="lazy"><img src="media/d694850e50fe3e85.webp" alt="" loading="lazy"><img src="media/5e1a2f5203be14ee.webp" alt="" loading="lazy"><img src="media/fb4816dd1b764fcc.webp" alt="" loading="lazy"><img src="media/fbf02a084e8ce1ea.webp" alt="" loading="lazy"><img src="media/63b171d824cd38a7.webp" alt="" loading="lazy"><img src="media/d5ad2dc1c446250b.webp" alt="" loading="lazy"><img src="media/70513f22a45ca120.webp" alt="" loading="lazy"><img src="media/af5fac7e296bc3f1.webp" alt="" loading="lazy"><img src="media/5db6a574607e5823.webp" alt="" loading="lazy"><img src="media/437bfd6554525a88.webp" alt="" loading="lazy"><img src="media/9326389bc7c5557a.webp" alt="" loading="lazy"><img src="media/181c8280955de429.webp" alt="" loading="lazy"><img src="media/6870978c234ee869.webp" alt="" loading="lazy"><img src="media/324861b4b08040b4.webp" alt="" loading="lazy"><img src="media/8d258f2ad9a07a82.webp" alt="" loading="lazy"><img src="media/3b7c292a8d6bff68.webp" alt="" loading="lazy"><img src="media/514767a4c0bd722c.webp" alt="" loading="lazy"><img src="media/2116a43d9bc32df2.webp" alt="" loading="lazy"><img src="media/fa17b29eae23c199.webp" alt="" loading="lazy"><img src="media/c1361928a468c443.webp" alt="" loading="lazy"></div>
-  <div class="veil" id="veil" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><canvas class="bust" id="bust" aria-label="Modelo 3D do Lucas Luz girando" role="img"></canvas><div class="cine" aria-hidden="true"><i class="grade"></i><i class="flare"></i><i class="grain"></i><i class="bars"></i></div>
+  <div class="veil" id="veil" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><canvas class="bust" id="bust" aria-label="Modelo 3D do Lucas Luz girando" role="img"></canvas><button type="button" class="facelive" id="faceLive" hidden aria-pressed="false" title="O busto copia suas expressões pela câmera. Tudo é processado no seu aparelho; nada é gravado ou enviado."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.5-2.5v9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg><span class="fl-off">Imitar minhas expressões</span><span class="fl-on">Parar câmera</span></button><video class="faceprev" id="facePrev" muted playsinline aria-hidden="true"></video><div class="cine" aria-hidden="true"><i class="grade"></i><i class="flare"></i><i class="grain"></i><i class="bars"></i></div>
   
   
 </header>
@@ -1134,42 +1144,75 @@ window.IGC=(id,z='m')=>(window.IGL&&IGL[id+':'+z])||`https://www.instagram.com/p
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-/* busto 3D do Lucas: leve (≈0,5 MB, Draco + WebP), gira sozinho e só desenha quando a capa está visível */
-const cv=document.getElementById('bust');
+/* busto 3D do Lucas com expressões faciais: pisca e reage sozinho; no modo "ao vivo" copia o rosto de quem está vendo pela câmera (MediaPipe, processado no aparelho) */
+const cv=document.getElementById('bust'),liveBtn=document.getElementById('faceLive'),pv=document.getElementById('facePrev');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const start=async()=>{
   const THREE=await import('three');
   const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
-  const {DRACOLoader}=await import('three/addons/loaders/DRACOLoader.js');
+  const {MeshoptDecoder}=await import('three/addons/libs/meshopt_decoder.module.js');
   const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'low-power'});
   r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=.82;
   const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,4.2);
   const {RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
   const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-  /* luz de cinema: chave quente, preenchimento frio, contraluzes roxas e luz de cabelo */
   sc.add(new THREE.HemisphereLight(0xd9ccff,0x0a0416,.08));
   const L=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);sc.add(l);return l;};
-  const key=L(0xffe1c2,2.7,2.4,2.2,3.2);
-  L(0x8ea6ff,.25,-3.2,.4,2.2);
-  L(0xb66dff,5.2,-2.8,1.8,-3);
-  L(0x6f4dff,3.4,3,.8,-3.2);
-  L(0xffffff,1.3,0,5,-1.2);
-  const dl=new DRACOLoader();dl.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
-  const gl=new GLTFLoader();gl.setDRACOLoader(dl);
-  const light=innerWidth<700||(navigator.deviceMemory&&navigator.deviceMemory<4);const g=await gl.loadAsync(light?'assets/busto-m.glb':'assets/busto.glb');const m=g.scene;
+  L(0xffe1c2,2.7,2.4,2.2,3.2);L(0x8ea6ff,.25,-3.2,.4,2.2);L(0xb66dff,5.2,-2.8,1.8,-3);L(0x6f4dff,3.4,3,.8,-3.2);L(0xffffff,1.3,0,5,-1.2);
+  const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);
+  const light=innerWidth<700||(navigator.deviceMemory&&navigator.deviceMemory<4);
+  const g=await gl.loadAsync(light?'assets/busto-m-face.glb':'assets/busto-face.glb');const m=g.scene;
   const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
   m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(2.3/size.y);piv.position.y=-.36;sc.add(piv);
-  m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;o.material.envMapIntensity=.22;}});
-  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const mv=w/h<1;cam.position.z=mv?5:4.2;piv.position.y=-.36;cam.updateProjectionMatrix();};
+  let face=null;m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;o.material.envMapIntensity=.22;if(o.morphTargetDictionary)face=o;}});
+  const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?5:4.2;cam.updateProjectionMatrix();};
   fit();addEventListener('resize',fit);
+  /* expressões: alvo (T) e valor suavizado (S) */
+  const D=face?face.morphTargetDictionary:{},I=face?face.morphTargetInfluences:[];
+  const T={},S={};Object.keys(D).forEach(k=>{T[k]=0;S[k]=0;});
+  const set=(k,v)=>{if(k in T)T[k]=Math.max(0,Math.min(1,v));};
+  /* modo automático: pisca, sorri e mexe as sobrancelhas de vez em quando */
+  let nextBlink=performance.now()+1800,blinkT=0,nextMood=performance.now()+4000,mood={};
+  const idle=now=>{if(now>nextBlink){blinkT=now;nextBlink=now+2200+Math.random()*3800;}
+    const b=blinkT?Math.max(0,1-Math.abs(now-blinkT-80)/80):0;set('eyeBlinkLeft',b);set('eyeBlinkRight',b);
+    if(now>nextMood){const r=Math.random();mood=r<.35?{mouthSmileLeft:.55,mouthSmileRight:.55}:r<.55?{browInnerUp:.7,browOuterUpLeft:.4,browOuterUpRight:.4}:r<.7?{mouthSmileLeft:.5,browOuterUpRight:.5}:r<.8?{jawOpen:.25,browInnerUp:.3}:{};nextMood=now+2500+Math.random()*3500;}
+    ['jawOpen','mouthSmileLeft','mouthSmileRight','browInnerUp','browOuterUpLeft','browOuterUpRight','browDownLeft','browDownRight','mouthPucker'].forEach(k=>set(k,mood[k]||0));};
+  /* modo ao vivo (câmera do visitante) */
+  let live=null,headYaw=0,headPitch=0,headRoll=0;
+  const MAP={jawOpen:['jawOpen'],mouthSmileLeft:['mouthSmileRight'],mouthSmileRight:['mouthSmileLeft'],eyeBlinkLeft:['eyeBlinkRight'],eyeBlinkRight:['eyeBlinkLeft'],browInnerUp:['browInnerUp'],browOuterUpLeft:['browOuterUpRight'],browOuterUpRight:['browOuterUpLeft'],browDownLeft:['browDownRight'],browDownRight:['browDownLeft'],mouthPucker:['mouthPucker','mouthFunnel']};
+  async function startLive(){liveBtn.disabled=true;liveBtn.dataset.state='carregando';
+    try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
+      pv.srcObject=stream;await pv.play();
+      const V=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+      const fs=await V.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+      const lm=await V.FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,outputFacialTransformationMatrixes:true});
+      live={stream,lm,lastTs:-1};document.body.classList.add('facelive');liveBtn.dataset.state='ao vivo';liveBtn.setAttribute('aria-pressed','true');
+    }catch(e){console.warn('câmera',e);liveBtn.dataset.state='erro';stopLive();}
+    liveBtn.disabled=false;}
+  function stopLive(){if(live){live.stream.getTracks().forEach(t=>t.stop());live.lm.close&&live.lm.close();}else if(pv.srcObject){pv.srcObject.getTracks().forEach(t=>t.stop());}
+    pv.srcObject=null;live=null;document.body.classList.remove('facelive');liveBtn.setAttribute('aria-pressed','false');if(liveBtn.dataset.state!=='erro')liveBtn.dataset.state='';}
+  liveBtn.addEventListener('click',()=>{live?stopLive():startLive();});
+  const track=now=>{if(!live||pv.readyState<2)return false;const ts=Math.round(now);if(ts<=live.lastTs)return true;live.lastTs=ts;
+    const res=live.lm.detectForVideo(pv,ts);const bs=res.faceBlendshapes&&res.faceBlendshapes[0];if(!bs){return true;}
+    const v={};bs.categories.forEach(c=>v[c.categoryName]=c.score);
+    Object.entries(MAP).forEach(([src,dst])=>{const s=Math.max(...dst.map(d=>v[d]||0));set(src,src.startsWith('eyeBlink')?Math.min(1,s*1.25):src==='jawOpen'?s*1.1:s);});
+    if(v.mouthSmileLeft!==undefined){set('mouthSmileLeft',(v.mouthSmileRight||0)*1.2);set('mouthSmileRight',(v.mouthSmileLeft||0)*1.2);}
+    const M=res.facialTransformationMatrixes&&res.facialTransformationMatrixes[0];
+    if(M){const mt=new THREE.Matrix4().fromArray(M.data);const e=new THREE.Euler().setFromRotationMatrix(mt,'YXZ');headYaw=-e.y;headPitch=e.x;headRoll=-e.z;}
+    return true;};
   let vis=true,mx=0,my=0,tx=0,ty=0,raf=0,last=0;
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);},{threshold:0}).observe(cv);
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);if(!vis&&live)stopLive();},{threshold:0}).observe(cv);
   addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);},{passive:true});
   function loop(t){raf=0;if(!vis||document.hidden)return;const dt=Math.min(50,last?t-last:16);last=t;
-    if(!reduce)piv.rotation.y+=dt*.00035;mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.x=my*.15;piv.position.x=mx*.06;
+    const isLive=track(t);if(!isLive&&!reduce)idle(t);
+    const k=isLive?.55:.25;Object.keys(T).forEach(n=>{S[n]+=(T[n]-S[n])*k;I[D[n]]=S[n];});
+    if(isLive){let y=piv.rotation.y%(Math.PI*2);if(y>Math.PI)y-=Math.PI*2;if(y<-Math.PI)y+=Math.PI*2;piv.rotation.y=y+(headYaw*.9-y)*.2;piv.rotation.x+=(headPitch*.8-piv.rotation.x)*.2;piv.rotation.z+=(headRoll*.8-piv.rotation.z)*.2;piv.position.x*=.9;}
+    else{if(!reduce)piv.rotation.y+=dt*.00035;mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.x=my*.15;piv.rotation.z*=.9;piv.position.x=mx*.06;}
     r.render(sc,cam);raf=requestAnimationFrame(loop);}
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vis&&!raf){last=0;raf=requestAnimationFrame(loop);}});
-  r.render(sc,cam);cv.classList.add('on');document.querySelector('.halo')&&document.querySelector('.halo').classList.add('on');raf=requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&live)stopLive();if(!document.hidden&&vis&&!raf){last=0;raf=requestAnimationFrame(loop);}});
+  r.render(sc,cam);cv.classList.add('on');document.querySelector('.halo')&&document.querySelector('.halo').classList.add('on');
+  if(face&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)liveBtn.hidden=false;
+  raf=requestAnimationFrame(loop);
 };
 const go=()=>start().catch(e=>{console.warn('busto 3D',e);cv.remove();});
 if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:1500});else setTimeout(go,600);
