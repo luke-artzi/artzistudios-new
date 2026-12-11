@@ -608,6 +608,7 @@ body.in3d .ctrl{z-index:420}
 body.in3d .pal{z-index:530}
 
 .sup-fab{display:none!important}
+.accbar{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);z-index:6;display:flex;gap:6px;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,10,35,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.accbar[hidden]{display:none}.accbar button{width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .2s}.accbar button:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}.accbar button[aria-pressed=true]{background:#9d4edd}.accbar button:focus{outline:0}.accbar button:focus-visible{box-shadow:0 0 0 2px #fff}.accbar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.accbar svg .f{fill:currentColor}body.facelive .accbar{display:none}@media(max-width:700px){.accbar{bottom:92px;gap:2px;padding:4px}.accbar button{width:30px;height:30px}.accbar svg{width:17px;height:17px}}
 </style>
 </head>
 <body>
@@ -622,7 +623,8 @@ body.in3d .pal{z-index:530}
 
 <header class="hero" id="inicio" aria-label="Destaques">
   <div class="mosaic" aria-hidden="true"><img src="media/63b171d824cd38a7.webp" alt="" loading="lazy"><img src="media/d5ad2dc1c446250b.webp" alt="" loading="lazy"><img src="media/70513f22a45ca120.webp" alt="" loading="lazy"><img src="media/af5fac7e296bc3f1.webp" alt="" loading="lazy"><img src="media/5db6a574607e5823.webp" alt="" loading="lazy"><img src="media/437bfd6554525a88.webp" alt="" loading="lazy"><img src="media/9326389bc7c5557a.webp" alt="" loading="lazy"><img src="media/181c8280955de429.webp" alt="" loading="lazy"><img src="media/6870978c234ee869.webp" alt="" loading="lazy"><img src="media/324861b4b08040b4.webp" alt="" loading="lazy"><img src="media/8d258f2ad9a07a82.webp" alt="" loading="lazy"><img src="media/3b7c292a8d6bff68.webp" alt="" loading="lazy"><img src="media/514767a4c0bd722c.webp" alt="" loading="lazy"><img src="media/2116a43d9bc32df2.webp" alt="" loading="lazy"><img src="media/fa17b29eae23c199.webp" alt="" loading="lazy"><img src="media/c1361928a468c443.webp" alt="" loading="lazy"><img src="media/3991d6497fe9dd34.webp" alt="" loading="lazy"><img src="media/366a99daa29f22b8.webp" alt="" loading="lazy"><img src="media/8f40c2480b6f69fe.webp" alt="" loading="lazy"><img src="media/7ccdad762918ca39.webp" alt="" loading="lazy"><img src="media/d694850e50fe3e85.webp" alt="" loading="lazy"><img src="media/5e1a2f5203be14ee.webp" alt="" loading="lazy"><img src="media/fb4816dd1b764fcc.webp" alt="" loading="lazy"><img src="media/fbf02a084e8ce1ea.webp" alt="" loading="lazy"><img src="media/63b171d824cd38a7.webp" alt="" loading="lazy"><img src="media/d5ad2dc1c446250b.webp" alt="" loading="lazy"><img src="media/70513f22a45ca120.webp" alt="" loading="lazy"><img src="media/af5fac7e296bc3f1.webp" alt="" loading="lazy"><img src="media/5db6a574607e5823.webp" alt="" loading="lazy"><img src="media/437bfd6554525a88.webp" alt="" loading="lazy"><img src="media/9326389bc7c5557a.webp" alt="" loading="lazy"><img src="media/181c8280955de429.webp" alt="" loading="lazy"><img src="media/6870978c234ee869.webp" alt="" loading="lazy"><img src="media/324861b4b08040b4.webp" alt="" loading="lazy"><img src="media/8d258f2ad9a07a82.webp" alt="" loading="lazy"><img src="media/3b7c292a8d6bff68.webp" alt="" loading="lazy"><img src="media/514767a4c0bd722c.webp" alt="" loading="lazy"><img src="media/2116a43d9bc32df2.webp" alt="" loading="lazy"><img src="media/fa17b29eae23c199.webp" alt="" loading="lazy"><img src="media/c1361928a468c443.webp" alt="" loading="lazy"></div>
-  <div class="veil" id="veil" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><canvas class="bust" id="bust" aria-label="Modelo 3D do Lucas Luz girando" role="img"></canvas><button type="button" class="facelive" id="faceLive" hidden aria-pressed="false" title="O busto copia suas expressões pela câmera. Tudo é processado no seu aparelho; nada é gravado ou enviado."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.5-2.5v9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg><span class="fl-off">Imitar minhas expressões</span><span class="fl-on">Parar câmera</span></button><video class="faceprev" id="facePrev" muted playsinline aria-hidden="true"></video><div class="cine" aria-hidden="true"><i class="grade"></i><i class="flare"></i><i class="grain"></i><i class="bars"></i></div>
+  <div class="veil" id="veil" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div><canvas class="bust" id="bust" aria-label="Modelo 3D do Lucas Luz girando" role="img"></canvas><button type="button" class="facelive" id="faceLive" hidden aria-pressed="false" title="O busto copia suas expressões pela câmera. Tudo é processado no seu aparelho; nada é gravado ou enviado."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.5-2.5v9L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg><span class="fl-off">Imitar minhas expressões</span><span class="fl-on">Parar câmera</span></button><div class="accbar" id="accBar" hidden role="group" aria-label="Acessórios do busto"><button type="button" data-acc="oculos" aria-pressed="false" title="Óculos" aria-label="Óculos"><svg viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 13l1-5M21 13l-1-5"/></svg></button><button type="button" data-acc="escuros" aria-pressed="false" title="Óculos escuros" aria-label="Óculos escuros"><svg viewBox="0 0 24 24"><path class="f" d="M2.5 11h8v2.5a3.5 3.5 0 0 1-8 0zM13.5 11h8v2.5a3.5 3.5 0 0 1-8 0z"/><path d="M10.5 12h3"/></svg></button><button type="button" data-acc="chapeu" aria-pressed="false" title="Chapéu" aria-label="Chapéu"><svg viewBox="0 0 24 24"><path d="M7 15V9c0-2 2-3 5-3s5 1 5 3v6M2 16c3 2 17 2 20 0M7 13h10"/></svg></button><button type="button" data-acc="bone" aria-pressed="false" title="Boné" aria-label="Boné"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0zM12 7V6M14 15c3 0 6 .5 8 2"/></svg></button><button type="button" data-acc="gorro" aria-pressed="false" title="Gorro" aria-label="Gorro"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 15a7 7 0 0 1 14 0M4 15h16v3H4z"/></svg></button><button type="button" data-acc="fone" aria-pressed="false" title="Fone" aria-label="Fone de ouvido"><svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></button></div>
+<video class="faceprev" id="facePrev" muted playsinline aria-hidden="true"></video><div class="cine" aria-hidden="true"><i class="grade"></i><i class="flare"></i><i class="grain"></i><i class="bars"></i></div>
   
   
 </header>
@@ -1167,6 +1169,57 @@ const start=async()=>{
   let face=null;m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;o.material.envMapIntensity=.22;if(o.morphTargetDictionary)face=o;}});
   const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?5:4.2;cam.updateProjectionMatrix();};
   fit();addEventListener('resize',fit);
+  /* acessórios do busto (óculos, chapéus, fone): feitos em código, nas coordenadas do modelo */
+  const ACC=(()=>{const V=(x,y,z)=>new THREE.Vector3(x,y,z),G={};
+    const std=(c,r=.45,mt=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:mt,envMapIntensity:.6});
+    const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;};
+    const tube=(pts,r,mat)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,r,8,false),mat);
+    const oculos=(lensMat,frameMat,w,h)=>{const g=new THREE.Group();
+      [[1,.115],[-1,-.115]].forEach(([s,x])=>{const rim=rr(w,h,.035),hole=rr(w-.022,h-.022,.026);rim.holes.push(hole);
+        const f=new THREE.Mesh(new THREE.ExtrudeGeometry(rim,{depth:.014,bevelEnabled:true,bevelThickness:.004,bevelSize:.003,bevelSegments:2}),frameMat);
+        const l=new THREE.Mesh(new THREE.ShapeGeometry(rr(w-.02,h-.02,.026)),lensMat);l.position.z=.008;
+        const p=new THREE.Group();p.add(f,l);p.position.set(x,.452,.392);p.rotation.y=s*.16;g.add(p);
+        const ox=x+s*(w/2-.004);g.add(tube([V(ox,.47,.385),V(x+s*.15,.472,.34),V(s>0?.36:-.32,.47,.12),V(s>0?.37:-.33,.46,-.05),V(s>0?.36:-.32,.41,-.12)],.008,frameMat));});
+      g.add(tube([V(-.05,.462,.402),V(0,.482,.412),V(.05,.462,.402)],.008,frameMat));return g;};
+    G.oculos=oculos(new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:0,transparent:true,opacity:.14,envMapIntensity:1.4}),std(0x161018,.35),.17,.115);
+    G.escuros=oculos(new THREE.MeshStandardMaterial({color:0x0b0b10,roughness:.08,metalness:.6,transparent:true,opacity:.92,envMapIntensity:1.6}),std(0xc9a24a,.25,.9),.18,.13);
+    /* chapéu estilo fedora */
+    {const g=new THREE.Group(),felt=std(0x241a2e,.85);
+      const crown=new THREE.Mesh(new THREE.LatheGeometry([V(.44,0,0),V(.445,.12,0),V(.43,.26,0),V(.38,.36,0),V(.22,.4,0),V(0,.37,0)],40),felt);crown.material.side=THREE.DoubleSide;
+      const band=new THREE.Mesh(new THREE.CylinderGeometry(.447,.446,.06,40,1,true),std(0x9d4edd,.5));band.position.y=.04;band.material.side=THREE.DoubleSide;
+      const brim=new THREE.Mesh(new THREE.LatheGeometry([V(.43,0,0),V(.58,-.005,0),V(.7,.04,0),V(.72,.06,0)],48),felt);
+      g.add(crown,band,brim);g.scale.set(.95,1,1.02);g.position.set(.025,.68,-.03);g.rotation.x=-.12;G.chapeu=g;}
+    /* boné da Magia */
+    {const g=new THREE.Group(),pano=std(0x6a2bd0,.8);
+      const dome=new THREE.Mesh(new THREE.SphereGeometry(1,40,20,0,Math.PI*2,0,Math.PI/2),pano);dome.scale.set(.445,.43,.47);dome.material.side=THREE.DoubleSide;
+      const vs=new THREE.Shape();vs.absarc(0,0,.3,0,Math.PI,false);
+      const visor=new THREE.Mesh(new THREE.ExtrudeGeometry(vs,{depth:.014,bevelEnabled:true,bevelThickness:.005,bevelSize:.005,bevelSegments:2}),std(0x4b1d96,.7));
+      visor.rotation.x=Math.PI/2-.18;visor.scale.set(1.05,1.25,1);visor.position.set(0,.03,.33);
+      const btn=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),pano);btn.position.y=.43;
+      g.add(dome,visor,btn);g.position.set(.025,.66,-.02);g.rotation.x=-.1;G.bone=g;}
+    /* gorro com pompom */
+    {const g=new THREE.Group(),la=std(0xe8a33b,1);
+      const top=new THREE.Mesh(new THREE.SphereGeometry(1,40,24,0,Math.PI*2,0,Math.PI/2),la);top.scale.set(.45,.5,.48);top.material.side=THREE.DoubleSide;
+      const cuff=new THREE.Mesh(new THREE.CylinderGeometry(.465,.47,.13,40,1,true),std(0xd18a26,1));cuff.scale.z=1.05;cuff.position.y=.03;cuff.material.side=THREE.DoubleSide;
+      const pom=new THREE.Mesh(new THREE.IcosahedronGeometry(.085,2),std(0xfff3e0,1));pom.position.y=.53;
+      g.add(top,cuff,pom);g.position.set(.025,.64,-.02);g.rotation.x=-.12;G.gorro=g;}
+    /* fone de rádio */
+    {const g=new THREE.Group(),preto=std(0x14111a,.4,.3),roxo=std(0x9d4edd,.35,.4);
+      const cup=(x,z,s)=>{const c=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.115,.12,.08,32),preto);const p=new THREE.Mesh(new THREE.TorusGeometry(.1,.03,12,32),std(0x2a2430,.9));p.rotation.y=Math.PI/2;p.position.x=-s*.045;
+        const cap=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.012,32),roxo);cap.position.y=.045;b.add(cap);b.rotation.z=s*Math.PI/2;c.add(b,p);c.position.set(x,.44,z);return c;};
+      g.add(cup(.44,-.12,1),cup(-.375,-.11,-1));
+      const pts=[];for(let i=0;i<=24;i++){const a=Math.PI*i/24;pts.push(V(.0325+Math.cos(a)*.42,.5+Math.sin(a)*.6,-.08+Math.sin(a)*.08));}
+      g.add(tube(pts,.022,preto),tube(pts.slice(6,19).map(p=>V(p.x,p.y+.024,p.z)),.018,roxo));G.fone=g;}
+    Object.values(G).forEach(o=>{o.visible=false;o.traverse(k=>{if(k.isMesh){k.renderOrder=2;}});m.add(o);});
+    return G;})();
+  const SLOT={oculos:'olhos',escuros:'olhos',chapeu:'cabeca',bone:'cabeca',gorro:'cabeca',fone:'cabeca'};
+  const accBar=document.getElementById('accBar');let worn={};
+  try{worn=JSON.parse(localStorage.getItem('bustAcc')||'{}')||{};}catch(e){}
+  const wear=()=>{Object.keys(ACC).forEach(k=>ACC[k].visible=worn[SLOT[k]]===k);
+    accBar&&accBar.querySelectorAll('[data-acc]').forEach(b=>b.setAttribute('aria-pressed',worn[SLOT[b.dataset.acc]]===b.dataset.acc?'true':'false'));
+    try{localStorage.setItem('bustAcc',JSON.stringify(worn));}catch(e){}};
+  if(accBar){accBar.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const k=b.dataset.acc,s=SLOT[k];worn[s]=worn[s]===k?null:k;wear();});accBar.hidden=false;}
+  wear();
   /* expressões: alvo (T) e valor suavizado (S) */
   const D=face?face.morphTargetDictionary:{},I=face?face.morphTargetInfluences:[];
   const T={},S={};Object.keys(D).forEach(k=>{T[k]=0;S[k]=0;});
