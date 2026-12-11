@@ -1262,7 +1262,7 @@ const start=async()=>{
     const isLive=track(t);if(!isLive&&!reduce)idle(t);
     const k=isLive?.55:.25;Object.keys(T).forEach(n=>{S[n]+=(T[n]-S[n])*k;I[D[n]]=S[n];});
     if(isLive){let y=piv.rotation.y%(Math.PI*2);if(y>Math.PI)y-=Math.PI*2;if(y<-Math.PI)y+=Math.PI*2;piv.rotation.y=y+(headYaw*.9-y)*.2;piv.rotation.x+=(headPitch*.8-piv.rotation.x)*.2;piv.rotation.z+=(headRoll*.8-piv.rotation.z)*.2;piv.position.x*=.9;}
-    else{if(!reduce)piv.rotation.y+=dt*.00035;mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.x=my*.15;piv.rotation.z*=.9;piv.position.x=mx*.06;}
+    else{mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.y+=(mx*.9-piv.rotation.y)*.08;piv.rotation.x=my*.15;piv.rotation.z*=.9;piv.position.x=mx*.06;}
     r.render(sc,cam);raf=requestAnimationFrame(loop);}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&live)stopLive();if(!document.hidden&&vis&&!raf){last=0;raf=requestAnimationFrame(loop);}});
   r.render(sc,cam);cv.classList.add('on');document.querySelector('.halo')&&document.querySelector('.halo').classList.add('on');
