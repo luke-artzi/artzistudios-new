@@ -1103,8 +1103,10 @@ window.IGC=(id,z='m')=>(window.IGL&&IGL[id+':'+z])||`https://www.instagram.com/p
   /* depois de filtrar, leva direto para o começo dos resultados e anima a entrada */
   const goTo=()=>{const top=grid.getBoundingClientRect().top+scrollY-(innerWidth<=900?14:20);if(Math.abs(scrollY-top)>40)scrollTo({top,behavior:reduce?'auto':'smooth'});
     const vis=[...grid.querySelectorAll('.t')].filter(t=>!t.classList.contains('hide'));vis.slice(0,12).forEach((t,i)=>{t.animate([{opacity:0,transform:'translateY(16px) scale(.97)'},{opacity:1,transform:'none'}],{duration:reduce?0:420,delay:i*35,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});});};
+  /* endereços curtos: #videos, #jogos, #3d, #design, #fotos, #web */
+  const SLUG={video:'videos',jogos:'jogos','3d':'3d',design:'design',foto:'fotos',web:'web'},FROM={videos:'video',video:'video',jogos:'jogos',games:'jogos','3d':'3d',design:'design',fotos:'foto',foto:'foto',fotografia:'foto',web:'web'};
   const orig=window.applyF;
-  window.applyF=f=>{orig(f);btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));goTo();requestAnimationFrame(()=>{move();say(f);sync(f);});try{const u=new URL(location);if(!location.hash.startsWith('#projeto/')){if(f==='all')u.hash='';else u.hash='f='+f;history.replaceState(history.state,'',u);}}catch(e){}};
+  window.applyF=f=>{orig(f);btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));goTo();requestAnimationFrame(()=>{move();say(f);sync(f);});try{const u=new URL(location);if(!location.hash.startsWith('#projeto/')){if(f==='all')u.hash='';else u.hash=SLUG[f]||f;history.replaceState(history.state,'',u);}}catch(e){}};
   btns.forEach(b=>{const nb=b.cloneNode(true);b.replaceWith(nb);});btns=[...box.querySelectorAll('button')];
   btns.forEach(b=>b.addEventListener('click',()=>window.applyF(b.dataset.f)));
   /* setas do teclado entre as opções */
@@ -1121,8 +1123,9 @@ window.IGC=(id,z='m')=>(window.IGL&&IGL[id+':'+z])||`https://www.instagram.com/p
   new IntersectionObserver(e=>{boxIn=e[0].isIntersecting;upd();}).observe(box);
   new IntersectionObserver(e=>{gridIn=e[0].isIntersecting;upd();},{rootMargin:'0px 0px -30% 0px'}).observe(grid);
   addEventListener('resize',()=>{move();upd();});
+  addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();const f=h.startsWith('f=')?h.slice(2):FROM[h];if(f&&f!==(box.querySelector('[aria-pressed="true"]')||{}).dataset?.f)window.applyF(f);});
   /* abre já filtrado se o link tiver #f=... */
-  const m=location.hash.match(/^#f=([\w]+)$/);const start=m&&btns.some(b=>b.dataset.f===m[1]&&!b.hidden)?m[1]:'all';
+  const hv=decodeURIComponent(location.hash.slice(1)).toLowerCase(),hf=hv.startsWith('f=')?hv.slice(2):(FROM[hv]||'');const start=hf&&btns.some(b=>b.dataset.f===hf&&!b.hidden)?hf:'all';
   if(start!=='all')window.applyF(start);else{move();say('all');sync('all');}
   requestAnimationFrame(()=>{move();box.classList.add('ready');});
   document.fonts&&document.fonts.ready.then(move);
