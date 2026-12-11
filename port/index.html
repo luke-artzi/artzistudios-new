@@ -1160,59 +1160,25 @@ const start=async()=>{
   L(0xffe1c2,2.7,2.4,2.2,3.2);L(0x8ea6ff,.25,-3.2,.4,2.2);L(0xb66dff,5.2,-2.8,1.8,-3);L(0x6f4dff,3.4,3,.8,-3.2);L(0xffffff,1.3,0,5,-1.2);
   const gl=new GLTFLoader();gl.setMeshoptDecoder(MeshoptDecoder);
   const light=innerWidth<700||(navigator.deviceMemory&&navigator.deviceMemory<4);
-  const g=await gl.loadAsync('assets/busto-face.glb?v=43');const m=g.scene;
+  const g=await gl.loadAsync(light?'assets/busto-m-face.glb':'assets/busto-face.glb');const m=g.scene;
   const box=new THREE.Box3().setFromObject(m),size=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
   m.position.sub(c);const piv=new THREE.Group();piv.add(m);piv.scale.setScalar(2.3/size.y);piv.position.y=-.36;sc.add(piv);
   let face=null;m.traverse(o=>{if(o.isMesh&&o.material){o.material.side=THREE.FrontSide;o.material.envMapIntensity=.22;if(o.morphTargetDictionary)face=o;}});
   const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?5:4.2;cam.updateProjectionMatrix();};
   fit();addEventListener('resize',fit);
-  /* expressões: alvo (T) e valor suavizado (S); 43 shape keys no padrão ARKit */
+  /* expressões: alvo (T) e valor suavizado (S) */
   const D=face?face.morphTargetDictionary:{},I=face?face.morphTargetInfluences:[];
   const T={},S={};Object.keys(D).forEach(k=>{T[k]=0;S[k]=0;});
   const set=(k,v)=>{if(k in T)T[k]=Math.max(0,Math.min(1,v));};
-  const rnd=(a,b)=>a+Math.random()*(b-a);
-  /* expressões prontas (Left = lado esquerdo do Lucas) */
-  const P={
-    sorriso:{mouthSmileLeft:.8,mouthSmileRight:.8,cheekSquintLeft:.7,cheekSquintRight:.7,eyeSquintLeft:.45,eyeSquintRight:.45,mouthDimpleLeft:.3,mouthDimpleRight:.3},
-    risada:{mouthSmileLeft:1,mouthSmileRight:1,cheekSquintLeft:1,cheekSquintRight:1,eyeSquintLeft:.8,eyeSquintRight:.8,jawOpen:.35,mouthUpperUpLeft:.5,mouthUpperUpRight:.5,browInnerUp:.25},
-    deboche:{mouthSmileLeft:.85,mouthLeft:.4,browOuterUpLeft:.9,eyeSquintRight:.5,noseSneerRight:.3,cheekSquintLeft:.5},
-    curioso:{browOuterUpRight:.9,browDownLeft:.4,eyeSquintLeft:.35,mouthPressLeft:.4,mouthRight:.25},
-    surpreso:{eyeWideLeft:1,eyeWideRight:1,browInnerUp:1,browOuterUpLeft:.9,browOuterUpRight:.9,jawOpen:.55,mouthFunnel:.45},
-    pensativo:{mouthPucker:.45,mouthRight:.35,browDownLeft:.35,browDownRight:.35,eyeSquintLeft:.3,eyeSquintRight:.3,mouthRollLower:.3},
-    bravo:{browDownLeft:.9,browDownRight:.9,noseSneerLeft:.5,noseSneerRight:.5,mouthFrownLeft:.6,mouthFrownRight:.6,mouthPressLeft:.5,mouthPressRight:.5,eyeSquintLeft:.4,eyeSquintRight:.4},
-    duvida:{mouthShrugLower:.7,mouthShrugUpper:.4,mouthFrownLeft:.35,mouthFrownRight:.35,browInnerUp:.6,browOuterUpLeft:.3,browOuterUpRight:.3},
-    bochecha:{cheekPuff:.9,mouthPucker:.4,eyeWideLeft:.3,eyeWideRight:.3},
-    piscadinha:{eyeBlinkRight:1,cheekSquintRight:.8,mouthSmileRight:.9,mouthSmileLeft:.35,browDownRight:.4},
-    neutro:{}};
-  const SEQ=['sorriso','fala','deboche','curioso','fala','risada','pensativo','surpreso','fala','duvida','piscadinha','bochecha','sorriso','bravo','fala'];
-  let mood={},moodK='neutro',talkUntil=0,seqI=0,nextMood=performance.now()+2200,nextBlink=performance.now()+1500,blinks=[],react=0,reactK='';
-  let breath=0,nodT=0,swayY=0,swayX=0;
-  const viseme=t=>{/* fala: abre e fecha a boca misturando vogais */
-    const a=Math.max(0,Math.sin(t*.019)*.5+Math.sin(t*.031+1.3)*.35+Math.sin(t*.007)*.25);
-    const o=Math.max(0,Math.sin(t*.011+2));const e=Math.max(0,Math.sin(t*.013+.4));
-    return {jawOpen:a*.55,mouthFunnel:o*a*.6,mouthPucker:o*(1-a)*.35,mouthStretchLeft:e*a*.4,mouthStretchRight:e*a*.4,mouthLowerDownLeft:a*.5,mouthLowerDownRight:a*.5,mouthUpperUpLeft:e*.25,mouthUpperUpRight:e*.25,
-      mouthSmileLeft:.25,mouthSmileRight:.25,browInnerUp:Math.max(0,Math.sin(t*.004))*.35,browOuterUpLeft:Math.max(0,Math.sin(t*.0045+1))*.3,mouthClose:(1-a)*.2};};
-  const idle=now=>{
-    /* piscadas (às vezes duplas) */
-    if(now>nextBlink){blinks=[now];if(Math.random()<.25)blinks.push(now+260);nextBlink=now+rnd(1800,5200);}
-    let b=0;blinks.forEach(s=>{b=Math.max(b,Math.max(0,1-Math.abs(now-s-75)/75));});
-    /* troca de expressão em sequência, com pausas neutras */
-    if(now>nextMood){const k=SEQ[seqI++%SEQ.length];if(Math.random()<.3){moodK='neutro';mood={};nextMood=now+rnd(900,1800);}
-      else if(k==='fala'){moodK='fala';talkUntil=now+rnd(2400,4200);nextMood=talkUntil;}else{moodK=k;mood=P[k];nextMood=now+rnd(1800,3200);}}
-    const cur=moodK==='fala'&&now<talkUntil?viseme(now):moodK==='fala'?{}:mood;
-    const R=react&&now-react<1400?P[reactK]:null;const rk=R?Math.sin(Math.min(1,(now-react)/1400)*Math.PI):0;
-    Object.keys(T).forEach(k=>{let v=cur[k]||0;if(R)v=v*(1-rk)+(R[k]||0)*rk;T[k]=v;});
-    if(!(cur.eyeBlinkRight||(R&&R.eyeBlinkRight)))set('eyeBlinkRight',Math.max(b,T.eyeBlinkRight));
-    set('eyeBlinkLeft',Math.max(b,T.eyeBlinkLeft));
-    if(b>0){set('eyeSquintLeft',T.eyeSquintLeft*(1-b));set('eyeSquintRight',T.eyeSquintRight*(1-b));}};
-  /* reação ao clique no busto / passar o mouse perto */
-  let hover=false;
-  addEventListener('pointerdown',e=>{if(e.target.closest('a,button,input,select,textarea,[role=button]'))return;const b=cv.getBoundingClientRect();
-    if(e.clientX>b.left+b.width*.2&&e.clientX<b.right-b.width*.2&&e.clientY>b.top&&e.clientY<b.bottom){react=performance.now();reactK=['surpreso','risada','piscadinha','bochecha'][Math.floor(Math.random()*4)];spin=.012;nodT=react;}},{passive:true});
-  /* modo ao vivo (câmera do visitante): espelha as 43 expressões */
+  /* modo automático: pisca, sorri e mexe as sobrancelhas de vez em quando */
+  let nextBlink=performance.now()+1800,blinkT=0,nextMood=performance.now()+4000,mood={};
+  const idle=now=>{if(now>nextBlink){blinkT=now;nextBlink=now+2200+Math.random()*3800;}
+    const b=blinkT?Math.max(0,1-Math.abs(now-blinkT-80)/80):0;set('eyeBlinkLeft',b);set('eyeBlinkRight',b);
+    if(now>nextMood){const r=Math.random();mood=r<.35?{mouthSmileLeft:.55,mouthSmileRight:.55}:r<.55?{browInnerUp:.7,browOuterUpLeft:.4,browOuterUpRight:.4}:r<.7?{mouthSmileLeft:.5,browOuterUpRight:.5}:r<.8?{jawOpen:.25,browInnerUp:.3}:{};nextMood=now+2500+Math.random()*3500;}
+    ['jawOpen','mouthSmileLeft','mouthSmileRight','browInnerUp','browOuterUpLeft','browOuterUpRight','browDownLeft','browDownRight','mouthPucker'].forEach(k=>set(k,mood[k]||0));};
+  /* modo ao vivo (câmera do visitante) */
   let live=null,headYaw=0,headPitch=0,headRoll=0;
-  const mir=n=>n.includes('Left')?n.replace('Left','Right'):n.includes('Right')?n.replace('Right','Left'):n;
-  const GAIN={eyeBlinkLeft:1.25,eyeBlinkRight:1.25,jawOpen:1.15,mouthSmileLeft:1.2,mouthSmileRight:1.2,eyeSquintLeft:1.2,eyeSquintRight:1.2,cheekSquintLeft:1.3,cheekSquintRight:1.3,mouthPucker:1.2,mouthFunnel:1.2,browInnerUp:1.2,cheekPuff:1.4};
+  const MAP={jawOpen:['jawOpen'],mouthSmileLeft:['mouthSmileRight'],mouthSmileRight:['mouthSmileLeft'],eyeBlinkLeft:['eyeBlinkRight'],eyeBlinkRight:['eyeBlinkLeft'],browInnerUp:['browInnerUp'],browOuterUpLeft:['browOuterUpRight'],browOuterUpRight:['browOuterUpLeft'],browDownLeft:['browDownRight'],browDownRight:['browDownLeft'],mouthPucker:['mouthPucker','mouthFunnel']};
   async function startLive(){liveBtn.disabled=true;liveBtn.dataset.state='carregando';
     try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:640,height:480},audio:false});
       pv.srcObject=stream;await pv.play();
@@ -1228,28 +1194,19 @@ const start=async()=>{
   const track=now=>{if(!live||pv.readyState<2)return false;const ts=Math.round(now);if(ts<=live.lastTs)return true;live.lastTs=ts;
     const res=live.lm.detectForVideo(pv,ts);const bs=res.faceBlendshapes&&res.faceBlendshapes[0];if(!bs){return true;}
     const v={};bs.categories.forEach(c=>v[c.categoryName]=c.score);
-    Object.keys(T).forEach(k=>set(k,(v[mir(k)]||0)*(GAIN[k]||1)));
+    Object.entries(MAP).forEach(([src,dst])=>{const s=Math.max(...dst.map(d=>v[d]||0));set(src,src.startsWith('eyeBlink')?Math.min(1,s*1.25):src==='jawOpen'?s*1.1:s);});
+    if(v.mouthSmileLeft!==undefined){set('mouthSmileLeft',(v.mouthSmileRight||0)*1.2);set('mouthSmileRight',(v.mouthSmileLeft||0)*1.2);}
     const M=res.facialTransformationMatrixes&&res.facialTransformationMatrixes[0];
     if(M){const mt=new THREE.Matrix4().fromArray(M.data);const e=new THREE.Euler().setFromRotationMatrix(mt,'YXZ');headYaw=-e.y;headPitch=e.x;headRoll=-e.z;}
     return true;};
-  let vis=true,mx=0,my=0,tx=0,ty=0,raf=0,last=0,spin=0,yaw=0;
+  let vis=true,mx=0,my=0,tx=0,ty=0,raf=0,last=0;
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop);if(!vis&&live)stopLive();},{threshold:0}).observe(cv);
   addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5);ty=(e.clientY/innerHeight-.5);},{passive:true});
   function loop(t){raf=0;if(!vis||document.hidden)return;const dt=Math.min(50,last?t-last:16);last=t;
     const isLive=track(t);if(!isLive&&!reduce)idle(t);
-    const k=isLive?.55:.18;Object.keys(T).forEach(n=>{S[n]+=(T[n]-S[n])*k;I[D[n]]=S[n];});
-    if(isLive){let y=piv.rotation.y%(Math.PI*2);if(y>Math.PI)y-=Math.PI*2;if(y<-Math.PI)y+=Math.PI*2;piv.rotation.y=y+(headYaw*.9-y)*.2;piv.rotation.x+=(headPitch*.8-piv.rotation.x)*.2;piv.rotation.z+=(headRoll*.8-piv.rotation.z)*.2;piv.position.x*=.9;piv.scale.y=piv.scale.x;}
-    else{const tt=reduce?0:t;
-      /* gira devagar, acelera quando clica; respira, balança e olha para o cursor */
-      spin*=.96;if(!reduce)piv.rotation.y+=dt*(.00032+spin*.08);
-      mx+=(tx-mx)*.05;my+=(ty-my)*.05;
-      const nod=nodT&&t-nodT<900?Math.sin((t-nodT)/900*Math.PI*2)*.08*(1-(t-nodT)/900):0;
-      const talk=S.jawOpen||0;
-      piv.rotation.x=my*.18+Math.sin(tt*.0011)*.025+nod+talk*.05;
-      piv.rotation.z=Math.sin(tt*.0007)*.03-mx*.06;
-      piv.position.x=mx*.08;
-      const br=1+Math.sin(tt*.0016)*.006;piv.scale.y=piv.scale.x*br;
-      piv.position.y=-.36+Math.sin(tt*.0016)*.006;}
+    const k=isLive?.55:.25;Object.keys(T).forEach(n=>{S[n]+=(T[n]-S[n])*k;I[D[n]]=S[n];});
+    if(isLive){let y=piv.rotation.y%(Math.PI*2);if(y>Math.PI)y-=Math.PI*2;if(y<-Math.PI)y+=Math.PI*2;piv.rotation.y=y+(headYaw*.9-y)*.2;piv.rotation.x+=(headPitch*.8-piv.rotation.x)*.2;piv.rotation.z+=(headRoll*.8-piv.rotation.z)*.2;piv.position.x*=.9;}
+    else{if(!reduce)piv.rotation.y+=dt*.00035;mx+=(tx-mx)*.05;my+=(ty-my)*.05;piv.rotation.x=my*.15;piv.rotation.z*=.9;piv.position.x=mx*.06;}
     r.render(sc,cam);raf=requestAnimationFrame(loop);}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&live)stopLive();if(!document.hidden&&vis&&!raf){last=0;raf=requestAnimationFrame(loop);}});
   r.render(sc,cam);cv.classList.add('on');document.querySelector('.halo')&&document.querySelector('.halo').classList.add('on');
