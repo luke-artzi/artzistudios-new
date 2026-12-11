@@ -586,6 +586,12 @@ body.in3d .fdock,body.ingrid .fdock,body.det .fdock{display:none}
   .filters::-webkit-scrollbar{display:none}
   .filters button{flex:0 0 auto;scroll-snap-align:center}
 }
+.vkit{display:grid;gap:8px;margin:0 0 16px}
+.vkit div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.vkit small{flex:0 0 100%;font:700 9.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7a7090}
+.vkit span{font:600 12px var(--body);color:var(--ink);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(20,7,46,.08)}
+@media (max-width:900px){.vkit{gap:6px;margin:0 0 10px;justify-items:center}.vkit div{justify-content:center}.vkit small{text-align:center}.vkit span{font-size:11px;padding:4px 8px}}
+@media (max-width:700px){.vkit div:nth-child(3) span:nth-child(n+4){display:none}}
 body.in3d{overflow:hidden}
 body.in3d .ctrl{z-index:420}
 body.in3d .pal{z-index:530}
@@ -649,7 +655,7 @@ body.in3d .pal{z-index:530}
 </div>
 <footer><span>© <span id="y">2026</span> Lucas Luz · Luke Artzi · Florianópolis, SC</span><a href="#inicio" style="text-decoration:none;font-weight:600">Voltar ao topo ↑</a></footer>
 
-<div class="vmodal" id="vmodal" aria-hidden="true"><div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vT"><div class="vframe" id="vframe"></div><aside class="vside"><small class="vk" id="vC"></small><b id="vT"></b><p class="vdesc" id="vD"></p><div class="vnav"><button type="button" id="vP" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="vNum"></span><button type="button" id="vN" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></aside></div><button type="button" class="vx" id="vX" aria-label="Fechar vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class="vmodal" id="vmodal" aria-hidden="true"><div class="vbox" role="dialog" aria-modal="true" aria-labelledby="vT"><div class="vframe" id="vframe"></div><aside class="vside"><small class="vk" id="vC"></small><b id="vT"></b><p class="vdesc" id="vD"></p><div class="vkit" aria-label="Ficha técnica"><div><small>Câmera</small><span>Canon T5</span><span>Sony FX30</span></div><div><small>Captação</small><span>Gimbal</span><span>Microfone Hollyland</span></div><div><small>Edição</small><span>Premiere Pro</span><span>After Effects</span><span>DaVinci Resolve</span><span>CapCut</span></div></div><div class="vnav"><button type="button" id="vP" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span id="vNum"></span><button type="button" id="vN" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></aside></div><button type="button" class="vx" id="vX" aria-label="Fechar vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="pal" id="pal" aria-hidden="true"><div class="pbx" role="dialog" aria-modal="true" aria-label="Buscar no portfólio"><input id="palIn" type="search" placeholder="Busque: jogo, vídeo, 3D, currículo…" aria-label="Buscar" autocomplete="off" role="combobox" aria-controls="palList" aria-expanded="true"><ul class="pres" id="palList" role="listbox"></ul><div class="foot">↑↓ para navegar · Enter para abrir · Esc para fechar</div></div></div>
 
 <div class="space" id="space" aria-hidden="true" aria-label="Visualização 3D dos trabalhos"><div class="scene" id="scene"><div class="cam" id="cam"></div></div></div>
