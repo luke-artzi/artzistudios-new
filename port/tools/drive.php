@@ -1,6 +1,6 @@
 <?php
 // Copia os vídeos do Google Drive para o servidor (uso único; será removido).
-header('Content-Type: application/json');
+header('Content-Type: text/html; charset=utf-8'); echo '<!DOCTYPE html><html><head><title>status</title></head><body><pre>';  register_shutdown_function(function(){echo '</pre></body></html>';});
 if (!hash_equals('53ac9bb239a69c69796722981c6c3497', $_GET['t'] ?? '')) { http_response_code(403); echo '{"erro":"token"}'; exit; }
 ignore_user_abort(true); @set_time_limit(900);
 $list = json_decode(file_get_contents(__DIR__.'/drive-list.json'), true);
