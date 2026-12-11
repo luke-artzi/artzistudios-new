@@ -193,6 +193,7 @@ body.det .detail{display:block;position:fixed;inset:0;z-index:525;overflow-y:aut
 .vbox{position:relative;display:flex;align-items:center;gap:16px}
 .vframe{position:relative;height:min(84svh,780px);aspect-ratio:9/16;max-width:calc(100vw - 32px);border-radius:22px;overflow:hidden;background:#000}
 .vframe iframe{width:100%;height:100%;border:0}
+.vframe video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
 .vframe.igf iframe{position:absolute;left:-25%;top:calc(-54px - 2.8%);width:150%;height:calc(110% + 340px);max-width:none}
 .vside{position:absolute;left:calc(100% + 16px);top:0;width:210px;display:flex;flex-direction:column;gap:8px;color:#fff}
 .vside b{font:800 22px/1.1 var(--head)}
@@ -757,8 +758,8 @@ const BEHANCE=[["Royalmark", "https://www.behance.net/gallery/172617703/Royalmar
   /* vídeos */
   const vm=$('#vmodal'),fr=$('#vframe');let vcur=0,vlast=null;
   const vload=i=>{vcur=(i+VIDEOS.length)%VIDEOS.length;const [id,t,c]=VIDEOS[vcur];const ig=id.startsWith('ig:');fr.classList.toggle('igf',ig);
-    fr.innerHTML=ig?`<iframe src="https://www.instagram.com/p/${id.slice(3)}/embed/" title="${esc(t)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`:`<iframe src="https://drive.google.com/file/d/${id}/preview" title="${esc(t)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-    $('#vT').textContent=t;$('#vC').textContent=c===(ig?'Reels':'Vídeo')?c:(ig?'Reels':'Vídeo')+' · '+c;$('#vNum').textContent=String(vcur+1).padStart(2,'0')+' / '+VIDEOS.length;document.dispatchEvent(new CustomEvent('video',{detail:vcur}));};
+    fr.classList.remove('igf');fr.innerHTML=ig?`<video src="media/v/${id.slice(3)}.mp4" poster="${window.IGC?IGC(id.slice(3)):''}" controls autoplay playsinline preload="metadata" title="${esc(t)}"></video>`:`<iframe src="https://drive.google.com/file/d/${id}/preview" title="${esc(t)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+    $('#vT').textContent=t;$('#vC').textContent=c===(ig?'Reels':'Vídeo')?c:(ig?'Reels':'Vídeo')+' · '+c;$('#vNum').textContent=String(vcur+1).padStart(2,'0')+' / '+VIDEOS.length;const vv=fr.querySelector('video');if(vv)vv.addEventListener('error',()=>{fr.classList.add('igf');fr.innerHTML=`<iframe src="https://www.instagram.com/p/${id.slice(3)}/embed/" title="${esc(t)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`;},{once:true});document.dispatchEvent(new CustomEvent('video',{detail:vcur}));};
   const vopen=i=>{vlast=document.activeElement;vload(i);vm.classList.add('open');vm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>$('#vX').focus(),60);};
   const vclose=()=>{vm.classList.remove('open');vm.setAttribute('aria-hidden','true');fr.innerHTML='';document.body.style.overflow='';if(vlast)vlast.focus({preventScroll:true,focusVisible:false});};
   window.openVideo=vopen;
