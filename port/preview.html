@@ -1194,7 +1194,6 @@ const start=async()=>{
     try{localStorage.setItem('bustAcc',JSON.stringify(worn));}catch(e){}};
   if(accBar){accBar.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const k=b.dataset.acc,s=SLOT[k];worn[s]=worn[s]===k?null:k;wear();});accBar.hidden=false;}
   wear();
-  window.__bust={THREE,piv,m,ACC,face};
   /* expressões: alvo (T) e valor suavizado (S) */
   const D=face?face.morphTargetDictionary:{},I=face?face.morphTargetInfluences:[];
   const T={},S={};Object.keys(D).forEach(k=>{T[k]=0;S[k]=0;});
