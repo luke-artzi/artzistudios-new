@@ -1177,15 +1177,15 @@ const start=async()=>{
       oculos:{p:[.0,.452,.405],r:0,s:1,mat:{Glass:lens(0xffffff,.12),Gold:std(0xc9a24a,.25,.9),black:std(0x15121a,.35)}},
       aviador:{p:[.0,.455,.405],r:0,s:1,mat:{Glass:lens(0x1a1410,.88,.6),Gray:std(0xd8d8de,.2,1),'Material.002':std(0x111111,.4)}},
       persiana:{p:[.0,.455,.405],r:0,s:1,mat:{Base:std(0x9d4edd,.35,.1),black:std(0x15121a,.4)}},
-      bone:{p:[.025,.58,-.02],r:.06,s:1,mat:{'*':std(0x6a2bd0,.85)}},
-      boina:{p:[.04,.74,-.03],r:-.18,s:1,mat:{'*':std(0x5a1630,.95)}},
-      cartola:{p:[.025,.7,-.03],r:.08,s:1,mat:{'*':std(0x17131c,.6)}},
-      palha:{p:[.025,.68,-.03],r:.1,s:1,mat:{straw:std(0xd9b46a,.9),cloth:std(0x2a1838,.7),'*':std(0xd9b46a,.9)}},
-      fone:{p:[.03,.3,-.11],r:0,s:1,mat:{'*':std(0x17141c,.35,.4)}}};
+      bone:{p:[.025,.56,-.02],r:.1,s:1,mat:{'*':std(0x6a2bd0,.85)}},
+      boina:{p:[.04,.64,-.03],r:-.25,s:1,mat:{'*':std(0x5a1630,.95)}},
+      cartola:{p:[.025,.6,-.03],r:.08,s:.9,mat:{'*':std(0x17131c,.6)}},
+      palha:{p:[.025,.62,-.03],r:.1,s:[1.25,1.7,1.25],mat:{straw:std(0xd9b46a,.9),cloth:std(0x2a1838,.7),'*':std(0xd9b46a,.9)}},
+      fone:{p:[.03,.28,-.11],r:0,s:1,mat:{'*':std(0x17141c,.35,.4)}}};
     const G={};
-    Object.entries(C).forEach(([k,c])=>{const g=new THREE.Group();g.position.fromArray(c.p);g.rotation.x=c.r;g.scale.setScalar(c.s);g.visible=false;g.userData.cfg=c;m.add(g);G[k]=g;});
+    Object.entries(C).forEach(([k,c])=>{const g=new THREE.Group();g.position.fromArray(c.p);g.rotation.x=c.r;Array.isArray(c.s)?g.scale.fromArray(c.s):g.scale.setScalar(c.s);g.visible=false;g.userData.cfg=c;m.add(g);G[k]=g;});
     return {G,C,load:k=>{const g=G[k];if(g.userData.loaded)return;g.userData.loaded=true;
-      gl.load('assets/acc/'+k+'.glb',res=>{res.scene.traverse(o=>{if(o.isMesh){const n=o.material&&o.material.name||'';const mm=C[k].mat;o.material=mm[n]||mm['*']||Object.values(mm)[0];o.renderOrder=2;}});g.add(res.scene);},undefined,e=>console.warn('acessório',k,e));}};})();
+      gl.load('assets/acc/'+k+'.glb',res=>{res.scene.traverse(o=>{if(o.isMesh){const n=o.material&&o.material.name||'';const mm=C[k].mat;o.geometry.computeVertexNormals();o.material=mm[n]||mm['*']||Object.values(mm)[0];o.material.side=THREE.DoubleSide;o.renderOrder=2;}});g.add(res.scene);},undefined,e=>console.warn('acessório',k,e));}};})();
   const SLOT={oculos:'olhos',aviador:'olhos',persiana:'olhos',bone:'cabeca',boina:'cabeca',cartola:'cabeca',palha:'cabeca',fone:'cabeca'};
   const accBar=document.getElementById('accBar');let worn={};
   try{worn=JSON.parse(localStorage.getItem('bustAcc')||'{}')||{};}catch(e){}
@@ -1194,7 +1194,6 @@ const start=async()=>{
     try{localStorage.setItem('bustAcc',JSON.stringify(worn));}catch(e){}};
   if(accBar){accBar.addEventListener('click',e=>{const b=e.target.closest('[data-acc]');if(!b)return;const k=b.dataset.acc,s=SLOT[k];worn[s]=worn[s]===k?null:k;wear();});accBar.hidden=false;}
   wear();
-  window.__bust={THREE,piv,m,ACC,face};
   /* expressões: alvo (T) e valor suavizado (S) */
   const D=face?face.morphTargetDictionary:{},I=face?face.morphTargetInfluences:[];
   const T={},S={};Object.keys(D).forEach(k=>{T[k]=0;S[k]=0;});
