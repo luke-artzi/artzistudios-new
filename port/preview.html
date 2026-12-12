@@ -1185,7 +1185,7 @@ const start=async()=>{
     const G={};
     Object.entries(C).forEach(([k,c])=>{const g=new THREE.Group();g.position.fromArray(c.p);g.rotation.x=c.r;Array.isArray(c.s)?g.scale.fromArray(c.s):g.scale.setScalar(c.s);g.visible=false;g.userData.cfg=c;m.add(g);G[k]=g;});
     return {G,C,load:k=>{const g=G[k];if(g.userData.loaded)return;g.userData.loaded=true;
-      gl.load('assets/acc/'+k+'.glb?v=3',res=>{res.scene.traverse(o=>{if(o.isMesh){const n=o.material&&o.material.name||'';const mm=C[k].mat;o.geometry.computeVertexNormals();o.material=mm[n]||mm['*']||Object.values(mm)[0];o.material.side=THREE.DoubleSide;o.renderOrder=2;}});g.add(res.scene);},undefined,e=>console.warn('acessório',k,e));}};})();
+      gl.load('assets/acc/'+k+'.glb?v=4',res=>{res.scene.traverse(o=>{if(o.isMesh){const n=o.material&&o.material.name||'';const mm=C[k].mat;o.geometry.computeVertexNormals();o.material=mm[n]||mm['*']||Object.values(mm)[0];o.material.side=THREE.DoubleSide;o.renderOrder=2;}});g.add(res.scene);},undefined,e=>console.warn('acessório',k,e));}};})();
   const SLOT={oculos:'olhos',aviador:'olhos',persiana:'olhos',bone:'cabeca',boina:'cabeca',cartola:'cabeca',palha:'cabeca',fone:'cabeca'};
   const accBar=document.getElementById('accBar');let worn={};
   try{worn=JSON.parse(localStorage.getItem('bustAcc')||'{}')||{};}catch(e){}
