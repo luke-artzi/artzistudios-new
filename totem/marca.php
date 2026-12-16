@@ -3,7 +3,7 @@
 declare(strict_types=1);
 error_reporting(E_ALL); ini_set('display_errors', '0'); ini_set('memory_limit', '256M'); set_time_limit(55);
 header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store'); header('X-Content-Type-Options: nosniff');
-const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0 Safari/537.36';
+const UA = 'MagicMidiaTotem/1.0 (+https://totem.artzistudios.com)';
 const PROD = '~produt|product|energydrink|drink|packshot|sku|catalog|card[aá]pio|loja|shop|cole[cç][aã]o|collection|sabor|flavou?r|linha-~iu';
 
 function sai(int $c, array $d): never { http_response_code($c); echo json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE); exit; }
